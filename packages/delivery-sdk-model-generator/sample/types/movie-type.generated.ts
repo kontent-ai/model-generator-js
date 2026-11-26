@@ -25,13 +25,6 @@ import type { ActorItem } from "../types/actor-type.generated.js";
 export type MovieCodename = keyof Pick<Record<TypeCodenames, null>, "movie">;
 
 /*
- * Typeguard for codename of 'Movie' type
- */
-export function isMovieCodename(value: string | undefined | null): value is MovieCodename {
-	return typeof value === "string" && value === ("movie" satisfies MovieCodename);
-}
-
-/*
  * Movie
  *
  * Id: b0c0f9c2-ffb6-4e62-bac9-34e14172dd8c
@@ -138,41 +131,9 @@ export type MovieItem = ContentItemOf<
 /*
  * Type representing all available element codenames for Movie
  */
-export type MovieElementCodenames =
-	| "title"
-	| "plot"
-	| "released"
-	| "length"
-	| "poster"
-	| "category"
-	| "stars"
-	| "seoname"
-	| "releasecategory"
-	| "seo_metadata__meta_title"
-	| "seo_metadata__meta_description";
-
-/*
- * Array of all multiple choice option codenames
- */
-export const movieCategoryMultipleChoiceOptions = [
-	"sci_fi",
-	"documentary",
-	"action",
-	"romance",
-	"animation",
-	"comedy",
-	"adventure",
-	"drama",
-] as const;
+export type MovieElementCodenames = keyof TypedClientSchema["contentTypes"]["movie"];
 
 /*
  * Type representing all multiple choice option codenames
  */
-export type MovieCategoryMultipleChoiceOptions = (typeof movieCategoryMultipleChoiceOptions)[number];
-
-/*
- * Typeguard for multiple choice option codename
- */
-export function isMovieCategoryMultipleChoiceOption(value: string | undefined | null): value is MovieCategoryMultipleChoiceOptions {
-	return typeof value === "string" && (movieCategoryMultipleChoiceOptions as readonly string[]).includes(value);
-}
+export type MovieCategoryMultipleChoiceOptions = TypedClientSchema["contentTypes"]["movie"]["category"]["options"][number];

@@ -53,4 +53,4 @@ export type SEOMetadataSnippet = SnippetOf<
 /*
  * Type representing all available element codenames for SEO metadata
  */
-export type SEOMetadataSnippetElementCodenames = "seo_metadata__meta_title" | "seo_metadata__meta_description";
+export type SEOMetadataSnippetElementCodenames = keyof TypedClientSchema["snippets"]["seo_metadata"];

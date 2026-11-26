@@ -9,15 +9,6 @@ import type { ContentTypeCircularReferenceTypeBAItem } from "../types/content-ty
 export type ContentTypeCircularReferenceTypeABCodename = keyof Pick<Record<TypeCodenames, null>, "circular_reference_type_a_b">;
 
 /*
- * Typeguard for codename of 'Circular reference type A > B' type
- */
-export function isContentTypeCircularReferenceTypeABCodename(
-	value: string | undefined | null,
-): value is ContentTypeCircularReferenceTypeABCodename {
-	return typeof value === "string" && value === ("circular_reference_type_a_b" satisfies ContentTypeCircularReferenceTypeABCodename);
-}
-
-/*
  * Circular reference type A > B
  *
  * Id: a58680f7-0667-4a0e-8dc2-889233bdbf71
@@ -43,4 +34,4 @@ export type ContentTypeCircularReferenceTypeABItem = ContentItemOf<
 /*
  * Type representing all available element codenames for Circular reference type A > B
  */
-export type ContentTypeCircularReferenceTypeABElementCodenames = "items";
+export type ContentTypeCircularReferenceTypeABElementCodenames = keyof TypedClientSchema["contentTypes"]["circular_reference_type_a_b"];

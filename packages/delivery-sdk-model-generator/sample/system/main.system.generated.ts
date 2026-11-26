@@ -16,7 +16,7 @@ import type { DeliveryClient, DeliveryClientSchema } from "@kontent-ai/delivery-
 import type { TypedItem } from "./types.generated.js";
 
 /*
- * Schema describing this environment, used to strongly type 'DeliveryClient'
+ * Schema describing this environment, used to strongly type 'DeliveryClient'. Generated codename types are derived from it.
  */
 export type TypedClientSchema = DeliveryClientSchema<{
 	readonly languageCodenames: readonly ["en", "cz", "German"];
@@ -48,6 +48,12 @@ export type TypedClientSchema = DeliveryClientSchema<{
 			readonly stars: { readonly type: "modular_content"; readonly allowedContentTypes: readonly ["actor", "movie"] };
 			readonly seoname: { readonly type: "url_slug" };
 			readonly releasecategory: { readonly type: "taxonomy"; readonly taxonomyGroup: "releasecategory" };
+			readonly seo_metadata__meta_title: { readonly type: "text" };
+			readonly seo_metadata__meta_description: { readonly type: "text" };
+		};
+	};
+	readonly snippets: {
+		readonly seo_metadata: {
 			readonly seo_metadata__meta_title: { readonly type: "text" };
 			readonly seo_metadata__meta_description: { readonly type: "text" };
 		};

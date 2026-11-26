@@ -4,10 +4,6 @@ import type { TypeCodenames } from "../system/types.generated.js";
 
 export type ContentTypeWithSpecialCharsCodename = keyof Pick<Record<TypeCodenames, null>, "_content_type_with_special_chars____">;
 
-export function isContentTypeWithSpecialCharsCodename(value: string | undefined | null): value is ContentTypeWithSpecialCharsCodename {
-	return typeof value === "string" && value === ("_content_type_with_special_chars____" satisfies ContentTypeWithSpecialCharsCodename);
-}
-
 export type ContentTypeWithSpecialCharsItem = ContentItemOf<
 	TypedClientSchema,
 	ContentTypeWithSpecialCharsCodename,
@@ -18,4 +14,4 @@ export type ContentTypeWithSpecialCharsItem = ContentItemOf<
 	}
 >;
 
-export type ContentTypeWithSpecialCharsElementCodenames = "parrot__" | "_____numberelem_____________________";
+export type ContentTypeWithSpecialCharsElementCodenames = keyof TypedClientSchema["contentTypes"]["_content_type_with_special_chars____"];

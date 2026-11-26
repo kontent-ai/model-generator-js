@@ -2,7 +2,7 @@ import type { ContentTypeModels, TaxonomyModels } from "@kontent-ai/management-s
 import { getImporter, type ModuleFileExtension, resolveCase, sortAlphabetically, wrapComment } from "@kontent-ai/model-generator-shared";
 import { match } from "ts-pattern";
 import { deliveryConfig } from "../../config.js";
-import type { DeliveryEntity, DeliveryEntityType } from "../delivery-entity.generator.js";
+import type { DeliveryEntityType } from "../delivery-entity.generator.js";
 import type { DeliveryEntityNames } from "../delivery-entity-name.generator.js";
 
 export type TypeMappingItem = {
@@ -16,8 +16,8 @@ export function deliveryEntityUtils() {
 		getTypeMapping,
 		getTypeMappingItem,
 		getCodeOfDeliveryEntity,
+		getSchemaPath,
 		getTaxonomyTermCodenames,
-		getCodenameTypeguardFunctionCode,
 		getTypedItemEntityImports,
 		getTypedItemCode,
 	};
@@ -85,20 +85,6 @@ function getTypeMappingItem({
 	return `export type ${typedItemTypeName}<${codenameGenericName} extends ${codenamesTypeName}> = ${codenameGenericName} extends keyof ${getTypeMappingTypeName(entityType)} ? ${getTypeMappingTypeName(entityType)}[${codenameGenericName}] : ${defaultTypeName};`;
 }
 
-function getCodenameTypeguardFunctionCode({
-	codenameTypeName,
-	entity,
-	typeGuardName,
-}: {
-	readonly typeGuardName: string;
-	readonly codenameTypeName: string;
-	readonly entity: Readonly<DeliveryEntity>;
-}): string {
-	return `export function ${typeGuardName}(value: string | undefined | null): value is ${codenameTypeName} {
-                return typeof value === 'string' && value === ('${entity.codename}' satisfies ${codenameTypeName});
-            }`;
-}
-
 function getTaxonomyTermCodenames(taxonomyTerms: readonly Readonly<TaxonomyModels.Taxonomy>[]): readonly string[] {
 	const uniqueCodenames: readonly string[] = [...new Set(getNestedTaxonomyTermCodenames(taxonomyTerms))];
 	return sortAlphabetically(uniqueCodenames, (m) => m);
@@ -117,51 +103,26 @@ function getPluralName(entityType: DeliveryEntityType): string {
 
 function getCodeOfDeliveryEntity({
 	extendedType,
-	codenames,
-	names,
+	typeExpression,
+	codenamesTypeName,
 	disableComments,
 }: {
-	readonly names: {
-		readonly codenamesTypeName: string;
-		readonly valuesPropertyName: string;
-		readonly typeGuardFunctionName: string;
-	};
+	readonly codenamesTypeName: string;
+	/**
+	 * Type expression deriving the codenames from the schema type, so the schema value stays the only source of codenames.
+	 */
+	readonly typeExpression: string;
 	readonly disableComments: boolean;
 	readonly extendedType: DeliveryEntityType | "Workflow step" | "Taxonomy term" | "Multiple choice option";
-	readonly codenames: readonly string[];
 }): string {
-	const uniqueCodenames: readonly string[] = [...new Set(codenames)];
-
-	const getCodenameTypeguardFunctionCode = (): string => {
-		return `export function ${names.typeGuardFunctionName}(value: string | undefined | null): value is ${names.codenamesTypeName} {
-                return typeof value === 'string' && (${names.valuesPropertyName} as readonly string[]).includes(value);
-            }`;
-	};
-
-	const getValuesCode = (): string => {
-		return `export const ${names.valuesPropertyName} = [${uniqueCodenames.map((m) => `'${m}'`).join(", ")}] as const;`;
-	};
-
-	const getCodenamesTypeCode = (): string => {
-		return `export type ${names.codenamesTypeName} = typeof ${names.valuesPropertyName}[number];`;
-	};
-
-	const getComment = (title: string): string => {
-		return wrapComment(title, {
-			disableComments,
-			lines: [],
-		});
-	};
-
-	const getEntityTypeNameForComments = (): string => `${extendedType.toLowerCase()}`;
-
 	return `
-            ${getComment(`Array of all ${getEntityTypeNameForComments()} codenames`)}
-            ${getValuesCode()};
+            ${wrapComment(`Type representing all ${extendedType.toLowerCase()} codenames`, { disableComments, lines: [] })}
+            export type ${codenamesTypeName} = ${typeExpression};`;
+}
 
-            ${getComment(`Type representing all ${getEntityTypeNameForComments()} codenames`)}
-            ${getCodenamesTypeCode()};
-
-            ${getComment(`Typeguard for ${getEntityTypeNameForComments()} codename`)}
-            ${getCodenameTypeguardFunctionCode()};`;
+/**
+ * Indexed access into the schema type, e.g. `TypedClientSchema["workflows"]["default"]`.
+ */
+function getSchemaPath(...keys: readonly string[]): string {
+	return `${deliveryConfig.typedClientSchemaTypeName}${keys.map((key) => `[${JSON.stringify(key)}]`).join("")}`;
 }

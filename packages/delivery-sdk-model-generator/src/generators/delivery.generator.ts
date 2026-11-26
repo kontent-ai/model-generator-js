@@ -159,7 +159,10 @@ export function deliveryGenerator(config: DeliveryGeneratorConfig) {
 		const deliveryUtils = deliveryEntityUtils();
 
 		const formatTuple = (codenames: readonly string[]): string =>
-			`readonly [${[...new Set(codenames)].map((codename) => `"${codename}"`).join(", ")}]`;
+			`readonly [${[...new Set(codenames)].map((codename) => JSON.stringify(codename)).join(", ")}]`;
+
+		// codenames are used as object keys; quote the ones that are not valid identifiers (e.g. starting with a digit)
+		const formatKey = (codename: string): string => (/^[A-Za-z_$][\w$]*$/.test(codename) ? codename : JSON.stringify(codename));
 
 		const typeOverviewFilename = getDeliveryEntityNamesGenerator({
 			nameResolvers: config.nameResolvers,
@@ -189,7 +192,7 @@ export function deliveryGenerator(config: DeliveryGeneratorConfig) {
 					return `{ readonly type: "multiple_choice"; readonly options: ${options.length ? formatTuple(options) : "readonly string[]"} }`;
 				})
 				.with({ type: "taxonomy" }, (taxonomyElement) => {
-					return `{ readonly type: "taxonomy"; readonly taxonomyGroup: ${taxonomyElement.assignedTaxonomy ? `"${taxonomyElement.assignedTaxonomy.codename}"` : "string"} }`;
+					return `{ readonly type: "taxonomy"; readonly taxonomyGroup: ${taxonomyElement.assignedTaxonomy ? JSON.stringify(taxonomyElement.assignedTaxonomy.codename) : "string"} }`;
 				})
 				// subpages are delivered as linked items
 				.with({ type: P.union("modular_content", "subpages") }, (linkedItemsElement) =>
@@ -202,7 +205,7 @@ export function deliveryGenerator(config: DeliveryGeneratorConfig) {
 				)
 				.otherwise(() => undefined);
 
-			return elementSchema ? `readonly ${element.codename}: ${elementSchema};` : undefined;
+			return elementSchema ? `readonly ${formatKey(element.codename)}: ${elementSchema};` : undefined;
 		};
 
 		const getTypeElements = (type: Readonly<ContentTypeModels.ContentType>): readonly FlattenedElement[] =>
@@ -216,7 +219,7 @@ export function deliveryGenerator(config: DeliveryGeneratorConfig) {
 		const workflowsMap: string = config.environmentData.workflows
 			.map(
 				(workflow) =>
-					`readonly ${workflow.codename}: ${formatTuple(
+					`readonly ${formatKey(workflow.codename)}: ${formatTuple(
 						getWorkflowSteps(workflow)
 							.map((step) => step.codename)
 							.filter(uniqueFilter),
@@ -225,7 +228,10 @@ export function deliveryGenerator(config: DeliveryGeneratorConfig) {
 			.join("\n");
 
 		const taxonomiesMap: string = config.environmentData.taxonomies
-			.map((taxonomy) => `readonly ${taxonomy.codename}: ${formatTuple(deliveryUtils.getTaxonomyTermCodenames(taxonomy.terms))};`)
+			.map(
+				(taxonomy) =>
+					`readonly ${formatKey(taxonomy.codename)}: ${formatTuple(deliveryUtils.getTaxonomyTermCodenames(taxonomy.terms))};`,
+			)
 			.join("\n");
 
 		const getElementsSchemaCode = (type: Readonly<ContentTypeModels.ContentType>): string => {
@@ -233,11 +239,26 @@ export function deliveryGenerator(config: DeliveryGeneratorConfig) {
 				.map((element) => getElementSchemaCode(element))
 				.filter(isNotUndefined);
 
-			return elementsCode.length ? `{\n${elementsCode.join("\n")}\n}` : "Record<string, never>";
+			return elementsCode.length ? `{\n${elementsCode.join("\n")}\n}` : "Record<never, never>";
 		};
 
+		const snippetsMap: string = config.environmentData.snippets
+			.map((snippet) => {
+				const elementsCode = getFlattenedElements({
+					elements: snippet.elements,
+					snippets: config.environmentData.snippets,
+					taxonomies: config.environmentData.taxonomies,
+					types: config.environmentData.types,
+				})
+					.map((element) => getElementSchemaCode(element))
+					.filter(isNotUndefined);
+
+				return `readonly ${formatKey(snippet.codename)}: ${elementsCode.length ? `{\n${elementsCode.join("\n")}\n}` : "Record<never, never>"};`;
+			})
+			.join("\n");
+
 		const contentTypesMap: string = config.environmentData.types
-			.map((type) => `readonly ${type.codename}: ${getElementsSchemaCode(type)};`)
+			.map((type) => `readonly ${formatKey(type.codename)}: ${getElementsSchemaCode(type)};`)
 			.join("\n");
 
 		return {
@@ -252,7 +273,7 @@ export function deliveryGenerator(config: DeliveryGeneratorConfig) {
 					importValue: [deliveryConfig.typedItemTypeName],
 				})}
 
-                ${wrapComment(`Schema describing this environment, used to strongly type '${deliveryConfig.sdkTypes.deliveryClient}'`, { disableComments: config.disableComments })}
+                ${wrapComment(`Schema describing this environment, used to strongly type '${deliveryConfig.sdkTypes.deliveryClient}'. Generated codename types are derived from it.`, { disableComments: config.disableComments })}
                 export type ${deliveryConfig.typedClientSchemaTypeName} = ${deliveryConfig.sdkTypes.deliveryClientSchema}<{
                     readonly languageCodenames: ${formatTuple(config.environmentData.languages.map((language) => language.codename))};
                     readonly collectionCodenames: ${formatTuple(config.environmentData.collections.map((collection) => collection.codename))};
@@ -264,6 +285,9 @@ export function deliveryGenerator(config: DeliveryGeneratorConfig) {
                     };
                     readonly contentTypes: {
                         ${contentTypesMap}
+                    };
+                    readonly snippets: {
+                        ${snippetsMap}
                     };
                 }>;
 

@@ -4,10 +4,6 @@ import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
 
 export type PageCodename = keyof Pick<Record<TypeCodenames, null>, "page">;
 
-export function isPageCodename(value: string | undefined | null): value is PageCodename {
-	return typeof value === "string" && value === ("page" satisfies PageCodename);
-}
-
 export type PageItem = ContentItemOf<
 	TypedClientSchema,
 	PageCodename,
@@ -24,14 +20,6 @@ export type PageItem = ContentItemOf<
 	}
 >;
 
-export type PageElementCodenames = "title" | "url" | "show_in_navigation" | "subpages" | "content";
+export type PageElementCodenames = keyof TypedClientSchema["contentTypes"]["page"];
 
-export const pageShowInNavigationMultipleChoiceOptions = ["yes", "no"] as const;
-
-export type PageShowInNavigationMultipleChoiceOptions = (typeof pageShowInNavigationMultipleChoiceOptions)[number];
-
-export function isPageShowInNavigationMultipleChoiceOption(
-	value: string | undefined | null,
-): value is PageShowInNavigationMultipleChoiceOptions {
-	return typeof value === "string" && (pageShowInNavigationMultipleChoiceOptions as readonly string[]).includes(value);
-}
+export type PageShowInNavigationMultipleChoiceOptions = TypedClientSchema["contentTypes"]["page"]["show_in_navigation"]["options"][number];

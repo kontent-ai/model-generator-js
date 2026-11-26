@@ -12,6 +12,7 @@
  * -------------------------------------------------------------------------------
  */
 
+import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TaxonomyCodenames } from "../system/taxonomies.generated.js";
 
 /*
@@ -20,25 +21,6 @@ import type { TaxonomyCodenames } from "../system/taxonomies.generated.js";
 export type MovieTypeTaxonomyCodename = keyof Pick<Record<TaxonomyCodenames, null>, "movietype">;
 
 /*
- * Typeguard for codename of 'Movie Type' taxonomy
- */
-export function isMovieTypeTaxonomyCodename(value: string | undefined | null): value is MovieTypeTaxonomyCodename {
-	return typeof value === "string" && value === ("movietype" satisfies MovieTypeTaxonomyCodename);
-}
-
-/*
- * Array of all taxonomy term codenames
- */
-export const movieTypeTaxonomyTermCodenames = ["blockbuster", "cinema_only", "film", "student", "tv"] as const;
-
-/*
  * Type representing all taxonomy term codenames
  */
-export type MovieTypeTaxonomyTermCodenames = (typeof movieTypeTaxonomyTermCodenames)[number];
-
-/*
- * Typeguard for taxonomy term codename
- */
-export function isMovieTypeTaxonomyTermCodename(value: string | undefined | null): value is MovieTypeTaxonomyTermCodenames {
-	return typeof value === "string" && (movieTypeTaxonomyTermCodenames as readonly string[]).includes(value);
-}
+export type MovieTypeTaxonomyTermCodenames = TypedClientSchema["taxonomies"]["movietype"][number];

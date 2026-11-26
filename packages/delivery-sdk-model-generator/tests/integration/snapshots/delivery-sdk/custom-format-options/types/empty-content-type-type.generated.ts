@@ -8,13 +8,6 @@ import type { TypeCodenames } from "../system/types.generated.js";
 export type EmptyContentTypeCodename = keyof Pick<Record<TypeCodenames, null>, "empty_content_type">;
 
 /*
- * Typeguard for codename of 'Empty content type' type
- */
-export function isEmptyContentTypeCodename(value: string | undefined | null): value is EmptyContentTypeCodename {
-	return typeof value === "string" && value === ("empty_content_type" satisfies EmptyContentTypeCodename);
-}
-
-/*
  * Empty content type
  *
  * Id: 4e41e105-6ec5-4a08-9680-b85e9cd8b14e
@@ -25,4 +18,4 @@ export type EmptyContentTypeItem = ContentItemOf<TypedClientSchema, EmptyContent
 /*
  * Type representing all available element codenames for Empty content type
  */
-export type EmptyContentTypeElementCodenames = never;
+export type EmptyContentTypeElementCodenames = keyof TypedClientSchema["contentTypes"]["empty_content_type"];

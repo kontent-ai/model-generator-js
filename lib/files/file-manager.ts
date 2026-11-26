@@ -6,7 +6,7 @@ import { coreConfig } from "../config.js";
 import { getEnvironmentInfoComment } from "../core/comment.utils.js";
 import type { GeneratedFile, GeneratedSet, ModuleFileExtension, PackageInfo } from "../core/core.models.js";
 import { toOutputDirPath } from "../core/core.utils.js";
-import { getImporter } from "../core/importer.js";
+import { type BarrelExportKind, getImporter } from "../core/importer.js";
 import { type FormatOptions, formatCodeAsync } from "../format/formatter.js";
 
 export function getFileManager(config: {
@@ -17,6 +17,10 @@ export function getFileManager(config: {
 	readonly environmentInfo: Readonly<EnvironmentModels.EnvironmentInformationModel>;
 	readonly addTimestamp: boolean;
 	readonly packageInfo: PackageInfo;
+	/**
+	 * Use `type` when every generated file is type-only, so the barrel export adds no runtime imports. Defaults to `value`.
+	 */
+	readonly barrelExportKind?: BarrelExportKind;
 }) {
 	const fixedOutputDir = toOutputDirPath(config.outputDir);
 	const importer = getImporter(config.moduleFileExtension);
@@ -97,6 +101,7 @@ export function getFileManager(config: {
 				sets.flatMap((set) => {
 					return set.files.map((file) => importer.getGeneratedFilename(`./${getSetFolder(set)}${file.filename}`));
 				}),
+				config.barrelExportKind,
 			),
 		};
 	};

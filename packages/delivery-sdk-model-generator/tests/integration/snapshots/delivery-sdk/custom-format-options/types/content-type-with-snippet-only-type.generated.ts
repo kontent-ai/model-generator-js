@@ -9,13 +9,6 @@ import type { TypeCodenames } from "../system/types.generated.js";
 export type ContentTypeWithSnippetOnlyCodename = keyof Pick<Record<TypeCodenames, null>, "content_type_with_snippet_only">;
 
 /*
- * Typeguard for codename of 'Content type with snippet only' type
- */
-export function isContentTypeWithSnippetOnlyCodename(value: string | undefined | null): value is ContentTypeWithSnippetOnlyCodename {
-	return typeof value === "string" && value === ("content_type_with_snippet_only" satisfies ContentTypeWithSnippetOnlyCodename);
-}
-
-/*
  * Content type with snippet only
  *
  * Id: 7fd86bef-8f30-4a02-a1c3-fb130f65e9b4
@@ -30,7 +23,4 @@ export type ContentTypeWithSnippetOnlyItem = ContentItemOf<
 /*
  * Type representing all available element codenames for Content type with snippet only
  */
-export type ContentTypeWithSnippetOnlyElementCodenames =
-	| "snippet_a__rich_text_with_all_allowed_item_types"
-	| "snippet_a__linked_items_with_specific_types"
-	| "snippet_a__text";
+export type ContentTypeWithSnippetOnlyElementCodenames = keyof TypedClientSchema["contentTypes"]["content_type_with_snippet_only"];

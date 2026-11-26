@@ -2,7 +2,7 @@ import type { DeliveryClient, DeliveryClientSchema } from "@kontent-ai/delivery-
 import type { TypedItem } from "./types.generated.js";
 
 /*
- * Schema describing this environment, used to strongly type 'DeliveryClient'
+ * Schema describing this environment, used to strongly type 'DeliveryClient'. Generated codename types are derived from it.
  */
 export type TypedClientSchema = DeliveryClientSchema<{
 	readonly languageCodenames: readonly ["default", "en-US", "es-ES", "__jp", "🦉Lang"];
@@ -41,7 +41,7 @@ export type TypedClientSchema = DeliveryClientSchema<{
 			readonly parrot__: { readonly type: "text" };
 			readonly _____numberelem_____________________: { readonly type: "number" };
 		};
-		readonly empty_content_type: Record<string, never>;
+		readonly empty_content_type: Record<never, never>;
 		readonly content_type_with_snippet_only: {
 			readonly snippet_a__rich_text_with_all_allowed_item_types: { readonly type: "rich_text" };
 			readonly snippet_a__linked_items_with_specific_types: {
@@ -50,7 +50,7 @@ export type TypedClientSchema = DeliveryClientSchema<{
 			};
 			readonly snippet_a__text: { readonly type: "text" };
 		};
-		readonly content_type_with_guidelines_only: Record<string, never>;
+		readonly content_type_with_guidelines_only: Record<never, never>;
 		readonly circular_reference_type_a_b: {
 			readonly items: { readonly type: "modular_content"; readonly allowedContentTypes: readonly ["circular_reference_type_b____a"] };
 		};
@@ -69,11 +69,22 @@ export type TypedClientSchema = DeliveryClientSchema<{
 			readonly subpages: { readonly type: "modular_content" };
 			readonly content: { readonly type: "modular_content" };
 		};
-		readonly type_with_empty_snippet: Record<string, never>;
+		readonly type_with_empty_snippet: Record<never, never>;
 		readonly type_referencing_deleted_type: {
 			readonly rich_text_with_invalid_type: { readonly type: "rich_text" };
 			readonly linked_items_with_invalid_type: { readonly type: "modular_content" };
 		};
+	};
+	readonly snippets: {
+		readonly snippet_a: {
+			readonly snippet_a__rich_text_with_all_allowed_item_types: { readonly type: "rich_text" };
+			readonly snippet_a__linked_items_with_specific_types: {
+				readonly type: "modular_content";
+				readonly allowedContentTypes: readonly ["content_type_with_all_elements"];
+			};
+			readonly snippet_a__text: { readonly type: "text" };
+		};
+		readonly empty_snippet: Record<never, never>;
 	};
 }>;
 

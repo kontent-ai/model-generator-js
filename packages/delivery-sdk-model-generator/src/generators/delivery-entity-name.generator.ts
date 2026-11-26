@@ -12,9 +12,7 @@ import type { DeliveryEntity, DeliveryEntityType } from "./delivery-entity.gener
 import { deliveryEntityUtils } from "./utils/delivery-entity.utils.js";
 
 type DeliveryEntityBaseNames = {
-	readonly codenamesValuePropertyName: string;
 	readonly codenamesTypeName: string;
-	readonly codenamesTypeguardFunctionName: string;
 
 	readonly overviewFilename: string;
 	readonly folderName: string;
@@ -23,27 +21,20 @@ type DeliveryEntityBaseNames = {
 	readonly getEntityBaseName: (entity: Readonly<DeliveryEntity>) => string;
 	readonly getEntityFilename: (entity: Readonly<DeliveryEntity>, addExtension: boolean) => string;
 	readonly getCodenameTypeName: (entity: Readonly<DeliveryEntity>) => string;
-	readonly getTypeguardFunctionName: (entity: Readonly<DeliveryEntity>) => string;
 };
 
 type AdditionalEntityNamesMap = {
 	readonly Taxonomy: {
 		readonly termsNames: {
-			readonly valuesPropertyName: (taxonomy: Readonly<TaxonomyModels.Taxonomy>) => string;
 			readonly codenamesTypeName: (taxonomy: Readonly<TaxonomyModels.Taxonomy>) => string;
-			readonly typeguardFunctionName: (taxonomy: Readonly<TaxonomyModels.Taxonomy>) => string;
 		};
 	};
 	readonly Workflow: {
 		readonly allStepsNames: {
-			readonly valuesPropertyName: string;
 			readonly codenamesTypeName: string;
-			readonly typeguardFunctionName: string;
 		};
 		readonly stepsNames: {
-			readonly valuesPropertyName: (workflow: Readonly<WorkflowModels.Workflow>) => string;
 			readonly codenamesTypeName: (workflow: Readonly<WorkflowModels.Workflow>) => string;
-			readonly typeguardFunctionName: (workflow: Readonly<WorkflowModels.Workflow>) => string;
 		};
 	};
 	readonly Type: NonNullable<unknown>;
@@ -92,8 +83,6 @@ export function getDeliveryEntityNamesGenerator<T extends DeliveryEntityType>(co
 
 			const baseNames: DeliveryEntityBaseNames = {
 				codenamesTypeName: `${entityTypeName.pascalCase}Codenames`,
-				codenamesValuePropertyName: `${entityTypeName.camelCase}Codenames`,
-				codenamesTypeguardFunctionName: `is${entityTypeName.pascalCase}Codename`,
 
 				overviewFilename: mapFilename<ObjectWithCodename>((c) => c.codename)({ codename: entityTypeName.pluralCamelCase }, true),
 				folderName: entityTypeName.pluralCamelCase,
@@ -103,10 +92,6 @@ export function getDeliveryEntityNamesGenerator<T extends DeliveryEntityType>(co
 				getEntityName: mapName(nameResolver, "pascalCase", config.entityType === "Type" ? { suffix: "Item" } : undefined),
 				getEntityBaseName: mapName(nameResolver, "pascalCase"),
 				getCodenameTypeName: mapName(nameResolver, "pascalCase", { suffix: "Codename" }),
-				getTypeguardFunctionName: mapName(nameResolver, "pascalCase", {
-					prefix: "is",
-					suffix: "Codename",
-				}),
 				getEntityFilename: mapFilename(filenameResolver, {}),
 			};
 
@@ -125,21 +110,15 @@ function getAdditionalEntityNames<T extends DeliveryEntityType>(
 	const additionalNames: { readonly [K in DeliveryEntityType]: () => AdditionalEntityNamesMap[K] } = {
 		Taxonomy: () => ({
 			termsNames: {
-				valuesPropertyName: mapName(nameResolver, "camelCase", { suffix: "TermCodenames" }),
 				codenamesTypeName: mapName(nameResolver, "pascalCase", { suffix: "TermCodenames" }),
-				typeguardFunctionName: mapName(nameResolver, "pascalCase", { prefix: "is", suffix: "TermCodename" }),
 			},
 		}),
 		Workflow: () => ({
 			stepsNames: {
-				valuesPropertyName: mapName(nameResolver, "camelCase", { suffix: "StepCodenames" }),
 				codenamesTypeName: mapName(nameResolver, "pascalCase", { suffix: "StepCodenames" }),
-				typeguardFunctionName: mapName(nameResolver, "pascalCase", { prefix: "is", suffix: "StepCodename" }),
 			},
 			allStepsNames: {
-				valuesPropertyName: resolveCase("workflowStepCodenames", "camelCase"),
 				codenamesTypeName: resolveCase("workflowStepCodenames", "pascalCase"),
-				typeguardFunctionName: resolveCase("isWorkflowStepCodename", "camelCase"),
 			},
 		}),
 		Type: () => ({}),

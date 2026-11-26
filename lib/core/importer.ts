@@ -4,6 +4,8 @@ import type { ModuleFileExtension } from "./core.models.js";
 import { getFileNameWithoutExtension, sortAlphabetically } from "./core.utils.js";
 import { ModelGeneratorError } from "./model-generator.error.js";
 
+export type BarrelExportKind = "value" | "type";
+
 export function getImporter(moduleFileExtension: ModuleFileExtension) {
 	const importExtension = moduleFileExtension === "none" ? "" : `.${moduleFileExtension}`;
 
@@ -39,13 +41,17 @@ export function getImporter(moduleFileExtension: ModuleFileExtension) {
 
 			return `import type { ${importValues.join(", ")} } from '${resolvedFilePath}';`;
 		},
-		getBarrelExportCode(filenames: readonly string[]): string {
+		/**
+		 * `type` re-exports with `export type *`, so a barrel of type-only files adds no runtime imports.
+		 */
+		getBarrelExportCode(filenames: readonly string[], exportKind: BarrelExportKind = "value"): string {
 			if (!filenames.length) {
 				return "export {}";
 			}
+			const exportKeyword = exportKind === "type" ? "export type *" : "export *";
 			return sortAlphabetically(filenames, (filename) => filename).reduce<string>((barrelCode, filename) => {
 				const path = parse(filename);
-				return `${barrelCode} export * from '${path.dir}/${path.name}${importExtension}';`;
+				return `${barrelCode} ${exportKeyword} from '${path.dir}/${path.name}${importExtension}';`;
 			}, "");
 		},
 	};

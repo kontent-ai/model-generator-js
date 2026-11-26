@@ -53,7 +53,4 @@ export type SnippetSnippetA = SnippetOf<
 /*
  * Type representing all available element codenames for Snippet A
  */
-export type SnippetSnippetAElementCodenames =
-	| "snippet_a__rich_text_with_all_allowed_item_types"
-	| "snippet_a__linked_items_with_specific_types"
-	| "snippet_a__text";
+export type SnippetSnippetAElementCodenames = keyof TypedClientSchema["snippets"]["snippet_a"];

@@ -5,10 +5,6 @@ import type { CircularReferenceTypeABItem } from "../types/circular-reference-ty
 
 export type CircularReferenceTypeBACodename = keyof Pick<Record<TypeCodenames, null>, "circular_reference_type_b____a">;
 
-export function isCircularReferenceTypeBACodename(value: string | undefined | null): value is CircularReferenceTypeBACodename {
-	return typeof value === "string" && value === ("circular_reference_type_b____a" satisfies CircularReferenceTypeBACodename);
-}
-
 export type CircularReferenceTypeBAItem = ContentItemOf<
 	TypedClientSchema,
 	CircularReferenceTypeBACodename,
@@ -17,4 +13,4 @@ export type CircularReferenceTypeBAItem = ContentItemOf<
 	}
 >;
 
-export type CircularReferenceTypeBAElementCodenames = "items";
+export type CircularReferenceTypeBAElementCodenames = keyof TypedClientSchema["contentTypes"]["circular_reference_type_b____a"];

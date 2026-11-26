@@ -1,7 +1,4 @@
-export const taxonomyCodenames = ["taxonomy_a", "taxonomy_without_terms"] as const;
+import type { TaxonomyCodenameOf } from "@kontent-ai/delivery-sdk";
+import type { TypedClientSchema } from "./main.system.generated.js";
 
-export type TaxonomyCodenames = (typeof taxonomyCodenames)[number];
-
-export function isTaxonomyCodename(value: string | undefined | null): value is TaxonomyCodenames {
-	return typeof value === "string" && (taxonomyCodenames as readonly string[]).includes(value);
-}
+export type TaxonomyCodenames = TaxonomyCodenameOf<TypedClientSchema>;

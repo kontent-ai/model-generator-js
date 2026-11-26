@@ -1,15 +1,6 @@
+import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { WorkflowCodenames } from "../system/workflows.generated.js";
 
 export type AdvancedWorkflowWorkflowCodename = keyof Pick<Record<WorkflowCodenames, null>, "advanced_workflow">;
 
-export function isAdvancedWorkflowWorkflowCodename(value: string | undefined | null): value is AdvancedWorkflowWorkflowCodename {
-	return typeof value === "string" && value === ("advanced_workflow" satisfies AdvancedWorkflowWorkflowCodename);
-}
-
-export const advancedWorkflowWorkflowStepCodenames = ["draft_b42a7f1", "step_1", "step_2", "scheduled", "published", "archived"] as const;
-
-export type AdvancedWorkflowWorkflowStepCodenames = (typeof advancedWorkflowWorkflowStepCodenames)[number];
-
-export function isAdvancedWorkflowWorkflowStepCodename(value: string | undefined | null): value is AdvancedWorkflowWorkflowStepCodenames {
-	return typeof value === "string" && (advancedWorkflowWorkflowStepCodenames as readonly string[]).includes(value);
-}
+export type AdvancedWorkflowWorkflowStepCodenames = TypedClientSchema["workflows"]["advanced_workflow"][number];

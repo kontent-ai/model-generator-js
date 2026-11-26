@@ -8,13 +8,6 @@ import type { TypeCodenames } from "../system/types.generated.js";
 export type ContentTypeWithSpecialCharsCodename = keyof Pick<Record<TypeCodenames, null>, "_content_type_with_special_chars____">;
 
 /*
- * Typeguard for codename of '🐧 Content type with special chars #!_'' type
- */
-export function isContentTypeWithSpecialCharsCodename(value: string | undefined | null): value is ContentTypeWithSpecialCharsCodename {
-	return typeof value === "string" && value === ("_content_type_with_special_chars____" satisfies ContentTypeWithSpecialCharsCodename);
-}
-
-/*
  * 🐧 Content type with special chars #!_'
  *
  * Id: 66bfcb40-edd7-4edf-8176-33517d0d6f80
@@ -49,4 +42,4 @@ export type ContentTypeWithSpecialCharsItem = ContentItemOf<
 /*
  * Type representing all available element codenames for 🐧 Content type with special chars #!_'
  */
-export type ContentTypeWithSpecialCharsElementCodenames = "parrot__" | "_____numberelem_____________________";
+export type ContentTypeWithSpecialCharsElementCodenames = keyof TypedClientSchema["contentTypes"]["_content_type_with_special_chars____"];

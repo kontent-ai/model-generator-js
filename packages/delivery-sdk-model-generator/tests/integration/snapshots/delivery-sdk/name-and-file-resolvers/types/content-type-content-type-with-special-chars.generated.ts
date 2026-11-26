@@ -11,18 +11,6 @@ export type ContentTypeContentTypeWithSpecialCharsCodename = keyof Pick<
 >;
 
 /*
- * Typeguard for codename of '🐧 Content type with special chars #!_'' type
- */
-export function isContentTypeContentTypeWithSpecialCharsCodename(
-	value: string | undefined | null,
-): value is ContentTypeContentTypeWithSpecialCharsCodename {
-	return (
-		typeof value === "string" &&
-		value === ("_content_type_with_special_chars____" satisfies ContentTypeContentTypeWithSpecialCharsCodename)
-	);
-}
-
-/*
  * 🐧 Content type with special chars #!_'
  *
  * Id: 66bfcb40-edd7-4edf-8176-33517d0d6f80
@@ -57,4 +45,5 @@ export type ContentTypeContentTypeWithSpecialCharsItem = ContentItemOf<
 /*
  * Type representing all available element codenames for 🐧 Content type with special chars #!_'
  */
-export type ContentTypeContentTypeWithSpecialCharsElementCodenames = "parrot__" | "_____numberelem_____________________";
+export type ContentTypeContentTypeWithSpecialCharsElementCodenames =
+	keyof TypedClientSchema["contentTypes"]["_content_type_with_special_chars____"];

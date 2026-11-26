@@ -10,17 +10,6 @@ import type { TaxonomyTaxonomyATermCodenames } from "../taxonomies/taxonomy-taxo
 export type ContentTypeContentTypeWithAllElementsCodename = keyof Pick<Record<TypeCodenames, null>, "content_type_with_all_elements">;
 
 /*
- * Typeguard for codename of 'Content type with all elements' type
- */
-export function isContentTypeContentTypeWithAllElementsCodename(
-	value: string | undefined | null,
-): value is ContentTypeContentTypeWithAllElementsCodename {
-	return (
-		typeof value === "string" && value === ("content_type_with_all_elements" satisfies ContentTypeContentTypeWithAllElementsCodename)
-	);
-}
-
-/*
  * Content type with all elements
  *
  * Id: 071c7591-e7f0-41ac-984f-7a3db35f97e8
@@ -139,39 +128,10 @@ export type ContentTypeContentTypeWithAllElementsItem = ContentItemOf<
  * Type representing all available element codenames for Content type with all elements
  */
 export type ContentTypeContentTypeWithAllElementsElementCodenames =
-	| "text_element"
-	| "url_slug_element"
-	| "rich_text_element"
-	| "date___time_element"
-	| "custom_element"
-	| "linked_items_element"
-	| "asset_element"
-	| "multiple_choice_element"
-	| "number_element"
-	| "snippet_a__rich_text_with_all_allowed_item_types"
-	| "snippet_a__linked_items_with_specific_types"
-	| "snippet_a__text"
-	| "taxonomy_element";
-
-/*
- * Array of all multiple choice option codenames
- */
-export const contentTypeContentTypeWithAllElementsMultipleChoiceElementMultipleChoiceOptions = ["option_a", "option_b"] as const;
+	keyof TypedClientSchema["contentTypes"]["content_type_with_all_elements"];
 
 /*
  * Type representing all multiple choice option codenames
  */
 export type ContentTypeContentTypeWithAllElementsMultipleChoiceElementMultipleChoiceOptions =
-	(typeof contentTypeContentTypeWithAllElementsMultipleChoiceElementMultipleChoiceOptions)[number];
-
-/*
- * Typeguard for multiple choice option codename
- */
-export function isContentTypeContentTypeWithAllElementsMultipleChoiceElementMultipleChoiceOption(
-	value: string | undefined | null,
-): value is ContentTypeContentTypeWithAllElementsMultipleChoiceElementMultipleChoiceOptions {
-	return (
-		typeof value === "string" &&
-		(contentTypeContentTypeWithAllElementsMultipleChoiceElementMultipleChoiceOptions as readonly string[]).includes(value)
-	);
-}
+	TypedClientSchema["contentTypes"]["content_type_with_all_elements"]["multiple_choice_element"]["options"][number];

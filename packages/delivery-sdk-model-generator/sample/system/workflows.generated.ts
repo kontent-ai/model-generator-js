@@ -12,36 +12,15 @@
  * -------------------------------------------------------------------------------
  */
 
-/*
- * Array of all workflow codenames
- */
-export const workflowCodenames = ["default"] as const;
+import type { WorkflowCodenameOf, WorkflowStepCodenameOf } from "@kontent-ai/delivery-sdk";
+import type { TypedClientSchema } from "./main.system.generated.js";
 
 /*
  * Type representing all workflow codenames
  */
-export type WorkflowCodenames = (typeof workflowCodenames)[number];
-
-/*
- * Typeguard for workflow codename
- */
-export function isWorkflowCodename(value: string | undefined | null): value is WorkflowCodenames {
-	return typeof value === "string" && (workflowCodenames as readonly string[]).includes(value);
-}
-
-/*
- * Array of all workflow step codenames
- */
-export const workflowStepCodenames = ["draft", "review", "ready_to_publish", "scheduled", "published", "archived"] as const;
+export type WorkflowCodenames = WorkflowCodenameOf<TypedClientSchema>;
 
 /*
  * Type representing all workflow step codenames
  */
-export type WorkflowStepCodenames = (typeof workflowStepCodenames)[number];
-
-/*
- * Typeguard for workflow step codename
- */
-export function isWorkflowStepCodename(value: string | undefined | null): value is WorkflowStepCodenames {
-	return typeof value === "string" && (workflowStepCodenames as readonly string[]).includes(value);
-}
+export type WorkflowStepCodenames = WorkflowStepCodenameOf<TypedClientSchema>;

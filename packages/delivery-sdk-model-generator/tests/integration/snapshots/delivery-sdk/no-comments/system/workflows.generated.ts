@@ -1,15 +1,6 @@
-export const workflowCodenames = ["default", "advanced_workflow"] as const;
+import type { WorkflowCodenameOf, WorkflowStepCodenameOf } from "@kontent-ai/delivery-sdk";
+import type { TypedClientSchema } from "./main.system.generated.js";
 
-export type WorkflowCodenames = (typeof workflowCodenames)[number];
+export type WorkflowCodenames = WorkflowCodenameOf<TypedClientSchema>;
 
-export function isWorkflowCodename(value: string | undefined | null): value is WorkflowCodenames {
-	return typeof value === "string" && (workflowCodenames as readonly string[]).includes(value);
-}
-
-export const workflowStepCodenames = ["draft", "scheduled", "published", "archived", "draft_b42a7f1", "step_1", "step_2"] as const;
-
-export type WorkflowStepCodenames = (typeof workflowStepCodenames)[number];
-
-export function isWorkflowStepCodename(value: string | undefined | null): value is WorkflowStepCodenames {
-	return typeof value === "string" && (workflowStepCodenames as readonly string[]).includes(value);
-}
+export type WorkflowStepCodenames = WorkflowStepCodenameOf<TypedClientSchema>;

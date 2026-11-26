@@ -1,16 +1,7 @@
-/*
- * Array of all language codenames
- */
-export const languageCodenames = ["default", "en-US", "es-ES", "__jp", "🦉Lang"] as const;
+import type { LanguageCodenameOf } from "@kontent-ai/delivery-sdk";
+import type { TypedClientSchema } from "./main.system.generated.js";
 
 /*
  * Type representing all language codenames
  */
-export type LanguageCodenames = (typeof languageCodenames)[number];
-
-/*
- * Typeguard for language codename
- */
-export function isLanguageCodename(value: string | undefined | null): value is LanguageCodenames {
-	return typeof value === "string" && (languageCodenames as readonly string[]).includes(value);
-}
+export type LanguageCodenames = LanguageCodenameOf<TypedClientSchema>;

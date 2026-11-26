@@ -13,4 +13,4 @@ export type EmptySnippetSnippet = SnippetOf<TypedClientSchema, TypeWithEmptySnip
 /*
  * Type representing all available element codenames for Empty snippet
  */
-export type EmptySnippetSnippetElementCodenames = never;
+export type EmptySnippetSnippetElementCodenames = keyof TypedClientSchema["snippets"]["empty_snippet"];

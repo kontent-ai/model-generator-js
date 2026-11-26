@@ -5,10 +5,6 @@ import type { PageItem } from "../types/page-type.generated.js";
 
 export type WebSpotlightRootCodename = keyof Pick<Record<TypeCodenames, null>, "web_spotlight_root">;
 
-export function isWebSpotlightRootCodename(value: string | undefined | null): value is WebSpotlightRootCodename {
-	return typeof value === "string" && value === ("web_spotlight_root" satisfies WebSpotlightRootCodename);
-}
-
 export type WebSpotlightRootItem = ContentItemOf<
 	TypedClientSchema,
 	WebSpotlightRootCodename,
@@ -21,4 +17,4 @@ export type WebSpotlightRootItem = ContentItemOf<
 	}
 >;
 
-export type WebSpotlightRootElementCodenames = "title" | "subpages" | "content";
+export type WebSpotlightRootElementCodenames = keyof TypedClientSchema["contentTypes"]["web_spotlight_root"];

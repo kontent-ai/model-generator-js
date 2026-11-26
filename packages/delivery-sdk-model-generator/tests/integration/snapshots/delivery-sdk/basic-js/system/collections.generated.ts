@@ -1,16 +1,7 @@
-/*
- * Array of all collection codenames
- */
-export const collectionCodenames = ["legacy_collection", "default"] as const;
+import type { CollectionCodenameOf } from "@kontent-ai/delivery-sdk";
+import type { TypedClientSchema } from "./main.system.generated.js";
 
 /*
  * Type representing all collection codenames
  */
-export type CollectionCodenames = (typeof collectionCodenames)[number];
-
-/*
- * Typeguard for collection codename
- */
-export function isCollectionCodename(value: string | undefined | null): value is CollectionCodenames {
-	return typeof value === "string" && (collectionCodenames as readonly string[]).includes(value);
-}
+export type CollectionCodenames = CollectionCodenameOf<TypedClientSchema>;

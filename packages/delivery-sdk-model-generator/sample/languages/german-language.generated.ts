@@ -18,10 +18,3 @@ import type { LanguageCodenames } from "../system/languages.generated.js";
  * Type representing codename of 'German' language
  */
 export type GermanLanguageCodename = keyof Pick<Record<LanguageCodenames, null>, "German">;
-
-/*
- * Typeguard for codename of 'German' language
- */
-export function isGermanLanguageCodename(value: string | undefined | null): value is GermanLanguageCodename {
-	return typeof value === "string" && value === ("German" satisfies GermanLanguageCodename);
-}

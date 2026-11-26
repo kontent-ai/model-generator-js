@@ -336,7 +336,7 @@ ${wrapComment(`Snippet '${snippet.name}' as a partial content item across the co
 export type ${importsResult.typeName} = ${deliveryConfig.sdkTypes.snippetOf}<${deliveryConfig.typedClientSchemaTypeName}, ${usingTypeCodenamesUnion}, ${getElementsCode(snippet, flattenedElements)}>;
 
 ${wrapComment(`Type representing all available element codenames for ${snippet.name}`, { disableComments: config.disableComments })}
-${getContentTypeElementCodenamesType(nameOfTypeRepresentingAllElementCodenames, flattenedElements)}
+${getContentTypeElementCodenamesType(nameOfTypeRepresentingAllElementCodenames, snippet)}
 
 ${getAllMultipleChoiceTypeCodes(snippet, flattenedElements)}
 `,
@@ -395,7 +395,7 @@ ${wrapComment(contentType.name, {
 export type ${importsResult.typeName} = ${deliveryConfig.sdkTypes.contentItemOf}<${deliveryConfig.typedClientSchemaTypeName}, ${contentTypeNames.getCodenameTypeName(contentType)}, ${elementsTypeExpression}>;
 
 ${wrapComment(`Type representing all available element codenames for ${contentType.name}`, { disableComments: config.disableComments })}
-${getContentTypeElementCodenamesType(nameOfTypeRepresentingAllElementCodenames, flattenedElements)};
+${getContentTypeElementCodenamesType(nameOfTypeRepresentingAllElementCodenames, contentType)};
 
 ${getAllMultipleChoiceTypeCodes(contentType, flattenedElements)}
 `,
@@ -418,22 +418,12 @@ ${getAllMultipleChoiceTypeCodes(contentType, flattenedElements)}
 	const getMultipleChoiceOptionCodenames = (options: readonly MultipleChoiceOption[]): readonly string[] =>
 		options.map((option) => option.codename).filter((codename): codename is string => !!codename);
 
-	const getMultipleChoiceTypeCode = (
-		typeOrSnippet: ContentTypeOrSnippet,
-		flattenedElement: FlattenedElement,
-		options: readonly MultipleChoiceOption[],
-	): string => {
-		const baseName = getMultipleChoiceBaseName(typeOrSnippet, flattenedElement);
-
+	const getMultipleChoiceTypeCode = (typeOrSnippet: ContentTypeOrSnippet, flattenedElement: FlattenedElement): string => {
 		return deliveryUtils.getCodeOfDeliveryEntity({
-			codenames: getMultipleChoiceOptionCodenames(options),
+			typeExpression: `${getSchemaPathOf(typeOrSnippet, flattenedElement.codename)}["options"][number]`,
 			disableComments: config.disableComments,
 			extendedType: "Multiple choice option",
-			names: {
-				codenamesTypeName: getMultipleChoiceTypeName(typeOrSnippet, flattenedElement),
-				valuesPropertyName: `${resolveCase(baseName, "camelCase")}MultipleChoiceOptions`,
-				typeGuardFunctionName: `is${baseName}MultipleChoiceOption`,
-			},
+			codenamesTypeName: getMultipleChoiceTypeName(typeOrSnippet, flattenedElement),
 		});
 	};
 
@@ -451,11 +441,7 @@ ${getAllMultipleChoiceTypeCodes(contentType, flattenedElements)}
 							if (!getMultipleChoiceOptionCodenames(multipleChoiceElement.multipleChoiceOptions ?? []).length) {
 								return undefined;
 							}
-							return getMultipleChoiceTypeCode(
-								typeOrSnippet,
-								multipleChoiceElement,
-								multipleChoiceElement.multipleChoiceOptions ?? [],
-							);
+							return getMultipleChoiceTypeCode(typeOrSnippet, multipleChoiceElement);
 						})
 						.otherwise(() => undefined);
 				})
@@ -530,12 +516,18 @@ ${getAllMultipleChoiceTypeCodes(contentType, flattenedElements)}
 		}ElementCodenames`;
 	};
 
-	const getContentTypeElementCodenamesType = (typeName: string, flattenedElements: readonly FlattenedElement[]): string => {
-		if (flattenedElements.length === 0) {
-			return `export type ${typeName} = never`;
-		}
-		return `export type ${typeName} = ${flattenedElements.map((element) => `'${element.codename}'`).join(" | ")};`;
-	};
+	/**
+	 * Indexed access to a content type or snippet in the schema type, so codenames are derived from the schema value.
+	 */
+	const getSchemaPathOf = (typeOrSnippet: ContentTypeOrSnippet, ...keys: readonly string[]): string =>
+		deliveryUtils.getSchemaPath(
+			typeOrSnippet instanceof ContentTypeModels.ContentType ? "contentTypes" : "snippets",
+			typeOrSnippet.codename,
+			...keys,
+		);
+
+	const getContentTypeElementCodenamesType = (typeName: string, typeOrSnippet: ContentTypeOrSnippet): string =>
+		`export type ${typeName} = keyof ${getSchemaPathOf(typeOrSnippet)};`;
 
 	const mapElementType = (typeOrSnippet: ContentTypeOrSnippet, element: FlattenedElement): string | undefined => {
 		return match(element)

@@ -12,25 +12,15 @@
  * -------------------------------------------------------------------------------
  */
 
+import type { ContentTypeCodenameOf } from "@kontent-ai/delivery-sdk";
 import type { ActorItem } from "../types/actor-type.generated.js";
 import type { MovieItem } from "../types/movie-type.generated.js";
-
-/*
- * Array of all type codenames
- */
-export const typeCodenames = ["actor", "movie"] as const;
+import type { TypedClientSchema } from "./main.system.generated.js";
 
 /*
  * Type representing all type codenames
  */
-export type TypeCodenames = (typeof typeCodenames)[number];
-
-/*
- * Typeguard for type codename
- */
-export function isTypeCodename(value: string | undefined | null): value is TypeCodenames {
-	return typeof value === "string" && (typeCodenames as readonly string[]).includes(value);
-}
+export type TypeCodenames = ContentTypeCodenameOf<TypedClientSchema>;
 
 /*
  * Union of all content items with narrowed types. Use this instead of 'ContentItemPayload' for increased type safety.

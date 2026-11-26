@@ -8,18 +8,6 @@ import type { TypeCodenames } from "../system/types.generated.js";
 export type ContentTypeContentTypeWithGuidelinesOnlyCodename = keyof Pick<Record<TypeCodenames, null>, "content_type_with_guidelines_only">;
 
 /*
- * Typeguard for codename of 'Content type with guidelines only' type
- */
-export function isContentTypeContentTypeWithGuidelinesOnlyCodename(
-	value: string | undefined | null,
-): value is ContentTypeContentTypeWithGuidelinesOnlyCodename {
-	return (
-		typeof value === "string" &&
-		value === ("content_type_with_guidelines_only" satisfies ContentTypeContentTypeWithGuidelinesOnlyCodename)
-	);
-}
-
-/*
  * Content type with guidelines only
  *
  * Id: 7e38a995-b4d7-46c9-92a4-4359241fa5ef
@@ -34,4 +22,5 @@ export type ContentTypeContentTypeWithGuidelinesOnlyItem = ContentItemOf<
 /*
  * Type representing all available element codenames for Content type with guidelines only
  */
-export type ContentTypeContentTypeWithGuidelinesOnlyElementCodenames = never;
+export type ContentTypeContentTypeWithGuidelinesOnlyElementCodenames =
+	keyof TypedClientSchema["contentTypes"]["content_type_with_guidelines_only"];

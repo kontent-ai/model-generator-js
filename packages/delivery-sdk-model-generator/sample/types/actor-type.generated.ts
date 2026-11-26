@@ -22,13 +22,6 @@ import type { TypeCodenames } from "../system/types.generated.js";
 export type ActorCodename = keyof Pick<Record<TypeCodenames, null>, "actor">;
 
 /*
- * Typeguard for codename of 'Actor' type
- */
-export function isActorCodename(value: string | undefined | null): value is ActorCodename {
-	return typeof value === "string" && value === ("actor" satisfies ActorCodename);
-}
-
-/*
  * Actor
  *
  * Id: 58099989-319f-495f-aa36-cb3710854e36
@@ -84,4 +77,4 @@ export type ActorItem = ContentItemOf<
 /*
  * Type representing all available element codenames for Actor
  */
-export type ActorElementCodenames = "url" | "first_name" | "last_name" | "photo";
+export type ActorElementCodenames = keyof TypedClientSchema["contentTypes"]["actor"];

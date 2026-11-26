@@ -9,13 +9,6 @@ import type { PageItem } from "../types/page-type.generated.js";
 export type WebSpotlightRootCodename = keyof Pick<Record<TypeCodenames, null>, "web_spotlight_root">;
 
 /*
- * Typeguard for codename of 'Web spotlight root' type
- */
-export function isWebSpotlightRootCodename(value: string | undefined | null): value is WebSpotlightRootCodename {
-	return typeof value === "string" && value === ("web_spotlight_root" satisfies WebSpotlightRootCodename);
-}
-
-/*
  * Web spotlight root
  *
  * Id: 7e8ca9f3-7f06-44d6-b9db-ae4905531365
@@ -61,4 +54,4 @@ export type WebSpotlightRootItem = ContentItemOf<
 /*
  * Type representing all available element codenames for Web spotlight root
  */
-export type WebSpotlightRootElementCodenames = "title" | "subpages" | "content";
+export type WebSpotlightRootElementCodenames = keyof TypedClientSchema["contentTypes"]["web_spotlight_root"];

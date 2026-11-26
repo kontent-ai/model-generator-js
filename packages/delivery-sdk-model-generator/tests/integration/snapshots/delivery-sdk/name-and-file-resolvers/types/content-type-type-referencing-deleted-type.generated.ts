@@ -8,15 +8,6 @@ import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
 export type ContentTypeTypeReferencingDeletedTypeCodename = keyof Pick<Record<TypeCodenames, null>, "type_referencing_deleted_type">;
 
 /*
- * Typeguard for codename of 'Type referencing deleted type' type
- */
-export function isContentTypeTypeReferencingDeletedTypeCodename(
-	value: string | undefined | null,
-): value is ContentTypeTypeReferencingDeletedTypeCodename {
-	return typeof value === "string" && value === ("type_referencing_deleted_type" satisfies ContentTypeTypeReferencingDeletedTypeCodename);
-}
-
-/*
  * Type referencing deleted type
  *
  * Id: f7562083-7230-4c20-9136-620ee7a92534
@@ -51,4 +42,5 @@ export type ContentTypeTypeReferencingDeletedTypeItem = ContentItemOf<
 /*
  * Type representing all available element codenames for Type referencing deleted type
  */
-export type ContentTypeTypeReferencingDeletedTypeElementCodenames = "rich_text_with_invalid_type" | "linked_items_with_invalid_type";
+export type ContentTypeTypeReferencingDeletedTypeElementCodenames =
+	keyof TypedClientSchema["contentTypes"]["type_referencing_deleted_type"];

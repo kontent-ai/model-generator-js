@@ -12,6 +12,7 @@
  * -------------------------------------------------------------------------------
  */
 
+import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TaxonomyCodenames } from "../system/taxonomies.generated.js";
 
 /*
@@ -20,25 +21,6 @@ import type { TaxonomyCodenames } from "../system/taxonomies.generated.js";
 export type ReleaseCategoryTaxonomyCodename = keyof Pick<Record<TaxonomyCodenames, null>, "releasecategory">;
 
 /*
- * Typeguard for codename of 'Release Category' taxonomy
- */
-export function isReleaseCategoryTaxonomyCodename(value: string | undefined | null): value is ReleaseCategoryTaxonomyCodename {
-	return typeof value === "string" && value === ("releasecategory" satisfies ReleaseCategoryTaxonomyCodename);
-}
-
-/*
- * Array of all taxonomy term codenames
- */
-export const releaseCategoryTaxonomyTermCodenames = ["global_release", "local_release", "us_only"] as const;
-
-/*
  * Type representing all taxonomy term codenames
  */
-export type ReleaseCategoryTaxonomyTermCodenames = (typeof releaseCategoryTaxonomyTermCodenames)[number];
-
-/*
- * Typeguard for taxonomy term codename
- */
-export function isReleaseCategoryTaxonomyTermCodename(value: string | undefined | null): value is ReleaseCategoryTaxonomyTermCodenames {
-	return typeof value === "string" && (releaseCategoryTaxonomyTermCodenames as readonly string[]).includes(value);
-}
+export type ReleaseCategoryTaxonomyTermCodenames = TypedClientSchema["taxonomies"]["releasecategory"][number];

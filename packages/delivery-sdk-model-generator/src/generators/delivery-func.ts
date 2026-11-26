@@ -38,6 +38,8 @@ export async function generateDeliveryModelsAsync(config: GenerateDeliveryModels
 		packageInfo: sdkInfo,
 		disableComments: config.disableComments ?? false,
 		environmentInfo,
+		// generated delivery models are type-only, so re-export them without runtime imports
+		barrelExportKind: "type",
 	});
 
 	const setFiles = await fileManager.getSetFilesAsync(files);

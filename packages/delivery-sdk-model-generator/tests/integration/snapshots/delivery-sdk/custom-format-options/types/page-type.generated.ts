@@ -8,13 +8,6 @@ import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
 export type PageCodename = keyof Pick<Record<TypeCodenames, null>, "page">;
 
 /*
- * Typeguard for codename of 'Page' type
- */
-export function isPageCodename(value: string | undefined | null): value is PageCodename {
-	return typeof value === "string" && value === ("page" satisfies PageCodename);
-}
-
-/*
  * Page
  *
  * Id: 4db6e2c7-c25b-4896-a05d-d20206234c04
@@ -79,23 +72,9 @@ export type PageItem = ContentItemOf<
 /*
  * Type representing all available element codenames for Page
  */
-export type PageElementCodenames = "title" | "url" | "show_in_navigation" | "subpages" | "content";
-
-/*
- * Array of all multiple choice option codenames
- */
-export const pageShowInNavigationMultipleChoiceOptions = ["yes", "no"] as const;
+export type PageElementCodenames = keyof TypedClientSchema["contentTypes"]["page"];
 
 /*
  * Type representing all multiple choice option codenames
  */
-export type PageShowInNavigationMultipleChoiceOptions = (typeof pageShowInNavigationMultipleChoiceOptions)[number];
-
-/*
- * Typeguard for multiple choice option codename
- */
-export function isPageShowInNavigationMultipleChoiceOption(
-	value: string | undefined | null,
-): value is PageShowInNavigationMultipleChoiceOptions {
-	return typeof value === "string" && (pageShowInNavigationMultipleChoiceOptions as readonly string[]).includes(value);
-}
+export type PageShowInNavigationMultipleChoiceOptions = TypedClientSchema["contentTypes"]["page"]["show_in_navigation"]["options"][number];

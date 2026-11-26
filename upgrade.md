@@ -107,12 +107,26 @@ export type CoreDeliveryClient = IDeliveryClient<CoreClientTypes>;
 export type TypedClientSchema = DeliveryClientSchema<{
 	readonly languageCodenames: readonly ["en", "cz", "German"];
 	readonly contentTypes: {
-		readonly movie: readonly ["title", "plot", "released" /* ... */];
+		readonly movie: { readonly title: { readonly type: "text" }; readonly plot: { readonly type: "rich_text" } /* ... */ };
+	};
+	readonly snippets: {
+		readonly seo_metadata: { readonly seo_metadata__meta_title: { readonly type: "text" } /* ... */ };
 	};
 	// ...
 }>;
-export type TypedDeliveryClient = DeliveryClient<TypedClientSchema>;
+export type TypedDeliveryClient = DeliveryClient<TypedClientSchema, TypedItem>;
 ```
+
+#### Codename constants and type guards
+
+Generated delivery models are type-only: they add no code to your bundle. Codename arrays (`languageCodenames`,
+`workflowStepCodenames`, `movieCategoryMultipleChoiceOptions`, ...) and codename type guards (`isLanguageCodename`,
+`isMovieCodename`, `isDefaultWorkflowStepCodename`, ...) are no longer generated, and the barrel `index.ts` re-exports
+with `export type *`.
+
+Codename types (`LanguageCodenames`, `MovieCodename`, `DefaultWorkflowStepCodenames`, ...) are still generated, derived
+from `TypedClientSchema` (e.g. `TypedClientSchema["workflows"]["default"][number]`), so the schema is the only place
+the codenames are listed. The schema also lists content type snippets (`snippets`).
 
 #### Content types
 
@@ -122,7 +136,7 @@ Content type models are built with `ContentItemOf` and end with `Item` instead o
 | ---------------------------------------- | ------------------------------------ |
 | `MovieType`                              | `MovieItem`                          |
 | `MovieTypeCodename`                      | `MovieCodename`                      |
-| `isMovieTypeCodename`                    | `isMovieCodename`                    |
+| `isMovieTypeCodename`                    | Removed                              |
 | `isMovieType`                            | Removed, use `isContentItemOfType(item, "movie")` from the SDK |
 | `MovieTypeElementCodenames`              | `MovieElementCodenames`              |
 | `MovieTypeCategoryMultipleChoiceOptions` | `MovieCategoryMultipleChoiceOptions` |

@@ -10,9 +10,7 @@ import {
 	type GeneratedFile,
 	type GeneratedSet,
 	type GeneratedTypeModel,
-	getAllWorkflowSteps,
 	getImporter,
-	getWorkflowSteps,
 	type ModuleFileExtension,
 	wrapComment,
 } from "@kontent-ai/model-generator-shared";
@@ -78,36 +76,86 @@ export function getDeliveryEntityGenerator<T extends DeliveryEntityType>(
 		return config.entityType.toLowerCase();
 	};
 
-	const getEntityTypeGuardFunction = (entity: Readonly<DeliveryEntity>): string => {
-		return deliveryUtils.getCodenameTypeguardFunctionCode({
-			codenameTypeName: entityNames.getCodenameTypeName(entity),
-			typeGuardName: entityNames.getTypeguardFunctionName(entity),
-			entity,
-		});
-	};
-
 	const getOverviewFileCode = (): string => {
 		const { imports, code } = getOverviewFileExtraCode() ?? {};
 		const extraCode = code ? `\n${code}` : "";
 
 		return `
-            ${imports?.length ? `${imports.join("\n")}\n` : ""}${deliveryUtils.getCodeOfDeliveryEntity({
-				codenames: config.entities.map((m) => m.codename),
+            ${[...getOverviewSchemaImports(), ...(imports ?? [])].join("\n")}
+            ${deliveryUtils.getCodeOfDeliveryEntity({
+				typeExpression: getOverviewTypeExpression(),
 				disableComments: config.disableComments,
-				names: {
-					codenamesTypeName: entityNames.codenamesTypeName,
-					typeGuardFunctionName: entityNames.codenamesTypeguardFunctionName,
-					valuesPropertyName: entityNames.codenamesValuePropertyName,
-				},
+				codenamesTypeName: entityNames.codenamesTypeName,
 				extendedType: config.entityType,
 			})}${extraCode}`;
 	};
 
+	/**
+	 * SDK helper used to derive the codenames of each entity type from the schema type.
+	 */
+	const getOverviewSdkHelpers = (): readonly string[] =>
+		match<DeliveryEntityType>(config.entityType)
+			.returnType<readonly string[]>()
+			.with("Language", () => ["LanguageCodenameOf"])
+			.with("Collection", () => ["CollectionCodenameOf"])
+			.with("Workflow", () => ["WorkflowCodenameOf", "WorkflowStepCodenameOf"])
+			.with("Taxonomy", () => ["TaxonomyCodenameOf"])
+			.with("Type", () => ["ContentTypeCodenameOf"])
+			.with("Snippet", () => ["SnippetCodenameOf"])
+			.with("Element", () => [])
+			.exhaustive();
+
+	const getOverviewTypeExpression = (): string => {
+		const schema = deliveryConfig.typedClientSchemaTypeName;
+
+		return (
+			match<DeliveryEntityType>(config.entityType)
+				.returnType<string>()
+				.with("Language", () => `LanguageCodenameOf<${schema}>`)
+				.with("Collection", () => `CollectionCodenameOf<${schema}>`)
+				.with("Workflow", () => `WorkflowCodenameOf<${schema}>`)
+				.with("Taxonomy", () => `TaxonomyCodenameOf<${schema}>`)
+				.with("Type", () => `ContentTypeCodenameOf<${schema}>`)
+				.with("Snippet", () => `SnippetCodenameOf<${schema}>`)
+				// element codenames of all content types and snippets (exact, also for content types without elements)
+				.with("Element", () =>
+					(["contentTypes", "snippets"] as const)
+						.map(
+							(group) =>
+								`{ [TCodename in keyof ${schema}["${group}"]]: keyof ${schema}["${group}"][TCodename] }[keyof ${schema}["${group}"]]`,
+						)
+						.join(" | "),
+				)
+				.exhaustive()
+		);
+	};
+
+	const getOverviewSchemaImports = (): readonly string[] => [
+		...(getOverviewSdkHelpers().length
+			? [
+					importer.importType({
+						filePathOrPackage: deliveryConfig.npmPackageName,
+						importValue: [...getOverviewSdkHelpers()],
+					}),
+				]
+			: []),
+		importer.importType({
+			filePathOrPackage: `./${deliveryConfig.mainSystemFilename}.ts`,
+			importValue: deliveryConfig.typedClientSchemaTypeName,
+		}),
+	];
+
+	const getEntitySchemaImport = (): string =>
+		importer.importType({
+			filePathOrPackage: `../${deliveryConfig.systemTypesFolderName}/${deliveryConfig.mainSystemFilename}.ts`,
+			importValue: deliveryConfig.typedClientSchemaTypeName,
+		});
+
 	const getEntityCode = (entity: Readonly<DeliveryEntity>): string => {
 		const extraCode = getEntityExtraCode(entity);
 
-		// Snippets don't need a codename type/typeguard — they aren't queried by their own codename, and their model
-		// (the 'SnippetOf' type, element codenames and typeguard) is self-contained.
+		// Snippets don't need a codename type: they aren't queried by their own codename, and their model
+		// (the 'SnippetOf' type and element codenames) is self-contained.
 		if (config.entityType === "Snippet") {
 			return `
             ${extraCode?.imports.length ? `${extraCode.imports.join("\n")}\n` : ""}${extraCode?.code ?? ""}
@@ -126,9 +174,7 @@ export function getDeliveryEntityGenerator<T extends DeliveryEntityType>(
 
             ${getEntityComment(`Type representing codename of '${entity.name}' ${getEntityTypeNameForComment()}`)}
             ${getEntityTypeCode()}
-
-            ${getEntityComment(`Typeguard for codename of '${entity.name}' ${getEntityTypeNameForComment()}`)}
-            ${getEntityTypeGuardFunction(entity)}${extraCode ? `\n${extraCode.code}` : ""}
+${extraCode ? `\n${extraCode.code}` : ""}
             `;
 	};
 
@@ -161,10 +207,6 @@ export function getDeliveryEntityGenerator<T extends DeliveryEntityType>(
 				| undefined
 			>()
 			.with("Workflow", (workflowDeliveryType) => {
-				const workflowStepCodenames: readonly string[] = getAllWorkflowSteps(
-					config.entities.filter((m) => m instanceof WorkflowModels.Workflow),
-				).map((m) => m.codename);
-
 				const workflowStepNames = getDeliveryEntityNamesGenerator({
 					...{
 						nameResolvers: config.deliveryGeneratorConfig.nameResolvers ?? undefined,
@@ -176,13 +218,9 @@ export function getDeliveryEntityGenerator<T extends DeliveryEntityType>(
 				return {
 					imports: [],
 					code: deliveryUtils.getCodeOfDeliveryEntity({
-						codenames: workflowStepCodenames,
+						typeExpression: `WorkflowStepCodenameOf<${deliveryConfig.typedClientSchemaTypeName}>`,
 						disableComments: config.disableComments,
-						names: {
-							codenamesTypeName: workflowStepNames.allStepsNames.codenamesTypeName,
-							typeGuardFunctionName: workflowStepNames.allStepsNames.typeguardFunctionName,
-							valuesPropertyName: workflowStepNames.allStepsNames.valuesPropertyName,
-						},
+						codenamesTypeName: workflowStepNames.allStepsNames.codenamesTypeName,
 						extendedType: "Workflow step",
 					}),
 				};
@@ -240,15 +278,11 @@ export function getDeliveryEntityGenerator<T extends DeliveryEntityType>(
 				}).getEntityNames();
 
 				return {
-					imports: [],
+					imports: [getEntitySchemaImport()],
 					code: deliveryUtils.getCodeOfDeliveryEntity({
 						disableComments: config.disableComments,
-						codenames: getWorkflowSteps(workflow).map((m) => m.codename),
-						names: {
-							codenamesTypeName: workflowStepNames.stepsNames.codenamesTypeName(workflow),
-							typeGuardFunctionName: workflowStepNames.stepsNames.typeguardFunctionName(workflow),
-							valuesPropertyName: workflowStepNames.stepsNames.valuesPropertyName(workflow),
-						},
+						typeExpression: `${deliveryUtils.getSchemaPath("workflows", workflow.codename)}[number]`,
+						codenamesTypeName: workflowStepNames.stepsNames.codenamesTypeName(workflow),
 						extendedType: "Workflow step",
 					}),
 				};
@@ -263,15 +297,11 @@ export function getDeliveryEntityGenerator<T extends DeliveryEntityType>(
 				}).getEntityNames();
 
 				return {
-					imports: [],
+					imports: [getEntitySchemaImport()],
 					code: deliveryUtils.getCodeOfDeliveryEntity({
-						codenames: deliveryUtils.getTaxonomyTermCodenames(taxonomy.terms),
+						typeExpression: `${deliveryUtils.getSchemaPath("taxonomies", taxonomy.codename)}[number]`,
 						disableComments: config.disableComments,
-						names: {
-							codenamesTypeName: termEntityNames.termsNames.codenamesTypeName(taxonomy),
-							typeGuardFunctionName: termEntityNames.termsNames.typeguardFunctionName(taxonomy),
-							valuesPropertyName: termEntityNames.termsNames.valuesPropertyName(taxonomy),
-						},
+						codenamesTypeName: termEntityNames.termsNames.codenamesTypeName(taxonomy),
 						extendedType: "Taxonomy term",
 					}),
 				};

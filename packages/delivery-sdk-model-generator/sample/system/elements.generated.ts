@@ -12,35 +12,15 @@
  * -------------------------------------------------------------------------------
  */
 
-/*
- * Array of all element codenames
- */
-export const elementCodenames = [
-	"url",
-	"first_name",
-	"last_name",
-	"photo",
-	"title",
-	"plot",
-	"released",
-	"length",
-	"poster",
-	"category",
-	"stars",
-	"seoname",
-	"releasecategory",
-	"seo_metadata__meta_title",
-	"seo_metadata__meta_description",
-] as const;
+import type { TypedClientSchema } from "./main.system.generated.js";
 
 /*
  * Type representing all element codenames
  */
-export type ElementCodenames = (typeof elementCodenames)[number];
-
-/*
- * Typeguard for element codename
- */
-export function isElementCodename(value: string | undefined | null): value is ElementCodenames {
-	return typeof value === "string" && (elementCodenames as readonly string[]).includes(value);
-}
+export type ElementCodenames =
+	| {
+			[TCodename in keyof TypedClientSchema["contentTypes"]]: keyof TypedClientSchema["contentTypes"][TCodename];
+	  }[keyof TypedClientSchema["contentTypes"]]
+	| {
+			[TCodename in keyof TypedClientSchema["snippets"]]: keyof TypedClientSchema["snippets"][TCodename];
+	  }[keyof TypedClientSchema["snippets"]];

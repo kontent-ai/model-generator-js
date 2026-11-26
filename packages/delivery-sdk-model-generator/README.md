@@ -130,9 +130,10 @@ if (isContentItemOfType(item, "movie")) {
 }
 ```
 
-Besides the item models, the generator emits codename constants, unions and codename type guards for content types,
-elements, taxonomy terms, multiple choice options, languages, collections and workflow steps. Narrow items with the
-SDK guards `isContentItemOfType(item, "movie")` and `isContentItemWithSnippet(item, "seo_metadata")`.
+Generated models are type-only, so they add no code to your bundle. Besides the item models, the generator emits
+codename types for content types, snippets, elements, taxonomy terms, multiple choice options, languages, collections
+and workflow steps, all derived from `TypedClientSchema`. Narrow items with the SDK guards
+`isContentItemOfType(item, "movie")` and `isContentItemWithSnippet(item, "seo_metadata")`.
 
 ## Sample models
 
