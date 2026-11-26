@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames } from "../system/types.generated.js";
 import type { ContentTypeCircularReferenceTypeABItem } from "../types/content-type-circular-reference-type-a-b.generated.js";
@@ -44,15 +44,3 @@ export type ContentTypeCircularReferenceTypeBAItem = ContentItemOf<
  * Type representing all available element codenames for Circular reference type B -> A
  */
 export type ContentTypeCircularReferenceTypeBAElementCodenames = "items";
-
-/*
- * Type guard for Circular reference type B -> A
- *
- * Id: 919bdcad-fe8e-4f56-9a63-346154b6f6e2
- * Codename: circular_reference_type_b____a
- */
-export function isContentTypeCircularReferenceTypeBAItem(
-	item: ContentItemPayload<TypedClientSchema> | undefined | null,
-): item is ContentTypeCircularReferenceTypeBAItem {
-	return isContentTypeCircularReferenceTypeBACodename(item?.system.type);
-}

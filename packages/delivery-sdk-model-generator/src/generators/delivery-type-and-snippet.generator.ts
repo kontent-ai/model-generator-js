@@ -280,8 +280,6 @@ export function getDeliveryTypeAndSnippetGenerator(config: DeliveryTypeAndSnippe
 	): readonly string[] => {
 		return sortAlphabetically(
 			[
-				// type guards (content type & snippet) reference 'ContentItemPayload'; the wrapper type differs per entity
-				deliveryConfig.sdkTypes.contentItemPayload,
 				...(typeOrSnippet instanceof ContentTypeSnippetModels.ContentTypeSnippet
 					? [deliveryConfig.sdkTypes.snippetOf]
 					: [deliveryConfig.sdkTypes.contentItemOf]),
@@ -339,9 +337,6 @@ export type ${importsResult.typeName} = ${deliveryConfig.sdkTypes.snippetOf}<${d
 
 ${wrapComment(`Type representing all available element codenames for ${snippet.name}`, { disableComments: config.disableComments })}
 ${getContentTypeElementCodenamesType(nameOfTypeRepresentingAllElementCodenames, flattenedElements)}
-
-${wrapComment(`Type guard for ${snippet.name}`, { disableComments: config.disableComments })}
-${getSnippetTypeGuardFunction(snippet, usingTypes)}
 
 ${getAllMultipleChoiceTypeCodes(snippet, flattenedElements)}
 `,
@@ -401,25 +396,6 @@ export type ${importsResult.typeName} = ${deliveryConfig.sdkTypes.contentItemOf}
 
 ${wrapComment(`Type representing all available element codenames for ${contentType.name}`, { disableComments: config.disableComments })}
 ${getContentTypeElementCodenamesType(nameOfTypeRepresentingAllElementCodenames, flattenedElements)};
-
-${wrapComment(`Type guard for ${contentType.name}`, {
-	disableComments: config.disableComments,
-	lines: [
-		{
-			name: "Id",
-			value: contentType.id,
-		},
-		{
-			name: "Codename",
-			value: contentType.codename,
-		},
-		{
-			name: "External Id",
-			value: contentType.externalId,
-		},
-	],
-})}
-${getContentItemTypeGuardFunction(contentType)};
 
 ${getAllMultipleChoiceTypeCodes(contentType, flattenedElements)}
 `,
@@ -638,29 +614,6 @@ ${getAllMultipleChoiceTypeCodes(contentType, flattenedElements)}
 		}
 
 		return types.map((type) => contentTypeNames.getEntityName(type));
-	};
-
-	const getContentItemTypeGuardFunction = (contentType: Readonly<ContentTypeModels.ContentType>): string => {
-		const contentItemTypeName = contentTypeNames.getEntityName(contentType);
-		const typeGuardFunctionName = contentTypeNames.typeNames.typeguardFunctionName(contentType);
-		const codenameTypeGuardFunctionName = contentTypeNames.getTypeguardFunctionName(contentType);
-
-		return `export function ${typeGuardFunctionName}(item: ${deliveryConfig.sdkTypes.contentItemPayload}<${deliveryConfig.typedClientSchemaTypeName}> | undefined | null): item is ${contentItemTypeName} {
-                return ${codenameTypeGuardFunctionName}(item?.system.type);
-            }`;
-	};
-
-	const getSnippetTypeGuardFunction = (
-		snippet: Readonly<ContentTypeSnippetModels.ContentTypeSnippet>,
-		usingTypes: readonly Readonly<ContentTypeModels.ContentType>[],
-	): string => {
-		const snippetTypeName = snippetNames.getEntityName(snippet);
-		const typeGuardFunctionName = snippetNames.snippetItemNames.typeguardFunctionName(snippet);
-		const usingCodenames = usingTypes.map((type) => `'${type.codename}'`).join(", ");
-
-		return `export function ${typeGuardFunctionName}(item: ${deliveryConfig.sdkTypes.contentItemPayload}<${deliveryConfig.typedClientSchemaTypeName}> | undefined | null): item is ${snippetTypeName} {
-                return !!item && ([${usingCodenames}] as readonly string[]).includes(item.system.type);
-            }`;
 	};
 
 	return {

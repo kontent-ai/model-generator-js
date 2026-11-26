@@ -203,7 +203,7 @@ export function getDeliveryEntityGenerator<T extends DeliveryEntityType>(
 					 ${wrapComment(`Union of all content items with narrowed types. Use this instead of '${deliveryConfig.sdkTypes.contentItemPayload}' for increased type safety.`, { disableComments: config.disableComments })}
 					 ${deliveryUtils.getTypedItemCode(
 							config.entities.filter((m) => m instanceof ContentTypeModels.ContentType),
-							entityNames as DeliveryEntityNames<"Type">,
+							entityNames,
 						)}
 
 					${getEntityComment("Type mapping for codename & type. Can be used for type safe access to type based on the codename of type.")}

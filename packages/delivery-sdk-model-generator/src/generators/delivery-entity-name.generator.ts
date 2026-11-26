@@ -1,4 +1,4 @@
-import type { ContentTypeModels, ContentTypeSnippetModels, TaxonomyModels, WorkflowModels } from "@kontent-ai/management-sdk";
+import type { TaxonomyModels, WorkflowModels } from "@kontent-ai/management-sdk";
 import {
 	type FilenameResolver,
 	mapFilename,
@@ -46,16 +46,8 @@ type AdditionalEntityNamesMap = {
 			readonly typeguardFunctionName: (workflow: Readonly<WorkflowModels.Workflow>) => string;
 		};
 	};
-	readonly Type: {
-		readonly typeNames: {
-			readonly typeguardFunctionName: (type: Readonly<ContentTypeModels.ContentType>) => string;
-		};
-	};
-	readonly Snippet: {
-		readonly snippetItemNames: {
-			readonly typeguardFunctionName: (snippet: Readonly<ContentTypeSnippetModels.ContentTypeSnippet>) => string;
-		};
-	};
+	readonly Type: NonNullable<unknown>;
+	readonly Snippet: NonNullable<unknown>;
 	readonly Language: NonNullable<unknown>;
 	readonly Collection: NonNullable<unknown>;
 	readonly Element: NonNullable<unknown>;
@@ -150,16 +142,8 @@ function getAdditionalEntityNames<T extends DeliveryEntityType>(
 				typeguardFunctionName: resolveCase("isWorkflowStepCodename", "camelCase"),
 			},
 		}),
-		Type: () => ({
-			typeNames: {
-				typeguardFunctionName: mapName(nameResolver, "pascalCase", { prefix: "is", suffix: "Item" }),
-			},
-		}),
-		Snippet: () => ({
-			snippetItemNames: {
-				typeguardFunctionName: mapName(nameResolver, "pascalCase", { prefix: "is" }),
-			},
-		}),
+		Type: () => ({}),
+		Snippet: () => ({}),
 		Language: () => ({}),
 		Collection: () => ({}),
 		Element: () => ({}),

@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
 
@@ -25,10 +25,6 @@ export type PageItem = ContentItemOf<
 >;
 
 export type PageElementCodenames = "title" | "url" | "show_in_navigation" | "subpages" | "content";
-
-export function isPageItem(item: ContentItemPayload<TypedClientSchema> | undefined | null): item is PageItem {
-	return isPageCodename(item?.system.type);
-}
 
 export const pageShowInNavigationMultipleChoiceOptions = ["yes", "no"] as const;
 

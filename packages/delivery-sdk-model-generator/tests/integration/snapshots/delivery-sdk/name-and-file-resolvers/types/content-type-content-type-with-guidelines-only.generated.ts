@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames } from "../system/types.generated.js";
 
@@ -35,15 +35,3 @@ export type ContentTypeContentTypeWithGuidelinesOnlyItem = ContentItemOf<
  * Type representing all available element codenames for Content type with guidelines only
  */
 export type ContentTypeContentTypeWithGuidelinesOnlyElementCodenames = never;
-
-/*
- * Type guard for Content type with guidelines only
- *
- * Id: 7e38a995-b4d7-46c9-92a4-4359241fa5ef
- * Codename: content_type_with_guidelines_only
- */
-export function isContentTypeContentTypeWithGuidelinesOnlyItem(
-	item: ContentItemPayload<TypedClientSchema> | undefined | null,
-): item is ContentTypeContentTypeWithGuidelinesOnlyItem {
-	return isContentTypeContentTypeWithGuidelinesOnlyCodename(item?.system.type);
-}

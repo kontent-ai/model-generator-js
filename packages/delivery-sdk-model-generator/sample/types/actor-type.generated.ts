@@ -12,7 +12,7 @@
  * -------------------------------------------------------------------------------
  */
 
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames } from "../system/types.generated.js";
 
@@ -85,13 +85,3 @@ export type ActorItem = ContentItemOf<
  * Type representing all available element codenames for Actor
  */
 export type ActorElementCodenames = "url" | "first_name" | "last_name" | "photo";
-
-/*
- * Type guard for Actor
- *
- * Id: 58099989-319f-495f-aa36-cb3710854e36
- * Codename: actor
- */
-export function isActorItem(item: ContentItemPayload<TypedClientSchema> | undefined | null): item is ActorItem {
-	return isActorCodename(item?.system.type);
-}

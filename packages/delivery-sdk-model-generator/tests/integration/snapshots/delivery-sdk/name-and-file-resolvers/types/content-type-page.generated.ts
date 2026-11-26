@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
 
@@ -80,16 +80,6 @@ export type ContentTypePageItem = ContentItemOf<
  * Type representing all available element codenames for Page
  */
 export type ContentTypePageElementCodenames = "title" | "url" | "show_in_navigation" | "subpages" | "content";
-
-/*
- * Type guard for Page
- *
- * Id: 4db6e2c7-c25b-4896-a05d-d20206234c04
- * Codename: page
- */
-export function isContentTypePageItem(item: ContentItemPayload<TypedClientSchema> | undefined | null): item is ContentTypePageItem {
-	return isContentTypePageCodename(item?.system.type);
-}
 
 /*
  * Array of all multiple choice option codenames

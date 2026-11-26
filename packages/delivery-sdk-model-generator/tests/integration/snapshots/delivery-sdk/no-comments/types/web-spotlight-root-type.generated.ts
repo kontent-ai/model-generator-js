@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
 import type { PageItem } from "../types/page-type.generated.js";
@@ -22,7 +22,3 @@ export type WebSpotlightRootItem = ContentItemOf<
 >;
 
 export type WebSpotlightRootElementCodenames = "title" | "subpages" | "content";
-
-export function isWebSpotlightRootItem(item: ContentItemPayload<TypedClientSchema> | undefined | null): item is WebSpotlightRootItem {
-	return isWebSpotlightRootCodename(item?.system.type);
-}

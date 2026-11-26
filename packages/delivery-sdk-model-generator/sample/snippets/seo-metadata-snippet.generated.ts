@@ -12,7 +12,7 @@
  * -------------------------------------------------------------------------------
  */
 
-import type { ContentItemPayload, Elements, SnippetOf } from "@kontent-ai/delivery-sdk";
+import type { Elements, SnippetOf } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { MovieCodename } from "../types/movie-type.generated.js";
 
@@ -54,10 +54,3 @@ export type SEOMetadataSnippet = SnippetOf<
  * Type representing all available element codenames for SEO metadata
  */
 export type SEOMetadataSnippetElementCodenames = "seo_metadata__meta_title" | "seo_metadata__meta_description";
-
-/*
- * Type guard for SEO metadata
- */
-export function isSEOMetadataSnippet(item: ContentItemPayload<TypedClientSchema> | undefined | null): item is SEOMetadataSnippet {
-	return !!item && (["movie"] as readonly string[]).includes(item.system.type);
-}

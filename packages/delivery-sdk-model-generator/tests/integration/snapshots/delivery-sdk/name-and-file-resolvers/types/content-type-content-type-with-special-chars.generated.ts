@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames } from "../system/types.generated.js";
 
@@ -58,15 +58,3 @@ export type ContentTypeContentTypeWithSpecialCharsItem = ContentItemOf<
  * Type representing all available element codenames for 🐧 Content type with special chars #!_'
  */
 export type ContentTypeContentTypeWithSpecialCharsElementCodenames = "parrot__" | "_____numberelem_____________________";
-
-/*
- * Type guard for 🐧 Content type with special chars #!_'
- *
- * Id: 66bfcb40-edd7-4edf-8176-33517d0d6f80
- * Codename: _content_type_with_special_chars____
- */
-export function isContentTypeContentTypeWithSpecialCharsItem(
-	item: ContentItemPayload<TypedClientSchema> | undefined | null,
-): item is ContentTypeContentTypeWithSpecialCharsItem {
-	return isContentTypeContentTypeWithSpecialCharsCodename(item?.system.type);
-}

@@ -1,4 +1,4 @@
-import type { ContentItemPayload, Elements, SnippetOf } from "@kontent-ai/delivery-sdk";
+import type { Elements, SnippetOf } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
 import type {
@@ -57,10 +57,3 @@ export type SnippetSnippetAElementCodenames =
 	| "snippet_a__rich_text_with_all_allowed_item_types"
 	| "snippet_a__linked_items_with_specific_types"
 	| "snippet_a__text";
-
-/*
- * Type guard for Snippet A
- */
-export function isSnippetSnippetA(item: ContentItemPayload<TypedClientSchema> | undefined | null): item is SnippetSnippetA {
-	return !!item && (["content_type_with_all_elements", "content_type_with_snippet_only"] as readonly string[]).includes(item.system.type);
-}

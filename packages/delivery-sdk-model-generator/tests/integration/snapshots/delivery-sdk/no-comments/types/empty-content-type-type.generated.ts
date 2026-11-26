@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames } from "../system/types.generated.js";
 
@@ -11,7 +11,3 @@ export function isEmptyContentTypeCodename(value: string | undefined | null): va
 export type EmptyContentTypeItem = ContentItemOf<TypedClientSchema, EmptyContentTypeCodename, Record<string, never>>;
 
 export type EmptyContentTypeElementCodenames = never;
-
-export function isEmptyContentTypeItem(item: ContentItemPayload<TypedClientSchema> | undefined | null): item is EmptyContentTypeItem {
-	return isEmptyContentTypeCodename(item?.system.type);
-}

@@ -2,21 +2,14 @@
  * Compile-time check that the generated sample models work with the delivery SDK. Checked by `pnpm run typecheck`, never executed.
  */
 import { type ContentItemFilter, createDeliveryClient, isContentItemOfType } from "@kontent-ai/delivery-sdk";
-import {
-	type ActorItem,
-	isMovieItem,
-	type MovieItem,
-	type TypedClientSchema,
-	type TypedDeliveryClient,
-	type TypedItem,
-} from "../../sample/index.js";
+import type { ActorItem, MovieItem, TypedClientSchema, TypedDeliveryClient, TypedItem } from "../../sample/index.js";
 
 const use = (..._values: readonly unknown[]): void => undefined;
 
 const client: TypedDeliveryClient = createDeliveryClient<TypedClientSchema, TypedItem>({ apiMode: "public", environmentId: "x" });
 
 export async function responses(): Promise<void> {
-	const movies = await client.listContentItems({ contentTypes: ["movie"] }).fetchPage();
+	const movies = await client.listContentItems({ ofContentTypes: ["movie"] }).fetchPage();
 	const movieItems: readonly MovieItem[] = movies.payload.items;
 	const stars: readonly (ActorItem | MovieItem)[] | undefined = movieItems[0]?.elements.stars.items;
 	use(stars);
@@ -26,7 +19,7 @@ export async function responses(): Promise<void> {
 		const firstName: string = item.elements.first_name.value;
 		use(firstName);
 	}
-	if (isMovieItem(item)) {
+	if (isContentItemOfType(item, "movie")) {
 		const releaseCategory: "global_release" | "local_release" | "us_only" | undefined =
 			item.elements.releasecategory.value[0]?.codename;
 		use(releaseCategory);

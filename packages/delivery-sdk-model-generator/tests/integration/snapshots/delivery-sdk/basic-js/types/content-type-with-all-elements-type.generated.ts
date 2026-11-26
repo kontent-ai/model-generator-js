@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { SnippetASnippet } from "../snippets/snippet-a-snippet.generated.js";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
@@ -148,18 +148,6 @@ export type ContentTypeWithAllElementsElementCodenames =
 	| "snippet_a__linked_items_with_specific_types"
 	| "snippet_a__text"
 	| "taxonomy_element";
-
-/*
- * Type guard for Content type with all elements
- *
- * Id: 071c7591-e7f0-41ac-984f-7a3db35f97e8
- * Codename: content_type_with_all_elements
- */
-export function isContentTypeWithAllElementsItem(
-	item: ContentItemPayload<TypedClientSchema> | undefined | null,
-): item is ContentTypeWithAllElementsItem {
-	return isContentTypeWithAllElementsCodename(item?.system.type);
-}
 
 /*
  * Array of all multiple choice option codenames

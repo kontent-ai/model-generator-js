@@ -12,7 +12,7 @@
  * -------------------------------------------------------------------------------
  */
 
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { SEOMetadataSnippet } from "../snippets/seo-metadata-snippet.generated.js";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
@@ -150,16 +150,6 @@ export type MovieElementCodenames =
 	| "releasecategory"
 	| "seo_metadata__meta_title"
 	| "seo_metadata__meta_description";
-
-/*
- * Type guard for Movie
- *
- * Id: b0c0f9c2-ffb6-4e62-bac9-34e14172dd8c
- * Codename: movie
- */
-export function isMovieItem(item: ContentItemPayload<TypedClientSchema> | undefined | null): item is MovieItem {
-	return isMovieCodename(item?.system.type);
-}
 
 /*
  * Array of all multiple choice option codenames

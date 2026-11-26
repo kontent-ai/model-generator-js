@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload, Elements } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
 
@@ -52,15 +52,3 @@ export type ContentTypeTypeReferencingDeletedTypeItem = ContentItemOf<
  * Type representing all available element codenames for Type referencing deleted type
  */
 export type ContentTypeTypeReferencingDeletedTypeElementCodenames = "rich_text_with_invalid_type" | "linked_items_with_invalid_type";
-
-/*
- * Type guard for Type referencing deleted type
- *
- * Id: f7562083-7230-4c20-9136-620ee7a92534
- * Codename: type_referencing_deleted_type
- */
-export function isContentTypeTypeReferencingDeletedTypeItem(
-	item: ContentItemPayload<TypedClientSchema> | undefined | null,
-): item is ContentTypeTypeReferencingDeletedTypeItem {
-	return isContentTypeTypeReferencingDeletedTypeCodename(item?.system.type);
-}

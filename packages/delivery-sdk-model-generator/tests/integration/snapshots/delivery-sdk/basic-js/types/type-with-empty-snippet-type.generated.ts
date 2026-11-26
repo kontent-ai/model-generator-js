@@ -1,4 +1,4 @@
-import type { ContentItemOf, ContentItemPayload } from "@kontent-ai/delivery-sdk";
+import type { ContentItemOf } from "@kontent-ai/delivery-sdk";
 import type { TypedClientSchema } from "../system/main.system.generated.js";
 import type { TypeCodenames } from "../system/types.generated.js";
 
@@ -26,15 +26,3 @@ export type TypeWithEmptySnippetItem = ContentItemOf<TypedClientSchema, TypeWith
  * Type representing all available element codenames for Type with empty snippet
  */
 export type TypeWithEmptySnippetElementCodenames = never;
-
-/*
- * Type guard for Type with empty snippet
- *
- * Id: 11039462-1d7d-4673-9aa8-af07fb53985c
- * Codename: type_with_empty_snippet
- */
-export function isTypeWithEmptySnippetItem(
-	item: ContentItemPayload<TypedClientSchema> | undefined | null,
-): item is TypeWithEmptySnippetItem {
-	return isTypeWithEmptySnippetCodename(item?.system.type);
-}

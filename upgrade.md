@@ -123,7 +123,7 @@ Content type models are built with `ContentItemOf` and end with `Item` instead o
 | `MovieType`                              | `MovieItem`                          |
 | `MovieTypeCodename`                      | `MovieCodename`                      |
 | `isMovieTypeCodename`                    | `isMovieCodename`                    |
-| `isMovieType`                            | `isMovieItem`                        |
+| `isMovieType`                            | Removed, use `isContentItemOfType(item, "movie")` from the SDK |
 | `MovieTypeElementCodenames`              | `MovieElementCodenames`              |
 | `MovieTypeCategoryMultipleChoiceOptions` | `MovieCategoryMultipleChoiceOptions` |
 | `CodenameTypeMapping`                    | `TypeCodenameToItemMap`              |
@@ -174,7 +174,9 @@ Element types use the Delivery SDK 17 names, for example:
 
 #### Snippets
 
-Snippets are built with `SnippetOf` and list the content types that use them. The snippet codename type and its type guard (`SnippetASnippetCodename`, `isSnippetASnippetCodename`) are no longer generated. Instead, `isSnippetASnippet` checks whether an item is of a content type that uses the snippet:
+Snippets are built with `SnippetOf` and list the content types that use them. The snippet codename type and its type guard (`SnippetASnippetCodename`, `isSnippetASnippetCodename`) are no longer generated, and neither is a snippet item guard. Use the SDK's `isContentItemWithSnippet(item, "snippet_a")` instead: it narrows an item to the models that use the snippet.
+
+The snippet model changed as follows:
 
 ```typescript
 // Before

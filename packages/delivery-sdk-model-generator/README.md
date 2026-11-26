@@ -130,8 +130,9 @@ if (isContentItemOfType(item, "movie")) {
 }
 ```
 
-Besides the item models, the generator emits codename constants, unions and type guards for content types, elements,
-taxonomy terms, multiple choice options, languages, collections and workflow steps.
+Besides the item models, the generator emits codename constants, unions and codename type guards for content types,
+elements, taxonomy terms, multiple choice options, languages, collections and workflow steps. Narrow items with the
+SDK guards `isContentItemOfType(item, "movie")` and `isContentItemWithSnippet(item, "seo_metadata")`.
 
 ## Sample models
 
