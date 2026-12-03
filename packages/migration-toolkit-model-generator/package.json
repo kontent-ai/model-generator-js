@@ -63,7 +63,7 @@
 		"yargs": "catalog:"
 	},
 	"devDependencies": {
-		"@kontent-ai/migration-toolkit": "3.2.5",
+		"@kontent-ai/migration-toolkit": "3.2.8",
 		"@kontent-ai/model-generator-shared": "workspace:*"
 	}
 }

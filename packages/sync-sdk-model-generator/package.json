@@ -64,6 +64,6 @@
 	},
 	"devDependencies": {
 		"@kontent-ai/model-generator-shared": "workspace:*",
-		"@kontent-ai/sync-sdk": "1.0.3"
+		"@kontent-ai/sync-sdk": "1.0.4"
 	}
 }

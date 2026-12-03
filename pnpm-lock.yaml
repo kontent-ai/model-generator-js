@@ -223,11 +223,11 @@ catalogs:
       specifier: 17.0.0
       version: 17.0.0
     '@kontent-ai/management-sdk':
-      specifier: 8.5.7
-      version: 8.5.7
+      specifier: 8.5.8
+      version: 8.5.8
     coreSdkLegacy:
-      specifier: npm:@kontent-ai/core-sdk@10.12.11
-      version: 10.12.11
+      specifier: npm:@kontent-ai/core-sdk@10.12.12
+      version: 10.12.12
     ts-pattern:
       specifier: 5.9.2
       version: 5.9.2
@@ -292,10 +292,10 @@ importers:
         version: 12.0.0(@zod/mini@4.6.7(zod@4.6.7))(ts-pattern@5.9.2)(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
-        version: 8.5.7(debug@4.4.3)
+        version: 8.5.8(debug@4.4.3)
       coreSdkLegacy:
         specifier: 'catalog:'
-        version: '@kontent-ai/core-sdk@10.12.11(debug@4.4.3)'
+        version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
       ts-pattern:
         specifier: 'catalog:'
         version: 5.9.2
@@ -320,10 +320,10 @@ importers:
         version: 12.0.0(@zod/mini@4.6.7(zod@4.6.7))(ts-pattern@5.9.2)(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
-        version: 8.5.7(debug@4.4.3)
+        version: 8.5.8(debug@4.4.3)
       coreSdkLegacy:
         specifier: 'catalog:'
-        version: '@kontent-ai/core-sdk@10.12.11(debug@4.4.3)'
+        version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
       ts-pattern:
         specifier: 'catalog:'
         version: 5.9.2
@@ -351,10 +351,10 @@ importers:
         version: 12.0.0(@zod/mini@4.6.7(zod@4.6.7))(ts-pattern@5.9.2)(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
-        version: 8.5.7(debug@4.4.3)
+        version: 8.5.8(debug@4.4.3)
       coreSdkLegacy:
         specifier: 'catalog:'
-        version: '@kontent-ai/core-sdk@10.12.11(debug@4.4.3)'
+        version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
       ts-pattern:
         specifier: 'catalog:'
         version: 5.9.2
@@ -363,8 +363,8 @@ importers:
         version: 18.2.0
     devDependencies:
       '@kontent-ai/migration-toolkit':
-        specifier: 3.2.5
-        version: 3.2.5(debug@4.4.3)
+        specifier: 3.2.8
+        version: 3.2.8(debug@4.4.3)
       '@kontent-ai/model-generator-shared':
         specifier: workspace:*
         version: link:../../lib
@@ -385,10 +385,10 @@ importers:
         version: 17.0.0(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))(zod@4.6.7)
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
-        version: 8.5.7(debug@4.4.3)
+        version: 8.5.8(debug@4.4.3)
       coreSdkLegacy:
         specifier: 'catalog:'
-        version: '@kontent-ai/core-sdk@10.12.11(debug@4.4.3)'
+        version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
       ts-pattern:
         specifier: 'catalog:'
         version: 5.9.2
@@ -413,10 +413,10 @@ importers:
         version: 12.0.0(@zod/mini@4.6.7(zod@4.6.7))(ts-pattern@5.9.2)(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
-        version: 8.5.7(debug@4.4.3)
+        version: 8.5.8(debug@4.4.3)
       coreSdkLegacy:
         specifier: 'catalog:'
-        version: '@kontent-ai/core-sdk@10.12.11(debug@4.4.3)'
+        version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
       ts-pattern:
         specifier: 'catalog:'
         version: 5.9.2
@@ -428,8 +428,8 @@ importers:
         specifier: workspace:*
         version: link:../../lib
       '@kontent-ai/sync-sdk':
-        specifier: 1.0.3
-        version: 1.0.3
+        specifier: 1.0.4
+        version: 1.0.4
 
 packages:
 
@@ -759,8 +759,8 @@ packages:
     peerDependencies:
       '@biomejs/biome': ^2.5.0
 
-  '@kontent-ai/core-sdk@10.12.11':
-    resolution: {integrity: sha512-jH7UNOQTjdcq/IgFxmsKp3Y3Gk0ZEQm2bMN1hlMS8aIEQ8oepFHy5855bw0G4/kFiUeg2rztqVtWnqN3KeDkMw==}
+  '@kontent-ai/core-sdk@10.12.12':
+    resolution: {integrity: sha512-to8123xnHgvM4bX+1sBLrsmXFap0Er+L2iz6maddmt3foPkNskBuCGkZIExS/ubt1Ivtv5BWgJaNo7rjO8O2Bw==}
     engines: {node: '>= 20'}
 
   '@kontent-ai/core-sdk@11.0.2':
@@ -784,12 +784,12 @@ packages:
     resolution: {integrity: sha512-9/W5blubpyNKFXzd8rHExtLqL4bnWz8NnVLXB/ArUVtzRRdj5W0YaRaf7wL5PaKR4v/WUb8SiDgH5iYJVVTaDg==}
     engines: {node: '>= 24'}
 
-  '@kontent-ai/management-sdk@8.5.7':
-    resolution: {integrity: sha512-YYAkNThQjKNvTZW496L27ahOw1LkWV68E/oGSW2Dcq8tel2nnpJ6hshpoY2b7hiB7GTImOW93Td0FZkoRMQQ+Q==}
+  '@kontent-ai/management-sdk@8.5.8':
+    resolution: {integrity: sha512-yZPzQAGmYGKUVBMlvttPYC/5gw4yzjwfyPwB1c7QXtDlk0W4mzJhFOotfow1pkl5wiAaed0JlmYqMGFmKBCyAw==}
     engines: {node: '>= 20'}
 
-  '@kontent-ai/migration-toolkit@3.2.5':
-    resolution: {integrity: sha512-Hv7F4/O5mlbixU9ExmqmcYGCUCSTYlY3X6TbcDt2erUiIb6YwCdkSupKjkStewqBniUgUPJ2H+7AAoGrRXZC0A==}
+  '@kontent-ai/migration-toolkit@3.2.8':
+    resolution: {integrity: sha512-fWKZHBQ1s59sroh194VKKvm2lk1fjjXFcu93qzqVgbyuU8lLEmwBeaSkQvpmu5sUYxQlZIXSZQgYmaLcXXHP5w==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -803,8 +803,8 @@ packages:
       oxlint-tsgolint:
         optional: true
 
-  '@kontent-ai/sync-sdk@1.0.3':
-    resolution: {integrity: sha512-teHE6ju0NzcyzAgohWUU87hNEZhsrd2u1RKyPGvVazhmhsnxcJO96e0qp9+DFu0E51d5BhG74gsleXkDobjNfA==}
+  '@kontent-ai/sync-sdk@1.0.4':
+    resolution: {integrity: sha512-g8mNiXYGy2Ked5Kco5omgYqv/z6nR5uFYxWI2iQEgCVOdUgZPmf1tcfNhnFFTzXXqvrTFdbiDZ2iLs8cn0muNQ==}
     engines: {node: '>= 22'}
 
   '@manypkg/find-root@3.1.0':
@@ -1431,8 +1431,8 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
-  axios@1.20.0:
-    resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
   base64-js@1.5.1:
     resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
@@ -1471,12 +1471,8 @@ packages:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
 
-  chalk@5.6.2:
-    resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
-    engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
-
-  chalk@6.0.0:
-    resolution: {integrity: sha512-2uNTXIuTTxk7ciZgAU1BQcgnchcG0xXnrs6jzkQfj9SsRa9M2s5zE8WT96hS6KmG4MzWHSrvH43DF1m4XRkrFg==}
+  chalk@6.0.1:
+    resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
     engines: {node: '>=22'}
 
   cli-cursor@5.0.0:
@@ -1530,8 +1526,8 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  dotenv@18.0.1:
-    resolution: {integrity: sha512-0eR4m4D/jH5eaI3evo2ZqqMii5mrTCR12v12VChdie6O1gPHs7XAjzTep0CWc1Bd+oNx3vVfbi734dK4zghigw==}
+  dotenv@18.0.10:
+    resolution: {integrity: sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==}
     engines: {node: '>=12'}
     hasBin: true
 
@@ -1611,8 +1607,8 @@ packages:
       picomatch:
         optional: true
 
-  follow-redirects@1.16.1:
-    resolution: {integrity: sha512-FNvFGzoMLWmE6Yj9spb/zjd7yiNCHiAW9/Tg9CXrQ8wuu32HtlJOwWO11OJafl5FfY3DxTdQ0vj42zU1kvv5jg==}
+  follow-redirects@1.16.3:
+    resolution: {integrity: sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==}
     engines: {node: '>=4.0'}
     peerDependencies:
       debug: '*'
@@ -1904,8 +1900,8 @@ packages:
     engines: {node: '>=10.0.0'}
     hasBin: true
 
-  mime@4.1.0:
-    resolution: {integrity: sha512-X5ju04+cAzsojXKes0B/S4tcYtFAJ6tTMuSPBEn9CPGlrWr8Fiw7qYeLT0XyH80HSoAoqWCaz+MWKh22P7G1cw==}
+  mime@4.1.2:
+    resolution: {integrity: sha512-ikRzZ2RwbUVDyL9SsU0f2Phcmav4yq5r8faH5ZZKHtOZrMBLnrQOrj0uvqZ5R1uQnj+RO7Wcklw/lAf81mP9LQ==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -1945,9 +1941,9 @@ packages:
     resolution: {integrity: sha512-VXJjc87FScF88uafS3JllDgvAm+c/Slfz06lorj2uAY34rlUu0Nt+v8wreiImcrgAjjIHp1rXpTDlLOGw29WwQ==}
     engines: {node: '>=18'}
 
-  ora@9.4.1:
-    resolution: {integrity: sha512-6VlU9MLXbjVQD04AZCMX28hVtA5bUoadvUqO76MUCVA0ilwJbMiHsITRPfyVm6p/BC0Av/BXMujx39WCe1LEqw==}
-    engines: {node: '>=20'}
+  ora@10.0.0:
+    resolution: {integrity: sha512-jlxvSlLi1aKgPUnRf8NMjwyor1CM4K+faxuycHYTvygjjtkM596tQBXGEp/PQAVqzftrCBMRJlw6+RAJS5nOtQ==}
+    engines: {node: '>=22'}
 
   oxlint-tsgolint@7.0.2009:
     resolution: {integrity: sha512-KlIxq6cR8+O71Q9iUyFbkFat98FPfKwXMUIYXl91sdD2Cb4vBCDzviB9Yafk9OyUmYMGpqiDegn+aaGwHYCiog==}
@@ -1997,10 +1993,6 @@ packages:
   prompts@2.4.2:
     resolution: {integrity: sha512-NxNv/kLguCA7p3jE8oL2aEBsrJWgAakBpgmgK6lpPWV+WuOmY6r2/zbAVnP+T8bQlA0nzHXSJSJW0Hq7ylaD2Q==}
     engines: {node: '>= 6'}
-
-  proxy-from-env@2.1.0:
-    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
-    engines: {node: '>=10'}
 
   quansync@1.0.0:
     resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
@@ -2149,9 +2141,6 @@ packages:
 
   tinyps@0.5.2:
     resolution: {integrity: sha512-sYhvdbpuo2rGE7u/jPUMiZz4H2LCaOodUtRD9ot4DLNFQbr884g9zozoJnxLI+1r4hXqWkmdHUl8Yig2Rllxxw==}
-
-  ts-pattern@5.9.0:
-    resolution: {integrity: sha512-6s5V71mX8qBUmlgbrfL33xDUwO0fq48rxAu2LBE11WBeGdpCPOsXksQbZJHvHwhrd3QjUusd3mAOM5Gg0mFBLg==}
 
   ts-pattern@5.9.2:
     resolution: {integrity: sha512-qAf+7M7Jjk7uebZeIo9uEzyintfuRtgHdzM9dqxRKcMi2dt76Ec+FH2wW3bnU9TuGLkZIJLoLs7cCQnU7Tu8ig==}
@@ -2355,9 +2344,6 @@ packages:
     peerDependenciesMeta:
       '@yuku-toolchain/wasm':
         optional: true
-
-  zod@4.1.12:
-    resolution: {integrity: sha512-JInaHOamG8pt5+Ey8kGmdcAcg3OL9reK8ltczgHTAwNhMys/6ThXHityHxVV2p3fkw/c+MAvBHFVYHFZDmjMCQ==}
 
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
@@ -2621,9 +2607,9 @@ snapshots:
     dependencies:
       '@biomejs/biome': 2.6.10
 
-  '@kontent-ai/core-sdk@10.12.11(debug@4.4.3)':
+  '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)':
     dependencies:
-      axios: 1.20.0(debug@4.4.3)
+      axios: 1.22.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -2647,29 +2633,29 @@ snapshots:
       - vitest
       - zod
 
-  '@kontent-ai/management-sdk@8.5.7(debug@4.4.3)':
+  '@kontent-ai/management-sdk@8.5.8(debug@4.4.3)':
     dependencies:
-      '@kontent-ai/core-sdk': 10.12.11(debug@4.4.3)
+      '@kontent-ai/core-sdk': 10.12.12(debug@4.4.3)
       mime: 3.0.0
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@kontent-ai/migration-toolkit@3.2.5(debug@4.4.3)':
+  '@kontent-ai/migration-toolkit@3.2.8(debug@4.4.3)':
     dependencies:
-      '@kontent-ai/management-sdk': 8.5.7(debug@4.4.3)
+      '@kontent-ai/management-sdk': 8.5.8(debug@4.4.3)
       browser-or-node: 3.0.0
       buffer: 6.0.3
       bytes: 3.1.2
-      chalk: 6.0.0
+      chalk: 6.0.1
       deep-equal: 2.2.3
-      dotenv: 18.0.1
+      dotenv: 18.0.10
       jszip: 3.10.2
-      mime: 4.1.0
-      ora: 9.4.1
+      mime: 4.1.2
+      ora: 10.0.0
       p-limit: 7.3.3
       prompts: 2.4.2
-      ts-pattern: 5.9.0
+      ts-pattern: 5.9.2
       yargs: 18.2.0
       zod: 4.6.7
     transitivePeerDependencies:
@@ -2682,10 +2668,10 @@ snapshots:
     optionalDependencies:
       oxlint-tsgolint: 7.0.2009
 
-  '@kontent-ai/sync-sdk@1.0.3':
+  '@kontent-ai/sync-sdk@1.0.4':
     dependencies:
       '@kontent-ai/core-sdk': 11.0.2
-      zod: 4.1.12
+      zod: 4.6.7
 
   '@manypkg/find-root@3.1.0':
     dependencies:
@@ -3039,12 +3025,11 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
-  axios@1.20.0(debug@4.4.3):
+  axios@1.22.0(debug@4.4.3):
     dependencies:
-      follow-redirects: 1.16.1(debug@4.4.3)
+      follow-redirects: 1.16.3(debug@4.4.3)
       form-data: 4.0.6
       https-proxy-agent: 5.0.1
-      proxy-from-env: 2.1.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -3083,9 +3068,7 @@ snapshots:
 
   chai@6.3.0: {}
 
-  chalk@5.6.2: {}
-
-  chalk@6.0.0: {}
+  chalk@6.0.1: {}
 
   cli-cursor@5.0.0:
     dependencies:
@@ -3148,7 +3131,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  dotenv@18.0.1: {}
+  dotenv@18.0.10: {}
 
   dts-resolver@3.0.0: {}
 
@@ -3242,7 +3225,7 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  follow-redirects@1.16.1(debug@4.4.3):
+  follow-redirects@1.16.3(debug@4.4.3):
     optionalDependencies:
       debug: 4.4.3
 
@@ -3499,7 +3482,7 @@ snapshots:
 
   mime@3.0.0: {}
 
-  mime@4.1.0: {}
+  mime@4.1.2: {}
 
   mimic-function@5.0.1: {}
 
@@ -3531,9 +3514,9 @@ snapshots:
     dependencies:
       mimic-function: 5.0.1
 
-  ora@9.4.1:
+  ora@10.0.0:
     dependencies:
-      chalk: 5.6.2
+      chalk: 6.0.1
       cli-cursor: 5.0.0
       cli-spinners: 3.4.0
       is-interactive: 2.0.0
@@ -3600,8 +3583,6 @@ snapshots:
     dependencies:
       kleur: 3.0.3
       sisteransi: 1.0.5
-
-  proxy-from-env@2.1.0: {}
 
   quansync@1.0.0: {}
 
@@ -3792,8 +3773,6 @@ snapshots:
 
   tinyps@0.5.2: {}
 
-  ts-pattern@5.9.0: {}
-
   ts-pattern@5.9.2: {}
 
   tsdown@0.23.8(tsx@4.23.15)(typescript@7.0.2):
@@ -3967,7 +3946,5 @@ snapshots:
       '@yuku-toolchain/linux-x64': 0.29.0
       '@yuku-toolchain/win32-arm64': 0.29.0
       '@yuku-toolchain/win32-x64': 0.29.0
-
-  zod@4.1.12: {}
 
   zod@4.6.7: {}
