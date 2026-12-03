@@ -139,7 +139,6 @@ and workflow steps, all derived from `TypedClientSchema`. Narrow items with the 
 
 See the [sample generated models](https://github.com/kontent-ai/model-generator-js/tree/master/packages/delivery-sdk-model-generator/sample).
 
-
 ## Contribution & Feedback
 
 Contributions are welcomed. This package is part of the [model-generator-js monorepo](https://github.com/kontent-ai/model-generator-js), simply make a pull request there.

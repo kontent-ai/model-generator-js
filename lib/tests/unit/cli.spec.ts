@@ -88,9 +88,9 @@ describe("CLI - command resolution", () => {
 			description: "",
 			examples: [],
 			options: [commandOptions.environmentId, commandOptions.addTimestamp],
-			action: (args) => {
+			action: async (args) => {
 				received.push(args);
-				return Promise.resolve();
+				await Promise.resolve();
 			},
 		});
 

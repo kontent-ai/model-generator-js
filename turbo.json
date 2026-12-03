@@ -3,7 +3,7 @@
 	"globalDependencies": ["tsconfig.base.json", "biome.json", "oxlint.config.ts", "tsconfig.dts.json"],
 	"tasks": {
 		"build": {
-			"dependsOn": ["^build"],
+			"dependsOn": ["^build", "lint", "^lint"],
 			"outputs": ["dist/**"]
 		},
 		"typecheck": {

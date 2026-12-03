@@ -35,29 +35,29 @@ To pick a generator version, use the major version of the SDK in your project. E
 
 1. Install the generator for your SDK, for example:
 
-   ```bash
-   npm i @kontent-ai/delivery-sdk-model-generator@latest --save-dev
-   ```
+    ```bash
+    npm i @kontent-ai/delivery-sdk-model-generator@latest --save-dev
+    ```
 
 2. Update CLI calls. The SDK specific packages have no subcommand, and all options stay the same:
 
-   ```bash
-   # Before
-   npx @kontent-ai/model-generator@10 delivery-sdk --environmentId=<id> --managementApiKey=<key>
+    ```bash
+    # Before
+    npx @kontent-ai/model-generator@10 delivery-sdk --environmentId=<id> --managementApiKey=<key>
 
-   # After
-   npx @kontent-ai/delivery-sdk-model-generator@latest --environmentId=<id> --managementApiKey=<key>
-   ```
+    # After
+    npx @kontent-ai/delivery-sdk-model-generator@latest --environmentId=<id> --managementApiKey=<key>
+    ```
 
 3. Update programmatic calls. Only the import path changes, the configuration object stays the same:
 
-   ```typescript
-   // Before
-   import { generateDeliveryModelsAsync } from "@kontent-ai/model-generator";
+    ```typescript
+    // Before
+    import { generateDeliveryModelsAsync } from "@kontent-ai/model-generator";
 
-   // After
-   import { generateDeliveryModelsAsync } from "@kontent-ai/delivery-sdk-model-generator";
-   ```
+    // After
+    import { generateDeliveryModelsAsync } from "@kontent-ai/delivery-sdk-model-generator";
+    ```
 
 4. Regenerate your models and update your code for the changes listed below.
 5. If you only used `delivery-sdk`, `migration-toolkit` or `sync-sdk`, uninstall `@kontent-ai/model-generator`.
@@ -132,16 +132,16 @@ the codenames are listed. The schema also lists content type snippets (`snippets
 
 Content type models are built with `ContentItemOf` and end with `Item` instead of `Type`. Names derived from the content type no longer contain `Type`:
 
-| Before                                   | After                                |
-| ---------------------------------------- | ------------------------------------ |
-| `MovieType`                              | `MovieItem`                          |
-| `MovieTypeCodename`                      | `MovieCodename`                      |
-| `isMovieTypeCodename`                    | Removed                              |
+| Before                                   | After                                                          |
+| ---------------------------------------- | -------------------------------------------------------------- |
+| `MovieType`                              | `MovieItem`                                                    |
+| `MovieTypeCodename`                      | `MovieCodename`                                                |
+| `isMovieTypeCodename`                    | Removed                                                        |
 | `isMovieType`                            | Removed, use `isContentItemOfType(item, "movie")` from the SDK |
-| `MovieTypeElementCodenames`              | `MovieElementCodenames`              |
-| `MovieTypeCategoryMultipleChoiceOptions` | `MovieCategoryMultipleChoiceOptions` |
-| `CodenameTypeMapping`                    | `TypeCodenameToItemMap`              |
-| `CodenameTypeMapper`                     | `TypeCodenameMapper`                 |
+| `MovieTypeElementCodenames`              | `MovieElementCodenames`                                        |
+| `MovieTypeCategoryMultipleChoiceOptions` | `MovieCategoryMultipleChoiceOptions`                           |
+| `CodenameTypeMapping`                    | `TypeCodenameToItemMap`                                        |
+| `CodenameTypeMapper`                     | `TypeCodenameMapper`                                           |
 
 ```typescript
 // Before
