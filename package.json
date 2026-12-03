@@ -11,9 +11,10 @@
 	"engines": {
 		"node": ">= 22"
 	},
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.26.0",
 	"type": "module",
 	"scripts": {
+		"deps:upgrade": "npx npm-check-updates@latest --upgrade && pnpm install",
 		"build": "turbo run build --log-order=grouped",
 		"typecheck": "turbo run typecheck --log-order=grouped",
 		"test": "turbo run test:unit test:integration --log-order=grouped",
@@ -32,18 +33,18 @@
 		"changeset:publish": "changeset publish"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.8",
-		"@changesets/changelog-git": "1.0.0",
-		"@changesets/cli": "3.0.3",
+		"@biomejs/biome": "2.6.10",
+		"@changesets/changelog-git": "1.0.1",
+		"@changesets/cli": "3.1.0",
 		"@kontent-ai/biome-config": "0.7.3",
 		"@kontent-ai/oxlint-config": "0.0.4",
-		"@types/node": "26.6.6",
-		"oxlint": "1.94.0",
-		"oxlint-tsgolint": "7.0.2007",
-		"tsdown": "0.23.7",
+		"@types/node": "26.6.11",
+		"oxlint": "1.96.0",
+		"oxlint-tsgolint": "7.0.2009",
+		"tsdown": "0.23.8",
 		"tsx": "4.23.15",
-		"turbo": "2.11.12",
+		"turbo": "2.11.13",
 		"typescript": "7.0.2",
-		"vitest": "5.1.1"
+		"vitest": "5.1.2"
 	}
 }
