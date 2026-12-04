@@ -1,6 +1,6 @@
 {
 	"name": "@kontent-ai/delivery-sdk-model-generator",
-	"version": "17.0.0-preview.0",
+	"version": "17.0.0",
 	"description": "Generates strongly typed models for the Kontent.ai Delivery JS SDK (@kontent-ai/delivery-sdk).",
 	"repository": {
 		"type": "git",
