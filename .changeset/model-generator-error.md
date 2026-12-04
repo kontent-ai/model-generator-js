@@ -1,5 +1,5 @@
 ---
-"@kontent-ai/model-generator": minor
+"@kontent-ai/environment-model-generator": minor
 "@kontent-ai/delivery-sdk-model-generator": minor
 "@kontent-ai/migration-toolkit-model-generator": minor
 "@kontent-ai/sync-sdk-model-generator": minor

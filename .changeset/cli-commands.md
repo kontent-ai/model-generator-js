@@ -1,5 +1,5 @@
 ---
-"@kontent-ai/model-generator": patch
+"@kontent-ai/environment-model-generator": patch
 "@kontent-ai/delivery-sdk-model-generator": patch
 "@kontent-ai/migration-toolkit-model-generator": patch
 "@kontent-ai/sync-sdk-model-generator": patch

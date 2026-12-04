@@ -1,11 +1,11 @@
 {
-	"name": "@kontent-ai/model-generator",
-	"version": "11.0.0-preview.0",
+	"name": "@kontent-ai/environment-model-generator",
+	"version": "1.0.0-preview.0",
 	"description": "Generates strongly typed models representing objects in your Kontent.ai environment (environment structure & content items) for use in custom tools and scripts.",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/kontent-ai/model-generator-js",
-		"directory": "packages/model-generator"
+		"directory": "packages/environment-model-generator"
 	},
 	"author": "richard sustek",
 	"license": "MIT",
@@ -24,7 +24,7 @@
 	],
 	"type": "module",
 	"bin": {
-		"kontent-generate": "./dist/cli/app.js"
+		"kontent-generate-environment": "./dist/cli/app.js"
 	},
 	"exports": {
 		".": {

@@ -5,7 +5,7 @@ export const itemsCommand = defineCommand({
 	name: "items",
 	description: "Overview of all items in the environment and their ids/codenames as well as Type representing all item codenames.",
 	examples: [
-		`kontent-generate items --${commandOptions.environmentId.name}=x --${commandOptions.managementApiKey.name}=x --${commandOptions.deliveryApiKey.name}=x --${commandOptions.apiMode.name}=preview --${commandOptions.contentTypes.name}=a,b,c`,
+		`kontent-generate-environment items --${commandOptions.environmentId.name}=x --${commandOptions.managementApiKey.name}=x --${commandOptions.deliveryApiKey.name}=x --${commandOptions.apiMode.name}=preview --${commandOptions.contentTypes.name}=a,b,c`,
 	],
 	options: [
 		commandOptions.environmentId,

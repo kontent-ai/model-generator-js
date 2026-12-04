@@ -5,7 +5,9 @@ export const environmentCommand = defineCommand({
 	name: "environment",
 	description:
 		"Generates strongly typed models representing all objects in the environment. This is useful for creating custom tools or scripts where you need to reference objects within your environment",
-	examples: [`kontent-generate environment --${commandOptions.environmentId.name}=x --${commandOptions.managementApiKey.name}=x`],
+	examples: [
+		`kontent-generate-environment environment --${commandOptions.environmentId.name}=x --${commandOptions.managementApiKey.name}=x`,
+	],
 	options: [
 		commandOptions.environmentId,
 		commandOptions.managementApiKey,

@@ -338,6 +338,37 @@ importers:
         specifier: workspace:*
         version: link:../../lib
 
+  packages/environment-model-generator:
+    dependencies:
+      '@biomejs/js-api':
+        specifier: 'catalog:'
+        version: 6.1.0(@biomejs/wasm-nodejs@2.6.10)
+      '@biomejs/wasm-nodejs':
+        specifier: 'catalog:'
+        version: 2.6.10
+      '@kontent-ai/core-sdk':
+        specifier: 'catalog:'
+        version: 12.0.0(@zod/mini@4.6.7(zod@4.6.7))(ts-pattern@5.9.2)(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
+      '@kontent-ai/delivery-sdk':
+        specifier: 'catalog:'
+        version: 17.0.0(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))(zod@4.6.7)
+      '@kontent-ai/management-sdk':
+        specifier: 'catalog:'
+        version: 8.5.8(debug@4.4.3)
+      coreSdkLegacy:
+        specifier: 'catalog:'
+        version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
+      ts-pattern:
+        specifier: 'catalog:'
+        version: 5.9.2
+      yargs:
+        specifier: 'catalog:'
+        version: 18.2.0
+    devDependencies:
+      '@kontent-ai/model-generator-shared':
+        specifier: workspace:*
+        version: link:../../lib
+
   packages/migration-toolkit-model-generator:
     dependencies:
       '@biomejs/js-api':
@@ -365,37 +396,6 @@ importers:
       '@kontent-ai/migration-toolkit':
         specifier: 3.2.8
         version: 3.2.8(debug@4.4.3)
-      '@kontent-ai/model-generator-shared':
-        specifier: workspace:*
-        version: link:../../lib
-
-  packages/model-generator:
-    dependencies:
-      '@biomejs/js-api':
-        specifier: 'catalog:'
-        version: 6.1.0(@biomejs/wasm-nodejs@2.6.10)
-      '@biomejs/wasm-nodejs':
-        specifier: 'catalog:'
-        version: 2.6.10
-      '@kontent-ai/core-sdk':
-        specifier: 'catalog:'
-        version: 12.0.0(@zod/mini@4.6.7(zod@4.6.7))(ts-pattern@5.9.2)(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
-      '@kontent-ai/delivery-sdk':
-        specifier: 'catalog:'
-        version: 17.0.0(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.5(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))(zod@4.6.7)
-      '@kontent-ai/management-sdk':
-        specifier: 'catalog:'
-        version: 8.5.8(debug@4.4.3)
-      coreSdkLegacy:
-        specifier: 'catalog:'
-        version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
-      ts-pattern:
-        specifier: 'catalog:'
-        version: 5.9.2
-      yargs:
-        specifier: 'catalog:'
-        version: 18.2.0
-    devDependencies:
       '@kontent-ai/model-generator-shared':
         specifier: workspace:*
         version: link:../../lib
