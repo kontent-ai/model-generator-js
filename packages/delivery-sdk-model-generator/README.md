@@ -119,8 +119,8 @@ import type { MovieItem, TypedClientSchema, TypedItem } from "./models/index.js"
 
 const client = createDeliveryClient<TypedClientSchema, TypedItem>({ apiMode: "public", environmentId: "<id>" });
 
-// `contentTypes` filters by content type and narrows the returned items
-const { payload } = await client.listContentItems({ contentTypes: ["movie"] }).fetchPage();
+// `ofContentTypes` filters by content type and narrows the returned items
+const { payload } = await client.listContentItems({ ofContentTypes: ["movie"] }).fetchPage();
 const movies: readonly MovieItem[] = payload.items;
 
 // items of mixed types are narrowed with a guard
