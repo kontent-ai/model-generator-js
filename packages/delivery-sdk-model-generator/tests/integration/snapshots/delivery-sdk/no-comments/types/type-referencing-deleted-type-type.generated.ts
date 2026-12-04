@@ -1,0 +1,17 @@
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
+import type { TypedClientSchema } from "../system/main.system.generated.js";
+import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
+
+export type TypeReferencingDeletedTypeCodename = keyof Pick<Record<TypeCodenames, null>, "type_referencing_deleted_type">;
+
+export type TypeReferencingDeletedTypeItem = ContentItemOf<
+	TypedClientSchema,
+	TypeReferencingDeletedTypeCodename,
+	{
+		readonly rich_text_with_invalid_type: Elements.RichText<TypedItem, TypeCodenames>;
+
+		readonly linked_items_with_invalid_type: Elements.LinkedItems<TypedItem>;
+	}
+>;
+
+export type TypeReferencingDeletedTypeElementCodenames = keyof TypedClientSchema["contentTypes"]["type_referencing_deleted_type"];

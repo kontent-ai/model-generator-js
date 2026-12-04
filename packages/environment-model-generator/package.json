@@ -1,0 +1,72 @@
+{
+	"name": "@kontent-ai/environment-model-generator",
+	"version": "1.0.0-preview.0",
+	"description": "Generates strongly typed models representing objects in your Kontent.ai environment (environment structure & content items) for use in custom tools and scripts.",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/kontent-ai/model-generator-js",
+		"directory": "packages/environment-model-generator"
+	},
+	"author": "richard sustek",
+	"license": "MIT",
+	"engines": {
+		"node": ">= 22"
+	},
+	"keywords": [
+		"Kontent",
+		"Kontent.ai",
+		"Kontent.ai typings",
+		"Kontent.ai models",
+		"Kontent Model Generator",
+		"Kontent.ai strongly typed models",
+		"Kontent.ai environment models",
+		"Kontent.ai items"
+	],
+	"type": "module",
+	"bin": {
+		"kontent-generate-environment": "./dist/cli/app.js"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE.md"
+	],
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"typecheck": "tsc -p tsconfig.json",
+		"test:integration": "vitest run",
+		"update:snapshots": "vitest run --update",
+		"lint": "oxlint --type-aware --type-check",
+		"biome:check": "biome check .",
+		"clean": "rm -rf dist",
+		"show:help": "tsx src/cli/app.ts --help",
+		"sample": "pnpm run sample:environment && pnpm run sample:items",
+		"sample:environment": "tsx scripts/environment-sample.ts",
+		"sample:items": "tsx scripts/items-sample.ts",
+		"prepublishOnly": "pnpm run build"
+	},
+	"dependencies": {
+		"@biomejs/js-api": "catalog:",
+		"@biomejs/wasm-nodejs": "catalog:",
+		"@kontent-ai/core-sdk": "catalog:",
+		"@kontent-ai/delivery-sdk": "catalog:",
+		"@kontent-ai/management-sdk": "catalog:",
+		"coreSdkLegacy": "catalog:",
+		"ts-pattern": "catalog:",
+		"yargs": "catalog:"
+	},
+	"devDependencies": {
+		"@kontent-ai/model-generator-shared": "workspace:*"
+	}
+}

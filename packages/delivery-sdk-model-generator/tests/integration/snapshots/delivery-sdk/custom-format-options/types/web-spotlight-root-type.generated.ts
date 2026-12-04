@@ -1,0 +1,57 @@
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
+import type { TypedClientSchema } from "../system/main.system.generated.js";
+import type { TypeCodenames, TypedItem } from "../system/types.generated.js";
+import type { PageItem } from "../types/page-type.generated.js";
+
+/*
+ * Type representing codename of 'Web spotlight root' type
+ */
+export type WebSpotlightRootCodename = keyof Pick<Record<TypeCodenames, null>, "web_spotlight_root">;
+
+/*
+ * Web spotlight root
+ *
+ * Id: 7e8ca9f3-7f06-44d6-b9db-ae4905531365
+ * Codename: web_spotlight_root
+ */
+export type WebSpotlightRootItem = ContentItemOf<
+	TypedClientSchema,
+	WebSpotlightRootCodename,
+	{
+		/*
+		 * Title
+		 *
+		 * Codename: title
+		 * Id: e9d19fa4-4ad3-4b3f-998a-ca392651f7d0
+		 * Type: text
+		 * Required: false
+		 */
+		readonly title: Elements.Text;
+
+		/*
+		 * Subpages
+		 *
+		 * Codename: subpages
+		 * Id: e6702a6b-35b8-4a12-acca-1b1361fc926b
+		 * Type: subpages
+		 * Required: false
+		 * Allowed content types: page
+		 */
+		readonly subpages: Elements.LinkedItems<PageItem>;
+
+		/*
+		 * Content
+		 *
+		 * Codename: content
+		 * Id: ad185ebb-c7ec-4b89-bf89-4b415b5e0ca8
+		 * Type: modular_content
+		 * Required: false
+		 */
+		readonly content: Elements.LinkedItems<TypedItem>;
+	}
+>;
+
+/*
+ * Type representing all available element codenames for Web spotlight root
+ */
+export type WebSpotlightRootElementCodenames = keyof TypedClientSchema["contentTypes"]["web_spotlight_root"];

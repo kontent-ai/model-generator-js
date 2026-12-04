@@ -1,4 +1,3 @@
-import type { IDeliveryClient } from "@kontent-ai/delivery-sdk";
 import type {
 	ContentTypeElements,
 	ContentTypeModels,
@@ -7,9 +6,12 @@ import type {
 	IManagementClient,
 	TaxonomyModels,
 } from "@kontent-ai/management-sdk";
+import type { ModelGeneratorErrorDetails, ModelGeneratorErrorReason } from "./model-generator.error.js";
 
-export type CliAction = "delivery-sdk" | "migration-toolkit" | "environment" | "items" | "sync-sdk";
-export type LibraryType = "@kontent-ai/migration-toolkit" | "@kontent-ai/delivery-sdk" | "@kontent-ai/sync-sdk";
+export type PackageInfo = {
+	readonly name: string;
+	readonly version: string;
+};
 
 export const moduleFileExtensions = ["js", "ts", "mjs", "mts", "none"] as const;
 
@@ -35,7 +37,6 @@ export type EnvironmentEntity = (typeof environmentEntities)[number];
 export type CaseType = "camelCase" | "pascalCase" | "kebabCase";
 export type DeliveryApiMode = "preview" | "secure" | "default";
 export type GeneratorManagementClient = Readonly<IManagementClient<unknown>>;
-export type GeneratorDeliveryClient = Readonly<IDeliveryClient>;
 export type LiteralUnion<T extends string | undefined> = T | (string & NonNullable<unknown>);
 export type CreateFilesConfig = { readonly createFiles: true; readonly outputDir?: string } | { readonly createFiles: false };
 
@@ -51,6 +52,10 @@ export interface ErrorData {
 	readonly requestData?: string;
 	readonly requestUrl?: string;
 	readonly isUnknownError: boolean;
+
+	readonly reason?: ModelGeneratorErrorReason;
+	readonly details?: ModelGeneratorErrorDetails;
+	readonly cause?: unknown;
 }
 
 export interface OriginalManagementError {

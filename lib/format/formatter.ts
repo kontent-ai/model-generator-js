@@ -4,33 +4,47 @@ import type { Configuration, ProjectKey } from "@biomejs/wasm-nodejs";
 export type FormatOptions = Readonly<Configuration>;
 export type FormatType = "typescript" | "json";
 
-export async function formatCodeAsync(code: string, formatType: FormatType, configuration: FormatOptions | undefined): Promise<string> {
-	const result = withBiome(configuration, (biome, projectKey) => {
-		const formattedContent = biome.formatContent(projectKey, code, {
-			filePath: formatType === "typescript" ? "virtual.ts" : "virtual.json",
-		});
-
-		if (formattedContent.diagnostics.length > 0) {
-			throw new Error(`Failed to format code: ${formattedContent.diagnostics.map((m) => m.message).join("\n")}`);
-		}
-
-		const lintedContent = biome.lintContent(projectKey, formattedContent.content, {
-			filePath: "virtual.ts",
-			fixFileMode: "safeFixes",
-		});
-
-		if (lintedContent.diagnostics.length > 0) {
-			throw new Error(`Failed to lint code: ${lintedContent.diagnostics.map((m) => m.message).join("\n")}`);
-		}
-
-		return lintedContent.content;
-	});
-
-	return await Promise.resolve(result);
+function getBiome(): Biome {
+	return new Biome();
 }
 
-function withBiome(configuration: FormatOptions | undefined, callback: (biome: Biome, projectKey: ProjectKey) => string): string {
-	const biome = new Biome();
+export async function formatCodeAsync(code: string, formatType: FormatType, configuration: FormatOptions | undefined): Promise<string> {
+	const biome = getBiome();
+	try {
+		const result = withBiome(biome, configuration, (biome, projectKey) => {
+			const formattedContent = biome.formatContent(projectKey, code, {
+				filePath: formatType === "typescript" ? "virtual.ts" : "virtual.json",
+			});
+
+			// 'formatContent' only runs the formatter; assist actions such as 'organizeImports' (and safe lint fixes
+			// like removing unused imports) are applied by 'lintContent' with a fix mode. JSON has nothing to organize.
+			if (formatType !== "typescript") {
+				return formattedContent.content;
+			}
+
+			const lintedContent = biome.lintContent(projectKey, formattedContent.content, {
+				filePath: "virtual.ts",
+				fixFileMode: "safeFixes",
+			});
+
+			// Re-format after organizing: 'organizeImports' can merge several same-module imports into a single
+			// statement that exceeds the configured line width, and only the formatter (not the assist) wraps it.
+			return biome.formatContent(projectKey, lintedContent.content, {
+				filePath: "virtual.ts",
+			}).content;
+		});
+
+		return await Promise.resolve(result);
+	} finally {
+		biome.shutdown();
+	}
+}
+
+function withBiome(
+	biome: Biome,
+	configuration: FormatOptions | undefined,
+	callback: (biome: Biome, projectKey: ProjectKey) => string,
+): string {
 	const { projectKey } = biome.openProject();
 	biome.applyConfiguration(
 		projectKey,
@@ -65,9 +79,5 @@ function withBiome(configuration: FormatOptions | undefined, callback: (biome: B
 		},
 	);
 
-	const result = callback(biome, projectKey);
-
-	biome.shutdown();
-
-	return result;
+	return callback(biome, projectKey);
 }

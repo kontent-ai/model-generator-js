@@ -1,0 +1,17 @@
+import type { ContentItemOf, Elements } from "@kontent-ai/delivery-sdk";
+import type { TypedClientSchema } from "../system/main.system.generated.js";
+import type { TypeCodenames } from "../system/types.generated.js";
+
+export type ContentTypeWithSpecialCharsCodename = keyof Pick<Record<TypeCodenames, null>, "_content_type_with_special_chars____">;
+
+export type ContentTypeWithSpecialCharsItem = ContentItemOf<
+	TypedClientSchema,
+	ContentTypeWithSpecialCharsCodename,
+	{
+		readonly parrot__: Elements.Text;
+
+		readonly _____numberelem_____________________: Elements.Number;
+	}
+>;
+
+export type ContentTypeWithSpecialCharsElementCodenames = keyof TypedClientSchema["contentTypes"]["_content_type_with_special_chars____"];
