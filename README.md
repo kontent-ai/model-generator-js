@@ -49,21 +49,54 @@ pnpm --filter @kontent-ai/delivery-sdk-model-generator sample
 
 ## Releasing
 
-Versioning and publishing is handled by [Changesets](https://github.com/changesets/changesets):
+Versioning and publishing is handled by [Changesets](https://github.com/changesets/changesets) and the [release workflow](./.github/workflows/release.yml). `master` is protected, so every change, including releases, goes through a pull request.
 
-1. In your pull request run `pnpm changeset`, select the affected packages and the bump type, and commit the generated `.changeset/*.md` file. A change to the shared `lib` code must list every package it affects, because the shared package is bundled and not published.
-2. After merging to `master`, the release workflow opens (or updates) a `changeset: update versions` pull request that bumps package versions and updates changelogs.
-3. Merging that pull request publishes every package whose new version is not on npm yet.
+1. Add a changeset to your pull request: run `pnpm changeset`, select the affected packages and the bump type, and commit the generated `.changeset/*.md` file. You can also write the file by hand:
 
-### Releasing directly from `master`
+    ```md
+    ---
+    "@kontent-ai/delivery-sdk-model-generator": patch
+    ---
 
-When there are no pending changesets, every push to `master` publishes packages whose version is not on npm yet. To release a specific package without the version pull request:
+    Fixed X when Y.
+    ```
+
+2. After merging to `master`, the release workflow opens (or updates) a `changeset: update versions` pull request that bumps package versions and updates changelogs. Changes merged in the meantime accumulate in this pull request.
+3. Merging that pull request publishes every package whose new version is not on npm yet and creates git tags.
+
+Publishing runs only in the workflow (npm trusted publishing, no npm token). Do not run `pnpm publish` locally for regular releases.
+
+### When to add a changeset
+
+- Add one for every user facing change: bug fixes, new features or options, changes to generated output or the CLI, dependency updates users notice (e.g. a new SDK version).
+- A change to the shared `lib` code must list every package it affects, because the shared package is bundled and not published.
+- Skip it for refactors without behaviour change, tests, CI, tooling and repository only docs.
+- One changeset per change (usually per pull request), not per commit. A change without a changeset is not released until a later changeset bumps the same package.
+- Pending changesets can be edited or removed on `master` until the `changeset: update versions` pull request is merged.
+- The major version of an SDK specific generator must match the major version of the SDK it targets. Use a `major` bump only together with a new SDK major.
+
+### Releasing a single package without the version pull request
+
+When there are no pending changesets, every merge to `master` publishes packages whose version is not on npm yet. To release a specific package:
 
 1. Run `pnpm changeset` and select only the package you want to release.
 2. Run `pnpm changeset:version` to bump its version and update its changelog.
-3. Commit and push to `master`. The release workflow publishes the package (publishing uses npm OIDC, so it must run in the workflow, not locally).
+3. Open a pull request with the result and merge it to `master`. The release workflow publishes the package.
 
 `changeset version` consumes all pending changesets, so any other pending changes are released as well. Use this only when no other changesets are pending.
+
+### Adding a new package
+
+npm allows configuring a trusted publisher only for a package that already exists, so the first version of a new package is published manually:
+
+1. Log in with an account that can publish to the `@kontent-ai` npm organization: `npm login`.
+2. In the package folder, check the contents with `pnpm publish --dry-run --no-git-checks`, then publish with `pnpm publish --no-git-checks`. Add `--tag preview` for a prerelease version so it does not become `latest`. Always use `pnpm publish`, never `npm publish`, because only pnpm replaces `catalog:` dependency versions.
+3. On npmjs.com, open the package settings and add a trusted publisher: GitHub Actions, organization `kontent-ai`, repository `model-generator-js`, workflow `release.yml`.
+4. Make sure no pending changeset still bumps the version you published manually.
+
+### Verifying a release
+
+Run `npm view @kontent-ai/<package> dist-tags` to see the published versions.
 
 ## Contribution & Feedback
 
