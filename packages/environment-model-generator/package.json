@@ -1,6 +1,6 @@
 {
 	"name": "@kontent-ai/environment-model-generator",
-	"version": "1.0.0-preview.0",
+	"version": "1.0.0",
 	"description": "Generates strongly typed models representing objects in your Kontent.ai environment (environment structure & content items) for use in custom tools and scripts.",
 	"repository": {
 		"type": "git",

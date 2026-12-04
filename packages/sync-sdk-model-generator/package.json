@@ -1,6 +1,6 @@
 {
 	"name": "@kontent-ai/sync-sdk-model-generator",
-	"version": "1.0.0-preview.0",
+	"version": "1.0.0",
 	"description": "Generates strongly typed models for the Kontent.ai Sync SDK (@kontent-ai/sync-sdk).",
 	"repository": {
 		"type": "git",

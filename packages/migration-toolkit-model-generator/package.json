@@ -1,6 +1,6 @@
 {
 	"name": "@kontent-ai/migration-toolkit-model-generator",
-	"version": "3.0.0-preview.0",
+	"version": "3.0.0",
 	"description": "Generates strongly typed models for the Kontent.ai Migration toolkit (@kontent-ai/migration-toolkit).",
 	"repository": {
 		"type": "git",
