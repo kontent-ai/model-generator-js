@@ -1,0 +1,51 @@
+{
+  "id": "93c26558-f7e5-57ea-802f-5f1f079ea7a9",
+  "codename": "product_base",
+  "last_modified": "2023-09-12T15:23:10.1340894Z",
+  "external_id": "productBase-38a81bf0-6312-405b-b939-59a483c9be53",
+  "name": "Product base",
+  "elements": [
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Name",
+      "guidelines": "Include key product attributes, such as brand name or model.",
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "name-3e01f16b-562a-4b2d-8f56-9fe1182b0a12",
+      "id": "9647f1cc-3870-5b67-874b-d56fc2abd7ad",
+      "codename": "product_base__name"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Description",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "description-518d3ce8-be95-4c92-bc17-5415e7d51896",
+      "id": "30f6b775-071e-5a5a-9394-8251d2081b0e",
+      "codename": "product_base__description"
+    },
+    {
+      "asset_count_limit": null,
+      "maximum_file_size": null,
+      "allowed_file_types": "adjustable",
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "default": null,
+      "name": "Main image",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "asset",
+      "external_id": "mainImage-7c02a80f-924e-459c-8e00-6486cf14a470",
+      "id": "333cb56d-09c7-58a9-b759-97a0931ce8e6",
+      "codename": "product_base__main_image"
+    }
+  ]
+}

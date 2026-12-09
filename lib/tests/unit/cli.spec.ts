@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { defineCommand, parseCommandArgs, resolveCommand } from "../../cli/command.js";
-import { commandOptions } from "../../cli/command.options.js";
+import { commandOptions, contentModelSourceOptions } from "../../cli/command.options.js";
+import { parseContentModelSource } from "../../cli/content-model-source.js";
 import { ModelGeneratorError } from "../../core/model-generator.error.js";
 
 describe("CLI - option parsing", () => {
@@ -97,5 +98,62 @@ describe("CLI - command resolution", () => {
 		await command.runAsync({ environmentId: "x" });
 
 		expect(received).toStrictEqual([{ environmentId: "x", addTimestamp: false }]);
+	});
+});
+
+describe("CLI - content model source", () => {
+	const noArgs = { snapshotPath: undefined, environmentId: undefined, managementApiKey: undefined, managementBaseUrl: undefined };
+
+	it("Should read the content model from a snapshot when 'snapshotPath' is set", () => {
+		expect(parseContentModelSource({ ...noArgs, snapshotPath: "./snapshot" })).toStrictEqual({
+			snapshotPath: "./snapshot",
+			environmentId: undefined,
+			managementApiKey: undefined,
+			managementBaseUrl: undefined,
+		});
+	});
+
+	it("Should fetch the content model from the Management API without 'snapshotPath'", () => {
+		expect(parseContentModelSource({ ...noArgs, environmentId: "x", managementApiKey: "y", managementBaseUrl: "z" })).toStrictEqual({
+			snapshotPath: undefined,
+			environmentId: "x",
+			managementApiKey: "y",
+			managementBaseUrl: "z",
+		});
+	});
+
+	it("Should treat an empty 'snapshotPath' as not set", () => {
+		expect(parseContentModelSource({ ...noArgs, snapshotPath: "", environmentId: "x", managementApiKey: "y" })).toStrictEqual({
+			snapshotPath: undefined,
+			environmentId: "x",
+			managementApiKey: "y",
+			managementBaseUrl: undefined,
+		});
+	});
+
+	it("Should throw 'invalidConfig' when 'snapshotPath' is combined with Management API options", () => {
+		expect(() =>
+			parseContentModelSource({ ...noArgs, snapshotPath: "./snapshot", environmentId: "x", managementBaseUrl: "z" }),
+		).toThrow(
+			expect.objectContaining({ reason: "invalidConfig", details: { conflictingArguments: ["environmentId", "managementBaseUrl"] } }),
+		);
+	});
+
+	it("Should throw 'missingArgument' naming every missing Management API option", () => {
+		expect(() => parseContentModelSource(noArgs)).toThrow(
+			expect.objectContaining({ reason: "missingArgument", details: { missingArguments: ["environmentId", "managementApiKey"] } }),
+		);
+		expect(() => parseContentModelSource({ ...noArgs, environmentId: "x" })).toThrow(
+			expect.objectContaining({ reason: "missingArgument", details: { missingArguments: ["managementApiKey"] } }),
+		);
+	});
+
+	it("Should declare every source option as optional, so the CLI accepts either source", () => {
+		expect(contentModelSourceOptions.map((option) => [option.name, option.isRequired])).toStrictEqual([
+			["snapshotPath", false],
+			["environmentId", false],
+			["managementApiKey", false],
+			["managementBaseUrl", false],
+		]);
 	});
 });

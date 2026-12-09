@@ -78,7 +78,10 @@ export interface MultipleChoiceOption {
 
 export interface FlattenedElement {
 	readonly title: string;
-	readonly id: string;
+	/**
+	 * Missing when the element was read from a snapshot.
+	 */
+	readonly id?: string;
 	readonly codename: string;
 	readonly externalId?: string;
 	readonly type: ElementModels.ElementType;

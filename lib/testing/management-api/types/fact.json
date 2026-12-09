@@ -1,0 +1,137 @@
+{
+  "id": "df18210c-bacd-5980-81a7-b35c2a66d81f",
+  "codename": "fact",
+  "last_modified": "2023-09-12T15:23:12.0266333Z",
+  "external_id": "fact-e5a475ac-8957-480b-a42b-2dc711cbb3b8",
+  "name": "Fact",
+  "content_groups": [
+    {
+      "id": "45f58d13-ee7f-5907-9cbe-cdba9b456d52",
+      "name": "Content",
+      "codename": "content",
+      "external_id": "content-93d43b06-5b78-4ac4-b9cf-9c927d95ee3b"
+    },
+    {
+      "id": "2afb943e-cb90-58fa-b9e2-4c8f0e125fbb",
+      "name": "Reference",
+      "codename": "reference",
+      "external_id": "reference-f66bb0b9-d3a8-4b7d-8a8f-50605696f58b"
+    }
+  ],
+  "elements": [
+    {
+      "guidelines": "<h3>What's a Fact?</h3>\n\n<p><strong>Fact</strong> represents a universal piece of content, which sees use in multiple scenarios. It may be used as a linked item/component in rich text elements across the project and also serves as a content unit for all types of a <strong>Visual Container</strong> wrapper type. Rendered output varies depending on Fact elements that are filled. This versatility, combined with the visual content types provides you with a large variety of possible front-end representations. By specifying a reference, you can even convert a Fact to a CTA. Feel free to experiment!</p>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-901c5be8-4fbd-49db-8ea2-aefc96e731b9",
+      "id": "a52acff4-e8ef-5745-bd1f-773fcb9f4261",
+      "codename": "guidelines",
+      "content_group": {
+        "id": "45f58d13-ee7f-5907-9cbe-cdba9b456d52"
+      }
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Title",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "title-3bd73b39-da80-4ecf-8a53-4972b39df0e4",
+      "id": "75c5ed43-3eb7-5902-bf8b-4ddf8f830c8b",
+      "codename": "title",
+      "content_group": {
+        "id": "45f58d13-ee7f-5907-9cbe-cdba9b456d52"
+      }
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Message",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "message-82b47f3d-76e7-46fd-9fa0-692a3b8917d6",
+      "id": "db8a7f6b-afd5-5170-bd6f-e450a96c8053",
+      "codename": "message",
+      "content_group": {
+        "id": "45f58d13-ee7f-5907-9cbe-cdba9b456d52"
+      }
+    },
+    {
+      "asset_count_limit": null,
+      "maximum_file_size": null,
+      "allowed_file_types": "any",
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "default": null,
+      "name": "Image",
+      "guidelines": "Images have different representation based on context where they are used, such as hero units or cards.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "asset",
+      "external_id": "image-c64dc899-8efa-4ce9-8134-3f430856b712",
+      "id": "8c8946ce-e683-5df1-b029-967a3e43e056",
+      "codename": "image",
+      "content_group": {
+        "id": "45f58d13-ee7f-5907-9cbe-cdba9b456d52"
+      }
+    },
+    {
+      "item_count_limit": {
+        "value": 1,
+        "condition": "at_most"
+      },
+      "allowed_content_types": [
+        {
+          "id": "3b8aea57-afdc-55b4-b7aa-30991e2515f8"
+        }
+      ],
+      "default": null,
+      "name": "Author",
+      "guidelines": "Images have different representation based on context where they are used, such as hero units or cards.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "modular_content",
+      "external_id": "author-52193432-49ab-4245-bd94-86650bba7499",
+      "id": "0ce7a459-f957-5a52-b7c6-52d3476ee2fc",
+      "codename": "author",
+      "content_group": {
+        "id": "45f58d13-ee7f-5907-9cbe-cdba9b456d52"
+      }
+    },
+    {
+      "taxonomy_group": {
+        "id": "60c8d377-24b2-54f0-886b-18aaa0f1095b"
+      },
+      "term_count_limit": null,
+      "default": null,
+      "name": "Fact type",
+      "guidelines": "Fact type serves only the purpose of inventory sorting. It does not affect visual representation in any way.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "taxonomy",
+      "external_id": "type-b644c6d2-be32-4934-86d2-340c8df91d5c",
+      "id": "b47c1ab1-118a-5b11-8709-ec0dba96cd3e",
+      "codename": "fact_type",
+      "content_group": {
+        "id": "45f58d13-ee7f-5907-9cbe-cdba9b456d52"
+      }
+    },
+    {
+      "snippet": {
+        "id": "6761a539-765f-5bff-a370-f2f4bff66eb4"
+      },
+      "type": "snippet",
+      "external_id": "referenceSnippet-912844c6-473c-4af3-92b4-fe8f1d201d49",
+      "id": "985b116b-0e34-59ae-9249-161119c99df9",
+      "codename": "reference",
+      "content_group": {
+        "id": "2afb943e-cb90-58fa-b9e2-4c8f0e125fbb"
+      }
+    }
+  ]
+}

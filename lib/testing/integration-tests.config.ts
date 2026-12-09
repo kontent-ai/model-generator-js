@@ -9,7 +9,14 @@ export type SnapshotModelsTest = {
 	readonly getFilesAsync: () => Promise<readonly GeneratedFile[]>;
 };
 
+/**
+ * Read on access, so tests that need no credentials (such as those reading a snapshot) can import this module.
+ */
 export const integrationEnv = {
-	id: getEnvironmentRequiredValue("INTEGRATION_ENVIRONMENT_ID"),
-	apiKey: getEnvironmentRequiredValue("INTEGRATION_MANAGEMENT_API_KEY"),
+	get id(): string {
+		return getEnvironmentRequiredValue("INTEGRATION_ENVIRONMENT_ID");
+	},
+	get apiKey(): string {
+		return getEnvironmentRequiredValue("INTEGRATION_MANAGEMENT_API_KEY");
+	},
 } as const;

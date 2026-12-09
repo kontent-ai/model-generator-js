@@ -1,0 +1,16 @@
+{
+  "id": "0b86d622-6911-52d9-a8c0-a3638dd0243c",
+  "codename": "block_guidelines",
+  "last_modified": "2023-09-12T15:23:09.8693062Z",
+  "external_id": "blockGuidelines-3d3c7579-a51e-4e27-af53-cff820baf85a",
+  "name": "🧱 Block guidelines",
+  "elements": [
+    {
+      "guidelines": "\n<h5>🧱 Brick represents blocks (visual components), designed for building landing pages.</h5>\n<p>⚠️ Ideally, you should avoid representing visual information in the content model. Aim for an agnostic approach, with content and design layers kept separate.</p>\n<p>Block content types are primarily intended for non-reusable content, or reusable within a single channel.</p>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-1872ef1f-88b9-4558-afa2-74f9fb132ba8",
+      "id": "bdc0087f-3eaf-5773-884b-2e29337beefd",
+      "codename": "block_guidelines__guidelines"
+    }
+  ]
+}

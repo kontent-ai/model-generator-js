@@ -1,0 +1,42 @@
+{
+  "id": "46d20e5c-a72c-5a48-bfae-b054632877ca",
+  "codename": "action",
+  "last_modified": "2023-09-12T15:23:11.1971643Z",
+  "external_id": "action-5feeec1d-9331-40ec-a18d-3acf5b2b0c23",
+  "name": "Action",
+  "content_groups": [],
+  "elements": [
+    {
+      "guidelines": "<h3>Make the reader act!</h3>\n<p><strong>Action</strong> represents an inline call-to-action with an optional image. Use it to create CTAs in rich text when <strong>Fact</strong> is not suitable.</p>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-cb4c1bd8-e82e-40e6-8d18-01a80931a59a",
+      "id": "1bff2f62-67ef-5c84-846b-1f58b65861f8",
+      "codename": "action_guidelines"
+    },
+    {
+      "snippet": {
+        "id": "6761a539-765f-5bff-a370-f2f4bff66eb4"
+      },
+      "type": "snippet",
+      "external_id": "referenceSnippet-cfea7fe3-e4ea-46fb-9f5c-0df39652d78e",
+      "id": "3f081d55-fb50-5407-a4b4-b3b4ef964d47",
+      "codename": "reference"
+    },
+    {
+      "asset_count_limit": null,
+      "maximum_file_size": null,
+      "allowed_file_types": "any",
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "default": null,
+      "name": "Image",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "asset",
+      "external_id": "image-793c7244-5f55-4081-ac0d-3c9ba11c8f60",
+      "id": "bee5bc76-a644-546b-8e3b-e3b5c2dfe2c3",
+      "codename": "image"
+    }
+  ]
+}

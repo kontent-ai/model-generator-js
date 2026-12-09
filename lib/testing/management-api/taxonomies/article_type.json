@@ -1,0 +1,23 @@
+{
+  "last_modified": "2023-09-12T15:23:08.7937721Z",
+  "id": "37f4ed63-efb5-54cb-8cc9-4fdf63223f1e",
+  "name": "Article type",
+  "codename": "article_type",
+  "external_id": "articleType-d73a0b57-78c1-442f-9d2b-300f2139b241",
+  "terms": [
+    {
+      "id": "934255d5-c81f-53a8-b183-3cc3cb3ca8e7",
+      "name": "Blog post",
+      "codename": "post",
+      "external_id": "blogPost-36a23560-d3e8-4c02-8ed2-6963e6e59b1c",
+      "terms": []
+    },
+    {
+      "id": "b807df5d-0e92-5039-8757-055630182cd9",
+      "name": "Industry news",
+      "codename": "news",
+      "external_id": "industryNews-6edb577a-1401-4106-9a22-d531bbc62d94",
+      "terms": []
+    }
+  ]
+}

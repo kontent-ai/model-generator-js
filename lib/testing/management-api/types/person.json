@@ -1,0 +1,97 @@
+{
+  "id": "3b8aea57-afdc-55b4-b7aa-30991e2515f8",
+  "codename": "person",
+  "last_modified": "2023-09-12T15:23:10.9354167Z",
+  "external_id": "person-94147fa7-c60f-4a80-bee9-9efeaae9f858",
+  "name": "Person",
+  "content_groups": [],
+  "elements": [
+    {
+      "guidelines": "\n<h3>Authors, professionals, people</h3>\n<p>The <strong>Person</strong> content type represents an individual, typically a professional or an expert in a specific field. It should highlight their background, achievements, and relevant professional and educational information. Can be utilized across various parts of the project, such as team pages, articles and research authors, or expert testimonials.</p>\n",
+      "type": "guidelines",
+      "id": "bc9d3842-b492-4887-a541-1dd625295352",
+      "codename": "guidelines"
+    },
+    {
+      "asset_count_limit": null,
+      "maximum_file_size": null,
+      "allowed_file_types": "any",
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "default": null,
+      "name": "Photograph",
+      "guidelines": "Use a clear, professional, and high-quality headshot.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "asset",
+      "external_id": "photograph-fba5b46b-5052-4ed8-b405-bdc08af6b3d6",
+      "id": "514655d3-a35d-5c58-8807-b62108651728",
+      "codename": "photograph"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "First name",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "firstName-3a93ab33-5d97-4c00-b26d-02d8cf178a1f",
+      "id": "412e6d34-62aa-524a-b97f-a23b2cf3e252",
+      "codename": "first_name"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Last name",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "lastName-35d83aef-7b5b-4ae3-98f4-73710ff01473",
+      "id": "3b153753-6cd6-58e8-99ae-e60020ffd890",
+      "codename": "last_name"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Occupation",
+      "guidelines": "Include relevant details about their job title, position, or area of expertise.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "occupation-ae875fe0-0192-4220-95b4-1d48dc2a3cd2",
+      "id": "d73579bd-b03a-59e0-8464-63939e0cb6c7",
+      "codename": "occupation"
+    },
+    {
+      "maximum_text_length": null,
+      "maximum_image_size": null,
+      "allowed_content_types": [],
+      "allowed_item_link_types": [],
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "allowed_image_types": "any",
+      "allowed_blocks": [
+        "text",
+        "images"
+      ],
+      "allowed_formatting": [],
+      "allowed_text_blocks": [],
+      "allowed_table_blocks": [],
+      "allowed_table_formatting": [],
+      "allowed_table_text_blocks": [],
+      "name": "Bio",
+      "guidelines": "Write a biography that highlights the person's background and achievements. Don't forget to include relevant professional and educational information.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "rich_text",
+      "external_id": "bio-769f658c-cb5a-48ea-8c0c-337647e5ed7b",
+      "id": "4341b423-f053-523f-bd0f-b63b6c786532",
+      "codename": "bio"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Common",
+    "codename": "default"
+  },
+  {
+    "external_id": "fictoHealthtech-15db2ae6-4e5c-4512-a1f1-949b7faccba1",
+    "name": "Ficto Healthtech",
+    "codename": "ficto_healthtech"
+  },
+  {
+    "external_id": "fictoImaging-4ece254f-9269-458b-bbea-2855898fc1bc",
+    "name": "Ficto Imaging",
+    "codename": "ficto_imaging"
+  },
+  {
+    "external_id": "fictoSurgical-1199b60b-980b-456f-bab3-7966798a7bc7",
+    "name": "Ficto Surgical",
+    "codename": "ficto_surgical"
+  }
+]

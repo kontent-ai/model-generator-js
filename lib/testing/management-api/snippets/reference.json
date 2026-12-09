@@ -1,0 +1,85 @@
+{
+  "id": "6761a539-765f-5bff-a370-f2f4bff66eb4",
+  "codename": "reference",
+  "last_modified": "2023-09-12T15:23:18.0544875Z",
+  "external_id": "reference-3652c986-423b-4952-aec4-cfd47087bd5c",
+  "name": "Reference",
+  "elements": [
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Label",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "label-6a1dec94-5127-4d8f-908c-3c0aedbe1f5b",
+      "id": "15ee4053-00fd-5d5e-a2d7-4437079251ce",
+      "codename": "reference__label"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Caption",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "caption-7983245f-e1fc-4ed0-a185-f064e82cf5c7",
+      "id": "75684270-5e43-5d21-b93a-700f85e50853",
+      "codename": "reference__caption"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": {
+        "regex": "^(https?:\\/\\/(?:www\\.|(?!www)))?[a-z0-9]{1,63}([\\-\\.]{1}[a-z0-9]{1,63})*\\.[a-z]{2,63}(:[0-9]{1,5})?(\\/\\S*)?$",
+        "flags": null,
+        "validation_message": "Type a valid web URL, such as https://example.org",
+        "is_active": true
+      },
+      "default": null,
+      "name": "External URI",
+      "guidelines": "Link to an external resource, has higher resolution priority than item link.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "externalURI-2d6525cc-0fe7-4c3e-8ebe-357711715c60",
+      "id": "580e3f46-f033-50d4-9f34-4ed91384f4e4",
+      "codename": "reference__external_uri"
+    },
+    {
+      "item_count_limit": {
+        "value": 1,
+        "condition": "at_most"
+      },
+      "allowed_content_types": [
+        {
+          "id": "07acc17d-e2d1-489a-b3cb-d5f6a08eb5ea"
+        },
+        {
+          "id": "121d16aa-de4b-454f-9174-e26f25f1d860"
+        },
+        {
+          "id": "5568750a-d7fd-51fa-a8bb-a08940ac5395"
+        },
+        {
+          "id": "b23ee675-d1f5-53c3-9a8b-a2ed57b10aa6"
+        },
+        {
+          "id": "f750641e-b3aa-5e4a-9e21-c8871904894d"
+        }
+      ],
+      "default": null,
+      "name": "Content item link",
+      "guidelines": "Link to a supported content item, resolution can vary based on presentation layer.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "modular_content",
+      "external_id": "contentItemLink-5f68c354-0d2e-472d-a2a6-fdc928c55d97",
+      "id": "ed9d88d5-2375-57c3-9916-615eaae7d5da",
+      "codename": "reference__content__item_link"
+    }
+  ]
+}

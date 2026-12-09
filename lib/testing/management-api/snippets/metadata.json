@@ -1,0 +1,58 @@
+{
+  "id": "754cddda-44fc-590c-8663-a647690851d9",
+  "codename": "metadata",
+  "last_modified": "2023-09-12T15:23:10.3896124Z",
+  "external_id": "metadata-f8bd5c13-547c-47f6-966d-7f33a6b24e10",
+  "name": "Metadata",
+  "elements": [
+    {
+      "guidelines": "\n<p>Metadata can be understood as a means to provide additional information about other pieces of data. It encompasses elements designed to offer context and details that aid in the management, organization, comprehension, and retrieval of the main data.</p>\n<p>For example, in the digital landscape, metadata can be employed to create <a href=\"https://ogp.me/\" data-new-window=\"true\">Open Graph <code>&lt;meta&gt;</code> HTML tags</a> or to generate <a href=\"https://schema.org/\" data-new-window=\"true\">schema.org</a> JSON schemas. Integrating this information into your website's code can bolster your SEO and draw in more customers by highlighting key content or providing concise summaries.</p>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-607c58bc-f22a-45b3-9317-8f8bd9042a9b",
+      "id": "be96457f-07fa-5647-a885-0fdb044b2f4a",
+      "codename": "metadata__guidelines"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Title",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "title-28c35ddc-2478-4026-ac5c-84a102ec9a3e",
+      "id": "49abab33-e5d1-55bb-9c1b-2f144430da28",
+      "codename": "metadata__title"
+    },
+    {
+      "maximum_text_length": {
+        "value": 160,
+        "applies_to": "words"
+      },
+      "validation_regex": null,
+      "default": null,
+      "name": "Description",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "description-3fcbbc28-52f7-4691-9e16-56c6bc4555bb",
+      "id": "e57614c6-e299-51c3-83bc-961f053dfe17",
+      "codename": "metadata__description"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Keywords",
+      "guidelines": "Keywords should be separated by delimiter \",\"",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "keywords-8c99c0f7-87ed-4df9-86db-34e112e3b3c9",
+      "id": "f46d7c9a-a08f-5987-83e7-a061dd036842",
+      "codename": "metadata__keywords"
+    }
+  ]
+}

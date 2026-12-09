@@ -1,0 +1,54 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "name": "Default",
+  "codename": "default",
+  "scopes": [],
+  "steps": [
+    {
+      "id": "eee6db3b-545a-4785-8e86-e3772c8756f9",
+      "name": "Draft",
+      "codename": "draft",
+      "color": "red",
+      "transitions_to": [
+        {
+          "step": {
+            "id": "c199950d-99f0-4983-b711-6c4c91624b22"
+          }
+        },
+        {
+          "step": {
+            "id": "7a535a69-ad34-47f8-806a-def1fdf4d391"
+          }
+        }
+      ],
+      "role_ids": [
+        "931ca927-5c55-431b-b7d6-88bcbecef386"
+      ]
+    }
+  ],
+  "published_step": {
+    "id": "c199950d-99f0-4983-b711-6c4c91624b22",
+    "name": "Published",
+    "codename": "published",
+    "unpublish_role_ids": [
+      "931ca927-5c55-431b-b7d6-88bcbecef386"
+    ],
+    "create_new_version_role_ids": [
+      "931ca927-5c55-431b-b7d6-88bcbecef386"
+    ]
+  },
+  "scheduled_step": {
+    "id": "9d2b0228-4d0d-4c23-8b49-01a698857709",
+    "name": "Scheduled",
+    "codename": "scheduled"
+  },
+  "archived_step": {
+    "id": "7a535a69-ad34-47f8-806a-def1fdf4d391",
+    "name": "Archived",
+    "codename": "archived",
+    "role_ids": [
+      "931ca927-5c55-431b-b7d6-88bcbecef386"
+    ]
+  },
+  "step_change_requires_new_contributors": false
+}

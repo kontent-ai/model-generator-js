@@ -1,0 +1,7 @@
+---
+"@kontent-ai/delivery-sdk-model-generator": minor
+"@kontent-ai/migration-toolkit-model-generator": minor
+"@kontent-ai/sync-sdk-model-generator": minor
+---
+
+Models can be generated from a content model snapshot, with no environment id or Management API key. `data-ops sync snapshot` (`@kontent-ai/data-ops`) writes an environment's content model to a folder of JSON files. Pass that folder with `--snapshotPath` (or `snapshotPath` in code), and the generator reads it instead of calling the Management API. `snapshotPath` can't be combined with `environmentId`, `managementApiKey` or `managementBaseUrl`. The snapshot has to include every kind the generator reads (content types, snippets, taxonomies, languages, collections and workflows; the sync generator doesn't need snippets), or the generator fails and names the missing files and the `--entities` to take the snapshot with. A snapshot holds no ids, so models generated from it leave the `Id` and `External Id` lines out of comments, and the file header shows the environment id without the project's and environment's names. Snapshots written by data-ops 2.8.2 or older leave out each workflow's scheduled step, so it's missing from the generated workflow steps. Entities of every kind are now ordered by codename, whether they come from a snapshot or from the Management API, so both give the same order. The command-line entry is also exported as `<package>/cli`, so tools can resolve the project's installed generator with Node's module resolution and run it.

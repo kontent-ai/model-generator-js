@@ -1,0 +1,45 @@
+{
+  "last_modified": "2023-09-12T15:23:09.2854748Z",
+  "id": "502de9a1-3673-51e5-bf88-92e76c35cbee",
+  "name": "Product category",
+  "codename": "product_category",
+  "external_id": "productCategory-9b5d98d7-2130-4d94-a47f-5fb6912bb414",
+  "terms": [
+    {
+      "id": "4118aa3b-faae-5984-a57c-1beb3ce66bd9",
+      "name": "Cutting",
+      "codename": "cutting",
+      "external_id": "cutting-26799a13-dca8-4714-9a72-48739ae27f3a",
+      "terms": []
+    },
+    {
+      "id": "9173ff63-9370-5e14-86a7-83b23075703b",
+      "name": "Retracting",
+      "codename": "retracting",
+      "external_id": "retracting-da9edb2e-a724-4b0a-8903-2bf8db1c7c45",
+      "terms": [
+        {
+          "id": "562bfc38-6d54-5d5b-a303-6602b7b54a66",
+          "name": "Hand held",
+          "codename": "hand_held",
+          "external_id": "handHeld-1f802ab8-7826-4bf6-a206-a9df539f7ef9",
+          "terms": []
+        },
+        {
+          "id": "7b0639df-03e0-5bf8-b15f-a8d11bd52763",
+          "name": "Self retaining",
+          "codename": "self_retaining",
+          "external_id": "selfRetaining-0ff11769-f10f-4ea1-af5b-8c1e624e82e3",
+          "terms": []
+        }
+      ]
+    },
+    {
+      "id": "ebdb0e8c-d4f7-54c8-a507-f5b1979d5899",
+      "name": "Grasping",
+      "codename": "grasping",
+      "external_id": "grasping-fca80970-ba27-4ac4-8361-abdf20ffe421",
+      "terms": []
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+[
+  {
+    "codename": "block_guidelines",
+    "name": "🧱 Block guidelines",
+    "elements": [
+      {
+        "guidelines": "\n<h5>🧱 Brick represents blocks (visual components), designed for building landing pages.</h5>\n<p>⚠️ Ideally, you should avoid representing visual information in the content model. Aim for an agnostic approach, with content and design layers kept separate.</p>\n<p>Block content types are primarily intended for non-reusable content, or reusable within a single channel.</p>\n",
+        "type": "guidelines",
+        "codename": "block_guidelines__guidelines"
+      }
+    ]
+  },
+  {
+    "codename": "component_guidelines",
+    "name": "🧩 Component guidelines",
+    "elements": [
+      {
+        "guidelines": "\n<h5>🧩 Puzzle represents content types meant to be used as inline components in a Rich Text element.</h5>\n",
+        "type": "guidelines",
+        "codename": "component_guidelines__guidelines"
+      }
+    ]
+  },
+  {
+    "codename": "live_preview_guidelines",
+    "name": "💡 Live preview guidelines",
+    "elements": [
+      {
+        "guidelines": "\n<h5>💡 Bulb represents content types related to a tree in <a href=\"https://kontent.ai/learn/docs/preview/content-in-live-preview\" data-new-window=\"true\">Live Preview</a></h5>\n",
+        "type": "guidelines",
+        "codename": "live_preview_guidelines__live_preview_guidelines"
+      }
+    ]
+  },
+  {
+    "codename": "metadata",
+    "name": "Metadata",
+    "elements": [
+      {
+        "guidelines": "\n<p>Metadata can be understood as a means to provide additional information about other pieces of data. It encompasses elements designed to offer context and details that aid in the management, organization, comprehension, and retrieval of the main data.</p>\n<p>For example, in the digital landscape, metadata can be employed to create <a href=\"https://ogp.me/\" data-new-window=\"true\">Open Graph <code>&lt;meta&gt;</code> HTML tags</a> or to generate <a href=\"https://schema.org/\" data-new-window=\"true\">schema.org</a> JSON schemas. Integrating this information into your website's code can bolster your SEO and draw in more customers by highlighting key content or providing concise summaries.</p>\n",
+        "type": "guidelines",
+        "codename": "metadata__guidelines"
+      },
+      {
+        "name": "Title",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "metadata__title"
+      },
+      {
+        "maximum_text_length": {
+          "value": 160,
+          "applies_to": "words"
+        },
+        "name": "Description",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "metadata__description"
+      },
+      {
+        "name": "Keywords",
+        "guidelines": "Keywords should be separated by delimiter \",\"",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "metadata__keywords"
+      }
+    ]
+  },
+  {
+    "codename": "product_base",
+    "name": "Product base",
+    "elements": [
+      {
+        "name": "Name",
+        "guidelines": "Include key product attributes, such as brand name or model.",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "product_base__name"
+      },
+      {
+        "name": "Description",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "product_base__description"
+      },
+      {
+        "allowed_file_types": "adjustable",
+        "name": "Main image",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "asset",
+        "codename": "product_base__main_image"
+      }
+    ]
+  },
+  {
+    "codename": "reference",
+    "name": "Reference",
+    "elements": [
+      {
+        "name": "Label",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "reference__label"
+      },
+      {
+        "name": "Caption",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "reference__caption"
+      },
+      {
+        "validation_regex": {
+          "regex": "^(https?:\\/\\/(?:www\\.|(?!www)))?[a-z0-9]{1,63}([\\-\\.]{1}[a-z0-9]{1,63})*\\.[a-z]{2,63}(:[0-9]{1,5})?(\\/\\S*)?$",
+          "validation_message": "Type a valid web URL, such as https://example.org",
+          "is_active": true
+        },
+        "name": "External URI",
+        "guidelines": "Link to an external resource, has higher resolution priority than item link.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "reference__external_uri"
+      },
+      {
+        "item_count_limit": {
+          "value": 1,
+          "condition": "at_most"
+        },
+        "allowed_content_types": [
+          {
+            "codename": "website_root"
+          },
+          {
+            "codename": "page"
+          },
+          {
+            "codename": "article"
+          },
+          {
+            "codename": "product"
+          },
+          {
+            "codename": "solution"
+          }
+        ],
+        "name": "Content item link",
+        "guidelines": "Link to a supported content item, resolution can vary based on presentation layer.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "modular_content",
+        "codename": "reference__content__item_link"
+      }
+    ]
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "id": "188a66a1-5959-50a3-9073-a756171aff14",
+  "codename": "visual_container",
+  "last_modified": "2023-09-12T15:23:15.7937644Z",
+  "external_id": "type-658120a3-2de3-42ec-b075-d801fc15206c",
+  "name": "🧱 Visual container",
+  "content_groups": [],
+  "elements": [
+    {
+      "snippet": {
+        "id": "0b86d622-6911-52d9-a8c0-a3638dd0243c"
+      },
+      "type": "snippet",
+      "external_id": "guidelinesSnippet-3b4f315b-fcf8-44e9-b4eb-8eb99fb21224",
+      "id": "cc8a4c6d-24d1-59c9-bc6b-eb587e1094a2",
+      "codename": "block_guidelines"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Title",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "title-3d33fd3f-b56c-4411-88bb-b35d4732d760",
+      "id": "fbdd1530-319d-5c94-8bc7-c2c82f744272",
+      "codename": "title"
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Subtitle",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "subtitle-c67d7827-6092-43ab-b7db-e206d7bef1b1",
+      "id": "9a6832bb-d7b6-5954-aa80-92aee2b96441",
+      "codename": "subtitle"
+    },
+    {
+      "item_count_limit": {
+        "value": 1,
+        "condition": "at_least"
+      },
+      "allowed_content_types": [
+        {
+          "id": "df18210c-bacd-5980-81a7-b35c2a66d81f"
+        }
+      ],
+      "default": null,
+      "name": "Items",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "modular_content",
+      "external_id": "items-503f445d-785b-4db1-959b-d0246b621bb9",
+      "id": "41ebb699-10b7-5493-b6d3-d6098ab5ebbc",
+      "codename": "items"
+    },
+    {
+      "guidelines": "\n<h3>Create an appealing landing page</h3>\n<p><strong>Visual container</strong> allows you to display up to six items of type <strong>Fact</strong> and select from several predefined visual representations. In addition, Grid and Stack can also display a title and a subtitle above the rendered fact items.</p>\n<h4>🧱 Hero unit</h4>\n<p>A prominently positioned UI element, usually placed at the top of the page, aimed at drawing attention of your visitors and engaging them with your content or an action. If multiple Fact items are placed into Items element, the hero unit will convert to an animated carousel.</p>\n<figure data-asset-id=\"ec6a56d3-e52b-5f6a-a875-9954877b0aa7\"><img src=\"#\" data-asset-id=\"ec6a56d3-e52b-5f6a-a875-9954877b0aa7\"></figure>\n<p><br/>\n</p>\n<h4>🧱 Grid</h4>\n<p>Provides arrangement and presentation of content in a grid-like structure. Automatically splits the available space in up to three columns and two rows.</p>\n<figure data-asset-id=\"a2fbc6d8-ce78-5a45-bd57-c8c5793b99f3\"><img src=\"#\" data-asset-id=\"a2fbc6d8-ce78-5a45-bd57-c8c5793b99f3\"></figure>\n<p><br/>\n</p>\n<h4>🧱 Stack</h4>\n<p>Groups multiple items, with each being represented as a clickable tab. Can display variety of content such as CTAs, product groups or company values. Tabs only appear with two and more fact items.</p>\n<figure data-asset-id=\"ee9cb35a-6f95-5dfd-b47b-08408759fb56\"><img src=\"#\" data-asset-id=\"ee9cb35a-6f95-5dfd-b47b-08408759fb56\"></figure>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-46ee3121-283c-4fc9-a3f9-22403ff140e6",
+      "id": "4c444951-85d1-59f6-af86-c9129e85f292",
+      "codename": "guidelines"
+    },
+    {
+      "mode": "single",
+      "options": [
+        {
+          "id": "80e7ae9b-75b6-57a2-a939-5e4f44223e40",
+          "codename": "hero_unit",
+          "name": "Hero Unit",
+          "external_id": "heroUnit-bf31e4c2-f319-4b57-9dd7-f66e1694ea0d"
+        },
+        {
+          "id": "8bfdf55a-d655-5954-804f-1540cf8754e5",
+          "codename": "grid",
+          "name": "Grid",
+          "external_id": "grid-1c2d0e89-fc86-4ea3-ab97-5a0989cc51c8"
+        },
+        {
+          "id": "b7b2c152-aaf0-5bc9-972a-ee328e9003ed",
+          "codename": "stack",
+          "name": "Stack",
+          "external_id": "stack-e96b1a57-3150-465f-a111-67f717381efe"
+        }
+      ],
+      "default": null,
+      "name": "Visual representation",
+      "guidelines": "\n⚠ You should try to avoid including visual information in the content.\nThis is one of the edge cases that might be viable since this content type is used for website representation only.\n",
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "multiple_choice",
+      "external_id": "visualRepresentation-f62aa584-5632-4145-b2fb-09cacb0e897b",
+      "id": "b81bc86b-7f9f-5d2f-909e-b973320531f4",
+      "codename": "visual_representation"
+    }
+  ]
+}

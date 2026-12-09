@@ -1,0 +1,142 @@
+{
+  "id": "121d16aa-de4b-454f-9174-e26f25f1d860",
+  "codename": "page",
+  "last_modified": "2025-06-20T14:32:59.6523269Z",
+  "name": "💡 Page",
+  "content_groups": [
+    {
+      "id": "f10a05a5-7579-5232-abe0-625685867c82",
+      "name": "Content",
+      "codename": "content",
+      "external_id": "content-7a4a6dfe-93f7-4c22-92b9-ec8cc22c9dfe"
+    },
+    {
+      "id": "4f01a509-518c-5463-beb4-94b9f334e243",
+      "name": "Metadata",
+      "codename": "metadata",
+      "external_id": "metadata-427fa58f-cbc0-4fec-bee4-daaa67dc9ca2"
+    }
+  ],
+  "elements": [
+    {
+      "snippet": {
+        "id": "b0299f53-78b4-5c20-bbf3-7cc9129cdb12"
+      },
+      "type": "snippet",
+      "external_id": "guidelinesSnippet-29cf69e0-b6e2-43ef-aaa7-c09535ac34f4",
+      "id": "6de6708f-8619-5784-b756-06fca3ba9466",
+      "codename": "spotlight_guidelines",
+      "content_group": {
+        "id": "f10a05a5-7579-5232-abe0-625685867c82"
+      }
+    },
+    {
+      "guidelines": "<h3>Need more landing pages?</h3>\n\n\n<p><strong>💡 Page</strong> content type is used to create all landing pages other than homepage, which is defined by <strong>💡&nbsp;Website&nbsp;root</strong>. The use of both 💡 types is almost identical.</p>\n",
+      "type": "guidelines",
+      "external_id": "contentTypeGuidelines-773691eb-72ec-498c-ada1-806369ed0e0d",
+      "id": "0ba56d2b-7bed-5813-a753-4a6b66b29c3e",
+      "codename": "n887577bd_77ab_493b_ab20_3bebf5a3a86f",
+      "content_group": {
+        "id": "f10a05a5-7579-5232-abe0-625685867c82"
+      }
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Title",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "id": "27c29a82-2a65-4d97-8827-1ff3be27f22f",
+      "codename": "title",
+      "content_group": {
+        "id": "f10a05a5-7579-5232-abe0-625685867c82"
+      }
+    },
+    {
+      "depends_on": {
+        "element": {
+          "id": "27c29a82-2a65-4d97-8827-1ff3be27f22f"
+        }
+      },
+      "validation_regex": null,
+      "name": "Slug",
+      "guidelines": "Make sure each page has a unique slug.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "url_slug",
+      "id": "af55414d-174f-4901-b2a1-c6934f504a9c",
+      "codename": "slug",
+      "content_group": {
+        "id": "f10a05a5-7579-5232-abe0-625685867c82"
+      }
+    },
+    {
+      "item_count_limit": null,
+      "allowed_content_types": [
+        {
+          "id": "121d16aa-de4b-454f-9174-e26f25f1d860"
+        },
+        {
+          "id": "07acc17d-e2d1-489a-b3cb-d5f6a08eb5ea"
+        },
+        {
+          "id": "5568750a-d7fd-51fa-a8bb-a08940ac5395"
+        },
+        {
+          "id": "b23ee675-d1f5-53c3-9a8b-a2ed57b10aa6"
+        },
+        {
+          "id": "f750641e-b3aa-5e4a-9e21-c8871904894d"
+        }
+      ],
+      "default": null,
+      "name": "Subpages",
+      "guidelines": "Page of a website for the website tree in live preview.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "subpages",
+      "id": "71383e14-246c-4203-a82a-b324b9efabb9",
+      "codename": "subpages",
+      "content_group": {
+        "id": "f10a05a5-7579-5232-abe0-625685867c82"
+      }
+    },
+    {
+      "item_count_limit": null,
+      "allowed_content_types": [
+        {
+          "id": "aaca014e-ca52-5543-b8fc-76509b245e87"
+        },
+        {
+          "id": "188a66a1-5959-50a3-9073-a756171aff14"
+        }
+      ],
+      "default": null,
+      "name": "Content",
+      "guidelines": "Populate with 🧱 type items to define the landing page structure and design.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "modular_content",
+      "id": "57ff97d5-2a0b-43f7-9ade-1f2f970df3a0",
+      "codename": "content",
+      "content_group": {
+        "id": "f10a05a5-7579-5232-abe0-625685867c82"
+      }
+    },
+    {
+      "snippet": {
+        "id": "754cddda-44fc-590c-8663-a647690851d9"
+      },
+      "type": "snippet",
+      "external_id": "metadataSnippet-93ea4379-e671-4e64-96c7-cb07fb02cf61",
+      "id": "91697617-c64c-50a9-950e-6bd1147d3452",
+      "codename": "metadata",
+      "content_group": {
+        "id": "4f01a509-518c-5463-beb4-94b9f334e243"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "fc4d093f-9e1a-5c1a-a47c-21acf156dadf",
+  "codename": "navigation_item",
+  "last_modified": "2023-09-12T15:23:16.0636235Z",
+  "external_id": "navigationItem-9f210108-90a0-4e61-a577-3f0b44d48d62",
+  "name": "🧭 Navigation item",
+  "content_groups": [],
+  "elements": [
+    {
+      "guidelines": "\n<h3>Create navigation hierarchy</h3>\n<p><strong>Navigation item</strong> is a content type for recursive modeling of individual application menus. While the rendering logic can vary based on where the navigation is used, by default an item of this type serves one of three purposes:</p>\n<ol> \n   <li>Dropdown toggle – whenever a <strong>Navigation</strong> item contains one or more subitems, it is automatically converted to a dropdown. Available level of nesting varies based on where the navigation is used.</li> \n   <li>External link – can be used to link to external pages by providing a valid <strong>External URI</strong> value</li>\n   <li>Internal link – &nbsp;by providing an item of a supported type to <strong>Content item link</strong> element, you can create links to various items in the project, such as articles, products or landing pages.</li>\n</ol>\n<p>The above list is sorted by precedence, with dropdown toggle having the highest priority and internal link having the least.</p>\n<h6>⚠️ Exactly ONE of the Subitems, Page link, or External link elements should be filled in.</h6>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-98930895-d058-4ee1-950d-e8419b4819ec",
+      "id": "a1686691-9060-5b88-b99f-f636a78fb06d",
+      "codename": "guidelines"
+    },
+    {
+      "snippet": {
+        "id": "6761a539-765f-5bff-a370-f2f4bff66eb4"
+      },
+      "type": "snippet",
+      "external_id": "referenceSnippet-a3285d21-374f-41b5-8238-950d552d7d19",
+      "id": "82c8646f-fcee-521a-9253-6a3b14ea6ea8",
+      "codename": "reference"
+    },
+    {
+      "item_count_limit": null,
+      "allowed_content_types": [
+        {
+          "id": "fc4d093f-9e1a-5c1a-a47c-21acf156dadf"
+        }
+      ],
+      "default": null,
+      "name": "Subitems",
+      "guidelines": "Fill with further Navigation items to create a hierarchical menu.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "modular_content",
+      "external_id": "subItems-46f08e0b-4e3a-4eb5-b179-4476583226d6",
+      "id": "673d7bea-bd01-5bc2-bbd2-e51abc5f24bb",
+      "codename": "subitems"
+    }
+  ]
+}

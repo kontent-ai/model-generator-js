@@ -2,7 +2,7 @@
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"extends": ["@kontent-ai/biome-config/base"],
 	"files": {
-		"includes": ["!**/node_modules", "!**/dist", "!**/build", "!.changeset"]
+		"includes": ["!**/node_modules", "!**/dist", "!**/build", "!.changeset", "!lib/testing/management-api", "!lib/testing/snapshot"]
 	},
 	"formatter": {
 		"indentWidth": 4,

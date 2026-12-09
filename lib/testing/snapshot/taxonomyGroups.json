@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Article type",
+    "codename": "article_type",
+    "terms": [
+      {
+        "name": "Blog post",
+        "codename": "post",
+        "terms": []
+      },
+      {
+        "name": "Industry news",
+        "codename": "news",
+        "terms": []
+      }
+    ]
+  },
+  {
+    "name": "Fact type",
+    "codename": "fact_type",
+    "terms": [
+      {
+        "name": "Card",
+        "codename": "card",
+        "terms": []
+      },
+      {
+        "name": "Hero unit",
+        "codename": "hero_unit",
+        "terms": []
+      },
+      {
+        "name": "Milestone",
+        "codename": "milestone",
+        "terms": []
+      },
+      {
+        "name": "Testimonial",
+        "codename": "testimonial",
+        "terms": []
+      }
+    ]
+  },
+  {
+    "name": "Imaging technology",
+    "codename": "imaging_technology",
+    "terms": [
+      {
+        "name": "MRI",
+        "codename": "mri",
+        "terms": []
+      },
+      {
+        "name": "PET",
+        "codename": "pet",
+        "terms": []
+      },
+      {
+        "name": "X-Ray",
+        "codename": "x_ray",
+        "terms": []
+      }
+    ]
+  },
+  {
+    "name": "Product category",
+    "codename": "product_category",
+    "terms": [
+      {
+        "name": "Cutting",
+        "codename": "cutting",
+        "terms": []
+      },
+      {
+        "name": "Retracting",
+        "codename": "retracting",
+        "terms": [
+          {
+            "name": "Hand held",
+            "codename": "hand_held",
+            "terms": []
+          },
+          {
+            "name": "Self retaining",
+            "codename": "self_retaining",
+            "terms": []
+          }
+        ]
+      },
+      {
+        "name": "Grasping",
+        "codename": "grasping",
+        "terms": []
+      }
+    ]
+  }
+]

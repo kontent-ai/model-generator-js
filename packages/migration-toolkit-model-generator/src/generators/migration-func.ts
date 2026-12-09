@@ -1,27 +1,27 @@
 import { colorize } from "@kontent-ai/core-sdk/devkit";
 import type { EnvironmentModels } from "@kontent-ai/management-sdk";
 import {
+	type ContentModelSource,
 	type CreateFilesConfig,
+	contentModelKinds,
 	type FormatOptions,
 	type GeneratedFile,
 	type GeneratedSet,
+	getContentModelAsync,
 	getFileManager,
-	getManagementKontentFetcher,
 	type ModuleFileExtension,
 } from "@kontent-ai/model-generator-shared";
 import { sdkInfo } from "../sdk-info.js";
 import { getMigrationGenerator } from "./migration.generator.js";
 
 export type GenerateMigrationModelsConfig = {
-	readonly environmentId: string;
 	readonly addTimestamp: boolean;
-	readonly managementApiKey: string;
 	readonly moduleFileExtension: ModuleFileExtension;
 
-	readonly managementBaseUrl?: string;
 	readonly formatOptions?: FormatOptions;
 	readonly disableComments?: boolean;
-} & CreateFilesConfig;
+} & ContentModelSource &
+	CreateFilesConfig;
 
 export async function generateMigrationModelsAsync(config: GenerateMigrationModelsConfig): Promise<readonly GeneratedFile[]> {
 	console.log(colorize("green", "Model generator started \n"));
@@ -53,42 +53,18 @@ async function getFilesAsync(config: GenerateMigrationModelsConfig): Promise<{
 	readonly environmentFiles: GeneratedSet;
 	readonly environmentInfo: Readonly<EnvironmentModels.EnvironmentInformationModel>;
 }> {
-	const kontentFetcher = getManagementKontentFetcher({
-		packageInfo: sdkInfo,
-		environmentId: config.environmentId,
-		managementApiKey: config.managementApiKey,
-		baseUrl: config.managementBaseUrl,
-	});
-
-	const environmentInfo = await kontentFetcher.getEnvironmentInfoAsync();
-
-	const [languages, taxonomies, types, snippets, collections, workflows] = await Promise.all([
-		kontentFetcher.getLanguagesAsync(),
-		kontentFetcher.getTaxonomiesAsync(),
-		kontentFetcher.getTypesAsync(),
-		kontentFetcher.getSnippetsAsync(),
-		kontentFetcher.getCollectionsAsync(),
-		kontentFetcher.getWorkflowsAsync(),
-	]);
+	const contentModel = await getContentModelAsync({ source: config, packageInfo: sdkInfo, requiredKinds: contentModelKinds });
 
 	const migrationGenerator = getMigrationGenerator({
 		disableComments: config.disableComments ?? false,
 		moduleFileExtension: config.moduleFileExtension,
-		environmentData: {
-			environment: environmentInfo,
-			taxonomies: taxonomies,
-			languages: languages,
-			workflows: workflows,
-			types: types,
-			snippets: snippets,
-			collections: collections,
-		},
+		environmentData: contentModel,
 	});
 
 	return {
 		migrationTypeFiles: migrationGenerator.getMigrationTypeFiles(),
 		migrationItemFiles: migrationGenerator.getMigrationItemFiles(),
 		environmentFiles: migrationGenerator.getEnvironmentFiles(),
-		environmentInfo,
+		environmentInfo: contentModel.environment,
 	};
 }

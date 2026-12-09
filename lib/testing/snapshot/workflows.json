@@ -1,0 +1,39 @@
+[
+  {
+    "name": "Default",
+    "codename": "default",
+    "scopes": [],
+    "steps": [
+      {
+        "name": "Draft",
+        "codename": "draft",
+        "color": "red",
+        "transitions_to": [
+          {
+            "step": {
+              "codename": "published"
+            }
+          },
+          {
+            "step": {
+              "codename": "archived"
+            }
+          }
+        ],
+        "role_ids": []
+      }
+    ],
+    "published_step": {
+      "name": "Published",
+      "codename": "published",
+      "unpublish_role_ids": [],
+      "create_new_version_role_ids": []
+    },
+    "archived_step": {
+      "name": "Archived",
+      "codename": "archived",
+      "role_ids": []
+    },
+    "step_change_requires_new_contributors": false
+  }
+]

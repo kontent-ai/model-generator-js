@@ -1,0 +1,16 @@
+{
+  "id": "b0299f53-78b4-5c20-bbf3-7cc9129cdb12",
+  "codename": "live_preview_guidelines",
+  "last_modified": "2025-06-20T14:32:58.007423Z",
+  "external_id": "spotlightGuidelines-367e017c-5b46-471f-8da0-4baa6f249dc8",
+  "name": "💡 Live preview guidelines",
+  "elements": [
+    {
+      "guidelines": "\n<h5>💡 Bulb represents content types related to a tree in <a href=\"https://kontent.ai/learn/docs/preview/content-in-live-preview\" data-new-window=\"true\">Live Preview</a></h5>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-b45cf701-b787-4494-9e09-a55b09246591",
+      "id": "82ded08b-f563-554c-abb5-5b3f25b8fba3",
+      "codename": "live_preview_guidelines__live_preview_guidelines"
+    }
+  ]
+}

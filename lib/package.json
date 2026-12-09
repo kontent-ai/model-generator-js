@@ -21,6 +21,7 @@
 		"@biomejs/wasm-nodejs": "catalog:",
 		"@kontent-ai/core-sdk": "catalog:",
 		"@kontent-ai/management-sdk": "catalog:",
+		"@zod/mini": "catalog:",
 		"coreSdkLegacy": "catalog:",
 		"ts-pattern": "catalog:",
 		"yargs": "catalog:"

@@ -1,0 +1,136 @@
+{
+  "id": "f750641e-b3aa-5e4a-9e21-c8871904894d",
+  "codename": "solution",
+  "last_modified": "2023-09-12T15:23:12.3008813Z",
+  "external_id": "type-ef9cf767-58a6-4494-84f6-fb030d478c18",
+  "name": "Solution",
+  "content_groups": [
+    {
+      "id": "b25df11f-b000-5dc7-9b94-95239141206e",
+      "name": "Content",
+      "codename": "content",
+      "external_id": "content-ff2e5cee-7028-4e40-bb43-0d8e67060a7b"
+    },
+    {
+      "id": "b8ce0c49-3abf-5617-a754-e333f6630f1f",
+      "name": "Metadata",
+      "codename": "metadata",
+      "external_id": "metadata-c652fad9-08da-41c3-bb1d-9bbbae48a7e2"
+    }
+  ],
+  "elements": [
+    {
+      "guidelines": "<h3>Advanced product? Solution!</h3>\n<p><strong>Solution</strong> type represents an advanced product offering, with much more detailed and marketing oriented description, designed similarly to a landing page. Reserved for high end products (imaging technology), solutions don't list their price as it's tailored to each customer's needs. A suitable CTA should be present instead.</p>",
+      "type": "guidelines",
+      "external_id": "guidelines-780e868e-86b5-4975-b16e-4a33c980fb76",
+      "id": "4f8b506f-1b72-51f2-8da3-da790cdc5a98",
+      "codename": "n590b79e4_b6d8_4463_b595_5df3ecf7de95",
+      "content_group": {
+        "id": "b25df11f-b000-5dc7-9b94-95239141206e"
+      }
+    },
+    {
+      "snippet": {
+        "id": "93c26558-f7e5-57ea-802f-5f1f079ea7a9"
+      },
+      "type": "snippet",
+      "external_id": "productBaseSnippet-8d156f83-4ca9-46a6-b353-75e81d539eda",
+      "id": "8940d63a-7ac1-5e0f-9b06-ce228e0e9e23",
+      "codename": "product_base",
+      "content_group": {
+        "id": "b25df11f-b000-5dc7-9b94-95239141206e"
+      }
+    },
+    {
+      "taxonomy_group": {
+        "id": "5cf829cd-e8fe-56c2-89be-369de0a0b8ff"
+      },
+      "term_count_limit": {
+        "value": 1,
+        "condition": "exactly"
+      },
+      "default": null,
+      "name": "Imaging technology",
+      "guidelines": "Select the type of imaging technology the solution employs.",
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "taxonomy",
+      "external_id": "imagingTechnology-d35d515e-b438-4dbd-8f17-e27301d625ae",
+      "id": "35fc766e-4d5d-58f1-a46f-3ea552eb388d",
+      "codename": "imaging_technology",
+      "content_group": {
+        "id": "b25df11f-b000-5dc7-9b94-95239141206e"
+      }
+    },
+    {
+      "maximum_text_length": null,
+      "maximum_image_size": null,
+      "allowed_content_types": [
+        {
+          "id": "72c5b04f-e316-5912-baf2-8ccd2f0ad7a2"
+        },
+        {
+          "id": "df18210c-bacd-5980-81a7-b35c2a66d81f"
+        },
+        {
+          "id": "46d20e5c-a72c-5a48-bfae-b054632877ca"
+        }
+      ],
+      "allowed_item_link_types": [],
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "allowed_image_types": "any",
+      "allowed_blocks": [],
+      "allowed_formatting": [],
+      "allowed_text_blocks": [],
+      "allowed_table_blocks": [],
+      "allowed_table_formatting": [],
+      "allowed_table_text_blocks": [],
+      "name": "Showcase",
+      "guidelines": "Detailed description of the solution and its benefits. Use Fact items to extend the showcase with captioned cards and a call-to-action.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "rich_text",
+      "external_id": "showcase-eea81790-4b16-4c28-a8e3-1d41c38af2fc",
+      "id": "42b24153-7274-550d-8fc1-5f5daea12e89",
+      "codename": "showcase",
+      "content_group": {
+        "id": "b25df11f-b000-5dc7-9b94-95239141206e"
+      }
+    },
+    {
+      "depends_on": {
+        "snippet": {
+          "id": "93c26558-f7e5-57ea-802f-5f1f079ea7a9"
+        },
+        "element": {
+          "id": "9647f1cc-3870-5b67-874b-d56fc2abd7ad"
+        }
+      },
+      "validation_regex": null,
+      "name": "Slug",
+      "guidelines": "⚠ Make sure each solution has a unique slug.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "url_slug",
+      "external_id": "slug-506c13bb-4a0c-4648-992d-1ab3edff3b60",
+      "id": "0e2c3f0c-9958-53e9-91e4-d6344e08e845",
+      "codename": "slug",
+      "content_group": {
+        "id": "b25df11f-b000-5dc7-9b94-95239141206e"
+      }
+    },
+    {
+      "snippet": {
+        "id": "754cddda-44fc-590c-8663-a647690851d9"
+      },
+      "type": "snippet",
+      "external_id": "metadataSnippet-6effebd1-593b-4d63-9f10-d6370c1d8462",
+      "id": "8b4b78d5-3129-5fde-999c-c691eca81005",
+      "codename": "metadata",
+      "content_group": {
+        "id": "b8ce0c49-3abf-5617-a754-e333f6630f1f"
+      }
+    }
+  ]
+}

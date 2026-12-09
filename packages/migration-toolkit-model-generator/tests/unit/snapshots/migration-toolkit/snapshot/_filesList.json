@@ -1,0 +1,17 @@
+[
+	{ "filename": "contentTypes/action.generated.ts" },
+	{ "filename": "contentTypes/article.generated.ts" },
+	{ "filename": "contentTypes/callout.generated.ts" },
+	{ "filename": "contentTypes/content_chunk.generated.ts" },
+	{ "filename": "contentTypes/fact.generated.ts" },
+	{ "filename": "contentTypes/navigation_item.generated.ts" },
+	{ "filename": "contentTypes/page.generated.ts" },
+	{ "filename": "contentTypes/person.generated.ts" },
+	{ "filename": "contentTypes/product.generated.ts" },
+	{ "filename": "contentTypes/solution.generated.ts" },
+	{ "filename": "contentTypes/visual_container.generated.ts" },
+	{ "filename": "contentTypes/website_root.generated.ts" },
+	{ "filename": "environment/environment.generated.ts" },
+	{ "filename": "index.ts" },
+	{ "filename": "migration.generated.ts" }
+]

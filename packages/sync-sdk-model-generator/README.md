@@ -37,7 +37,23 @@ Upgrading from `@kontent-ai/model-generator@10`? See the [upgrade guide](https:/
 > [!TIP]
 > Recommended: Using these models is highly encouraged when working with the Sync SDK, as they provide robust type
 > safety and streamline development.
-> Basic usage
+
+### From a snapshot
+
+A snapshot is an environment's content model in a folder, one JSON file per kind, as [`data-ops sync snapshot`](https://www.npmjs.com/package/@kontent-ai/data-ops) writes it. The generator can read a snapshot instead of calling the Management API, so it needs no environment id or API key.
+
+```bash
+npx @kontent-ai/data-ops@latest sync snapshot --environmentId=<id> --apiKey=<Management API key> --entities contentTypes contentTypeSnippets taxonomies languages collections workflows --folderName=./snapshot
+npx @kontent-ai/sync-sdk-model-generator@latest --snapshotPath=./snapshot
+```
+
+The snapshot has to include every kind the generator reads, so pass these entities (add others, such as `spaces`, if you also use the snapshot with `data-ops sync run`). data-ops can also read its parameters from a file passed with `--configFile`. Commit the snapshot next to the generated models: content model changes then show up in review, and CI can regenerate the models without credentials.
+
+A snapshot holds no ids. Models generated from one leave the `Id` and `External Id` lines out of comments, and their header shows the environment id without the project's and environment's names. Snapshots written by data-ops 2.8.2 or older also leave out each workflow's scheduled step, so it's missing from the generated workflow steps.
+
+### From the Management API
+
+Basic usage
 
 ```bash
 npx @kontent-ai/sync-sdk-model-generator@latest
@@ -62,7 +78,7 @@ npx @kontent-ai/sync-sdk-model-generator@latest
 import { generateSyncModelsAsync } from "@kontent-ai/sync-sdk-model-generator";
 
 await generateSyncModelsAsync({
-	// required
+	// required: snapshotPath, or environmentId and managementApiKey
 	environmentId: "x",
 	managementApiKey: "y",
 	moduleFileExtension: "js",
@@ -71,9 +87,21 @@ await generateSyncModelsAsync({
 	outputDir: "/", // only required when createFiles is true
 
 	// optional
-	baseUrl: undefined,
+	managementBaseUrl: undefined, // only with environmentId and managementApiKey
 	formatOptions: { indentSize: 4, quote: "single" },
 	disableComments: false,
+});
+```
+
+Reading a snapshot instead of the Management API:
+
+```typescript
+await generateSyncModelsAsync({
+	snapshotPath: "./snapshot",
+	moduleFileExtension: "js",
+	addTimestamp: false,
+	createFiles: true,
+	outputDir: "/",
 });
 ```
 
@@ -81,15 +109,16 @@ Configuration
 
 | Option                | Description                                                                                                                    |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `environmentId`       | Id of Kontent.ai environment                                                                                                   |
-| `managementApiKey`    | Management API key                                                                                                             |
+| `snapshotPath`        | Path to a snapshot written by `data-ops sync snapshot`. Can't be combined with the Management API options                      |
+| `environmentId`       | Id of Kontent.ai environment. Required without `snapshotPath`                                                                  |
+| `managementApiKey`    | Management API key. Required without `snapshotPath`                                                                            |
 | `moduleFileExtension` | Extension used for imports in generated models.                                                                                |
 | `addTimestamp`        | Indicates if models contain timestamp                                                                                          |
 | `disableComments`     | If enabled, no comments will be included in the generated files                                                                |
 | `createFiles`         | If enabled, files will be created on FileSystem. When disabled you may iterate over the result and process the files yourself. |
 | `outputDir`           | Output directory path for files. Only available when `createFiles` is set to `true`                                            |
 | `formatOptions`       | Configuration for formatting generated code                                                                                    |
-| `baseUrl`             | Can be used to override default Kontent.ai URLs                                                                                |
+| `managementBaseUrl`   | Can be used to override the default Management API URL                                                                         |
 
 ## Sample models
 

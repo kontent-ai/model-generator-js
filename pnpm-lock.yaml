@@ -225,6 +225,9 @@ catalogs:
     '@kontent-ai/management-sdk':
       specifier: 8.5.8
       version: 8.5.8
+    '@zod/mini':
+      specifier: 4.6.7
+      version: 4.6.7
     coreSdkLegacy:
       specifier: npm:@kontent-ai/core-sdk@10.12.12
       version: 10.12.12
@@ -293,6 +296,9 @@ importers:
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
         version: 8.5.8(debug@4.4.3)
+      '@zod/mini':
+        specifier: 'catalog:'
+        version: 4.6.7(zod@4.6.7)
       coreSdkLegacy:
         specifier: 'catalog:'
         version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
@@ -321,6 +327,9 @@ importers:
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
         version: 8.5.8(debug@4.4.3)
+      '@zod/mini':
+        specifier: 'catalog:'
+        version: 4.6.7(zod@4.6.7)
       coreSdkLegacy:
         specifier: 'catalog:'
         version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
@@ -383,6 +392,9 @@ importers:
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
         version: 8.5.8(debug@4.4.3)
+      '@zod/mini':
+        specifier: 'catalog:'
+        version: 4.6.7(zod@4.6.7)
       coreSdkLegacy:
         specifier: 'catalog:'
         version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'
@@ -414,6 +426,9 @@ importers:
       '@kontent-ai/management-sdk':
         specifier: 'catalog:'
         version: 8.5.8(debug@4.4.3)
+      '@zod/mini':
+        specifier: 'catalog:'
+        version: 4.6.7(zod@4.6.7)
       coreSdkLegacy:
         specifier: 'catalog:'
         version: '@kontent-ai/core-sdk@10.12.12(debug@4.4.3)'

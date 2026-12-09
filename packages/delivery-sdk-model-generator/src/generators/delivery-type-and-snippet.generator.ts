@@ -1,11 +1,13 @@
 import { ContentTypeModels, ContentTypeSnippetModels, type TaxonomyModels } from "@kontent-ai/management-sdk";
 import {
 	type FlattenedElement,
+	findByReference,
 	formatGuidelinesComment,
 	type GeneratedTypeModel,
 	getFlattenedElements,
 	getImporter,
 	isNotUndefined,
+	isReferenceTo,
 	type MultipleChoiceOption,
 	resolveCase,
 	sortAlphabetically,
@@ -97,7 +99,7 @@ export function getDeliveryTypeAndSnippetGenerator(config: DeliveryTypeAndSnippe
 			type.elements.some((element) =>
 				match(element)
 					.returnType<boolean>()
-					.with({ type: "snippet" }, (snippetElement) => snippetElement.snippet.id === snippet.id)
+					.with({ type: "snippet" }, (snippetElement) => isReferenceTo(snippetElement.snippet, snippet))
 					.otherwise(() => false),
 			),
 		);
@@ -573,7 +575,7 @@ ${getAllMultipleChoiceTypeCodes(contentType, flattenedElements)}
 			.returnType<readonly string[]>()
 			.with({ type: "rich_text" }, (richTextElement) =>
 				(richTextElement.allowed_item_link_types ?? [])
-					.map((reference) => config.environmentData.types.find((type) => type.id === reference.id)?.codename)
+					.map((reference) => findByReference(config.environmentData.types, reference)?.codename)
 					.filter(isNotUndefined),
 			)
 			.otherwise(() => []);

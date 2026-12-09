@@ -1,0 +1,30 @@
+{
+  "last_modified": "2023-09-12T15:23:09.1239799Z",
+  "id": "5cf829cd-e8fe-56c2-89be-369de0a0b8ff",
+  "name": "Imaging technology",
+  "codename": "imaging_technology",
+  "external_id": "imagingTechnology-408747da-d8b7-49ad-976d-50646d0a47d3",
+  "terms": [
+    {
+      "id": "8c38582f-fb7d-5d14-8edd-f403329bbfe7",
+      "name": "MRI",
+      "codename": "mri",
+      "external_id": "mri-e71389d4-f293-4e1d-8022-48b18847804c",
+      "terms": []
+    },
+    {
+      "id": "1305872b-c9f9-5b18-b709-ae41c15455f0",
+      "name": "PET",
+      "codename": "pet",
+      "external_id": "pet-c77778ce-23b3-4cf4-ba39-af75aa3d5960",
+      "terms": []
+    },
+    {
+      "id": "9eb5bb30-eb0d-5a0e-8a89-95c2032f8747",
+      "name": "X-Ray",
+      "codename": "x_ray",
+      "external_id": "xray-ded621be-4bad-4636-9a37-4be8cb707eb3",
+      "terms": []
+    }
+  ]
+}

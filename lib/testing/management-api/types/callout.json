@@ -1,0 +1,85 @@
+{
+  "id": "72c5b04f-e316-5912-baf2-8ccd2f0ad7a2",
+  "codename": "callout",
+  "last_modified": "2026-12-08T17:31:32.9936481Z",
+  "external_id": "callout-4a3b08ce-eb20-45bb-b4eb-5a9576d40ae4",
+  "name": "🧩 Callout",
+  "content_groups": [],
+  "elements": [
+    {
+      "snippet": {
+        "id": "40f2499f-6de6-5713-b1f9-2eb50d49d88c"
+      },
+      "type": "snippet",
+      "external_id": "guidelinesSnippet-1d4034a8-d815-46f7-adc0-798f37f15ee6",
+      "id": "bf70a47e-6623-5624-8bb0-7e95eadde97b",
+      "codename": "component_guidelines"
+    },
+    {
+      "guidelines": "\n<h3>Highlight important information</h3>\n<p>\n🧩 <strong>Callout</strong> type represents a message displayed in a box inside of the Rich Text. It can have multiple purposes such as displaying warnings, highlighting important information, or wrapping out ideas.\n</p>",
+      "type": "guidelines",
+      "external_id": "guideline-aea886fb-7fb2-4222-aaaa-7eab3d0f61de",
+      "id": "6b8aa386-371a-57f3-9490-90d1a98be6a4",
+      "codename": "guidelines"
+    },
+    {
+      "mode": "single",
+      "options": [
+        {
+          "id": "32fdd712-8627-5782-bbb4-7a4739e9d6ab",
+          "codename": "warning",
+          "name": "Warning",
+          "external_id": "warning-6498eaf0-3920-4a40-b76a-5160a0b68a6a"
+        },
+        {
+          "id": "182912d7-d863-5d4a-8a5a-758c4acb2cb7",
+          "codename": "info",
+          "name": "Info",
+          "external_id": "info-f9130046-45f4-4a87-abc9-6d05ff841976"
+        },
+        {
+          "id": "e0b420c5-e95f-5a51-83db-39627cecc00b",
+          "codename": "lightbulb",
+          "name": "Lightbulb",
+          "external_id": "lightbulb-c6baac0f-493a-4312-b263-4647dbd9e2e5"
+        }
+      ],
+      "default": null,
+      "name": "Type",
+      "guidelines": "Selecting a type affects the visual style of the callout to make its purpose instantly clear to the reader.",
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "multiple_choice",
+      "external_id": "type-bdd7f318-dc0b-40de-9d4f-ae5970cd2e26",
+      "id": "44dd9032-c950-53b8-91bd-c6c586233311",
+      "codename": "type"
+    },
+    {
+      "maximum_text_length": null,
+      "maximum_image_size": null,
+      "allowed_content_types": [],
+      "allowed_item_link_types": [],
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "allowed_image_types": "any",
+      "allowed_blocks": [
+        "images",
+        "text",
+        "tables"
+      ],
+      "allowed_formatting": [],
+      "allowed_text_blocks": [],
+      "allowed_table_blocks": [],
+      "allowed_table_formatting": [],
+      "allowed_table_text_blocks": [],
+      "name": "Content",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "rich_text",
+      "external_id": "content-0380c2b6-a9b4-4459-8a3e-56d3297a988a",
+      "id": "15a9fc79-e85f-5bb1-8e81-d0362cd93b93",
+      "codename": "content"
+    }
+  ]
+}

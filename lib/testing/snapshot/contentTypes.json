@@ -1,0 +1,995 @@
+[
+  {
+    "codename": "action",
+    "name": "Action",
+    "content_groups": [],
+    "elements": [
+      {
+        "guidelines": "<h3>Make the reader act!</h3>\n<p><strong>Action</strong> represents an inline call-to-action with an optional image. Use it to create CTAs in rich text when <strong>Fact</strong> is not suitable.</p>\n",
+        "type": "guidelines",
+        "codename": "action_guidelines"
+      },
+      {
+        "snippet": {
+          "codename": "reference"
+        },
+        "type": "snippet",
+        "codename": "reference"
+      },
+      {
+        "allowed_file_types": "any",
+        "name": "Image",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "asset",
+        "codename": "image"
+      }
+    ]
+  },
+  {
+    "codename": "article",
+    "name": "Article",
+    "content_groups": [
+      {
+        "name": "Content",
+        "codename": "content"
+      },
+      {
+        "name": "Metadata",
+        "codename": "metadata"
+      }
+    ],
+    "elements": [
+      {
+        "guidelines": "\n<h3>Crafting Articles</h3>\n<p>\nThe <strong>Article</strong> type is essential for conveying in-depth information, insights, or stories that relate to your audience's interests or needs. It is a comprehensive piece that allows for a detailed exploration of a topic, providing valuable content that goes beyond the surface level. Articles can be used for various purposes such as educating the audience, addressing common questions or challenges, sharing company updates, or discussing industry trends and innovations.\n</p>\n",
+        "type": "guidelines",
+        "codename": "guidelines",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "name": "Title",
+        "guidelines": "You can use online tools get score on your titles and incrementally improve it.",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "title",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "asset_count_limit": {
+          "value": 1,
+          "condition": "exactly"
+        },
+        "allowed_file_types": "any",
+        "image_width_limit": {
+          "value": 1920,
+          "condition": "at_least"
+        },
+        "name": "Hero Image",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "asset",
+        "codename": "hero_image",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "name": "Abstract",
+        "guidelines": "Don't make it too long. At this point users decides, whether they want to continue reading!",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "abstract",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "taxonomy_group": {
+          "codename": "article_type"
+        },
+        "name": "Article type",
+        "guidelines": "Pick a suitable category for your article.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "taxonomy",
+        "codename": "type",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "name": "Publishing date",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "date_time",
+        "codename": "publishing_date",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "allowed_content_types": [
+          {
+            "codename": "action"
+          },
+          {
+            "codename": "callout"
+          }
+        ],
+        "allowed_item_link_types": [],
+        "allowed_image_types": "any",
+        "allowed_blocks": [],
+        "allowed_formatting": [],
+        "allowed_text_blocks": [],
+        "allowed_table_blocks": [],
+        "allowed_table_formatting": [],
+        "allowed_table_text_blocks": [],
+        "name": "Content",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "rich_text",
+        "codename": "content",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "item_count_limit": {
+          "value": 1,
+          "condition": "exactly"
+        },
+        "allowed_content_types": [
+          {
+            "codename": "person"
+          }
+        ],
+        "name": "Author",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "modular_content",
+        "codename": "author",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "depends_on": {
+          "element": {
+            "codename": "title"
+          }
+        },
+        "name": "Slug",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "url_slug",
+        "codename": "slug",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "snippet": {
+          "codename": "metadata"
+        },
+        "type": "snippet",
+        "codename": "metadata",
+        "content_group": {
+          "codename": "metadata"
+        }
+      }
+    ]
+  },
+  {
+    "codename": "callout",
+    "name": "🧩 Callout",
+    "content_groups": [],
+    "elements": [
+      {
+        "snippet": {
+          "codename": "component_guidelines"
+        },
+        "type": "snippet",
+        "codename": "component_guidelines"
+      },
+      {
+        "guidelines": "\n<h3>Highlight important information</h3>\n<p>\n🧩 <strong>Callout</strong> type represents a message displayed in a box inside of the Rich Text. It can have multiple purposes such as displaying warnings, highlighting important information, or wrapping out ideas.\n</p>",
+        "type": "guidelines",
+        "codename": "guidelines"
+      },
+      {
+        "mode": "single",
+        "options": [
+          {
+            "codename": "warning",
+            "name": "Warning"
+          },
+          {
+            "codename": "info",
+            "name": "Info"
+          },
+          {
+            "codename": "lightbulb",
+            "name": "Lightbulb"
+          }
+        ],
+        "name": "Type",
+        "guidelines": "Selecting a type affects the visual style of the callout to make its purpose instantly clear to the reader.",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "multiple_choice",
+        "codename": "type"
+      },
+      {
+        "allowed_content_types": [],
+        "allowed_item_link_types": [],
+        "allowed_image_types": "any",
+        "allowed_blocks": [
+          "images",
+          "text",
+          "tables"
+        ],
+        "allowed_formatting": [],
+        "allowed_text_blocks": [],
+        "allowed_table_blocks": [],
+        "allowed_table_formatting": [],
+        "allowed_table_text_blocks": [],
+        "name": "Content",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "rich_text",
+        "codename": "content"
+      }
+    ]
+  },
+  {
+    "codename": "content_chunk",
+    "name": "🧱 Content chunk",
+    "content_groups": [],
+    "elements": [
+      {
+        "snippet": {
+          "codename": "block_guidelines"
+        },
+        "type": "snippet",
+        "codename": "block_guidelines"
+      },
+      {
+        "guidelines": "\n<h3>Every landing page deserves rich text</h3>\n<p>A <strong>Content chunk</strong> represents a distinct piece of rich text content which can optionally be supplemented with components or linked items of supported types.</p>\n<p>Chunks are not designed with reusability in mind, but may be reused in a single channel under some circumstances.</p>\n",
+        "type": "guidelines",
+        "codename": "guidelines"
+      },
+      {
+        "allowed_content_types": [
+          {
+            "codename": "callout"
+          },
+          {
+            "codename": "action"
+          }
+        ],
+        "allowed_item_link_types": [],
+        "allowed_image_types": "any",
+        "allowed_blocks": [],
+        "allowed_formatting": [],
+        "allowed_text_blocks": [],
+        "allowed_table_blocks": [],
+        "allowed_table_formatting": [],
+        "allowed_table_text_blocks": [],
+        "name": "Content",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "rich_text",
+        "codename": "content"
+      }
+    ]
+  },
+  {
+    "codename": "fact",
+    "name": "Fact",
+    "content_groups": [
+      {
+        "name": "Content",
+        "codename": "content"
+      },
+      {
+        "name": "Reference",
+        "codename": "reference"
+      }
+    ],
+    "elements": [
+      {
+        "guidelines": "<h3>What's a Fact?</h3>\n\n<p><strong>Fact</strong> represents a universal piece of content, which sees use in multiple scenarios. It may be used as a linked item/component in rich text elements across the project and also serves as a content unit for all types of a <strong>Visual Container</strong> wrapper type. Rendered output varies depending on Fact elements that are filled. This versatility, combined with the visual content types provides you with a large variety of possible front-end representations. By specifying a reference, you can even convert a Fact to a CTA. Feel free to experiment!</p>\n",
+        "type": "guidelines",
+        "codename": "guidelines",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "name": "Title",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "title",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "name": "Message",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "message",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "allowed_file_types": "any",
+        "name": "Image",
+        "guidelines": "Images have different representation based on context where they are used, such as hero units or cards.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "asset",
+        "codename": "image",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "item_count_limit": {
+          "value": 1,
+          "condition": "at_most"
+        },
+        "allowed_content_types": [
+          {
+            "codename": "person"
+          }
+        ],
+        "name": "Author",
+        "guidelines": "Images have different representation based on context where they are used, such as hero units or cards.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "modular_content",
+        "codename": "author",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "taxonomy_group": {
+          "codename": "fact_type"
+        },
+        "name": "Fact type",
+        "guidelines": "Fact type serves only the purpose of inventory sorting. It does not affect visual representation in any way.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "taxonomy",
+        "codename": "fact_type",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "snippet": {
+          "codename": "reference"
+        },
+        "type": "snippet",
+        "codename": "reference",
+        "content_group": {
+          "codename": "reference"
+        }
+      }
+    ]
+  },
+  {
+    "codename": "navigation_item",
+    "name": "🧭 Navigation item",
+    "content_groups": [],
+    "elements": [
+      {
+        "guidelines": "\n<h3>Create navigation hierarchy</h3>\n<p><strong>Navigation item</strong> is a content type for recursive modeling of individual application menus. While the rendering logic can vary based on where the navigation is used, by default an item of this type serves one of three purposes:</p>\n<ol> \n   <li>Dropdown toggle – whenever a <strong>Navigation</strong> item contains one or more subitems, it is automatically converted to a dropdown. Available level of nesting varies based on where the navigation is used.</li> \n   <li>External link – can be used to link to external pages by providing a valid <strong>External URI</strong> value</li>\n   <li>Internal link – &nbsp;by providing an item of a supported type to <strong>Content item link</strong> element, you can create links to various items in the project, such as articles, products or landing pages.</li>\n</ol>\n<p>The above list is sorted by precedence, with dropdown toggle having the highest priority and internal link having the least.</p>\n<h6>⚠️ Exactly ONE of the Subitems, Page link, or External link elements should be filled in.</h6>\n",
+        "type": "guidelines",
+        "codename": "guidelines"
+      },
+      {
+        "snippet": {
+          "codename": "reference"
+        },
+        "type": "snippet",
+        "codename": "reference"
+      },
+      {
+        "allowed_content_types": [
+          {
+            "codename": "navigation_item"
+          }
+        ],
+        "name": "Subitems",
+        "guidelines": "Fill with further Navigation items to create a hierarchical menu.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "modular_content",
+        "codename": "subitems"
+      }
+    ]
+  },
+  {
+    "codename": "page",
+    "name": "💡 Page",
+    "content_groups": [
+      {
+        "name": "Content",
+        "codename": "content"
+      },
+      {
+        "name": "Metadata",
+        "codename": "metadata"
+      }
+    ],
+    "elements": [
+      {
+        "snippet": {
+          "codename": "live_preview_guidelines"
+        },
+        "type": "snippet",
+        "codename": "spotlight_guidelines",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "guidelines": "<h3>Need more landing pages?</h3>\n\n\n<p><strong>💡 Page</strong> content type is used to create all landing pages other than homepage, which is defined by <strong>💡&nbsp;Website&nbsp;root</strong>. The use of both 💡 types is almost identical.</p>\n",
+        "type": "guidelines",
+        "codename": "n887577bd_77ab_493b_ab20_3bebf5a3a86f",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "name": "Title",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "title",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "depends_on": {
+          "element": {
+            "codename": "title"
+          }
+        },
+        "name": "Slug",
+        "guidelines": "Make sure each page has a unique slug.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "url_slug",
+        "codename": "slug",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "allowed_content_types": [
+          {
+            "codename": "page"
+          },
+          {
+            "codename": "website_root"
+          },
+          {
+            "codename": "article"
+          },
+          {
+            "codename": "product"
+          },
+          {
+            "codename": "solution"
+          }
+        ],
+        "name": "Subpages",
+        "guidelines": "Page of a website for the website tree in live preview.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "subpages",
+        "codename": "subpages",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "allowed_content_types": [
+          {
+            "codename": "content_chunk"
+          },
+          {
+            "codename": "visual_container"
+          }
+        ],
+        "name": "Content",
+        "guidelines": "Populate with 🧱 type items to define the landing page structure and design.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "modular_content",
+        "codename": "content",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "snippet": {
+          "codename": "metadata"
+        },
+        "type": "snippet",
+        "codename": "metadata",
+        "content_group": {
+          "codename": "metadata"
+        }
+      }
+    ]
+  },
+  {
+    "codename": "person",
+    "name": "Person",
+    "content_groups": [],
+    "elements": [
+      {
+        "guidelines": "\n<h3>Authors, professionals, people</h3>\n<p>The <strong>Person</strong> content type represents an individual, typically a professional or an expert in a specific field. It should highlight their background, achievements, and relevant professional and educational information. Can be utilized across various parts of the project, such as team pages, articles and research authors, or expert testimonials.</p>\n",
+        "type": "guidelines",
+        "codename": "guidelines"
+      },
+      {
+        "allowed_file_types": "any",
+        "name": "Photograph",
+        "guidelines": "Use a clear, professional, and high-quality headshot.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "asset",
+        "codename": "photograph"
+      },
+      {
+        "name": "First name",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "first_name"
+      },
+      {
+        "name": "Last name",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "last_name"
+      },
+      {
+        "name": "Occupation",
+        "guidelines": "Include relevant details about their job title, position, or area of expertise.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "occupation"
+      },
+      {
+        "allowed_content_types": [],
+        "allowed_item_link_types": [],
+        "allowed_image_types": "any",
+        "allowed_blocks": [
+          "text",
+          "images"
+        ],
+        "allowed_formatting": [],
+        "allowed_text_blocks": [],
+        "allowed_table_blocks": [],
+        "allowed_table_formatting": [],
+        "allowed_table_text_blocks": [],
+        "name": "Bio",
+        "guidelines": "Write a biography that highlights the person's background and achievements. Don't forget to include relevant professional and educational information.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "rich_text",
+        "codename": "bio"
+      }
+    ]
+  },
+  {
+    "codename": "product",
+    "name": "Product",
+    "content_groups": [
+      {
+        "name": "Content",
+        "codename": "content"
+      },
+      {
+        "name": "Metadata",
+        "codename": "metadata"
+      }
+    ],
+    "elements": [
+      {
+        "guidelines": "\n<h2>⚠️ Disclaimer</h2>\n<p>Product information is only for illustration. Kontent.ai is not suitable as a PIM solution, however, you can take a look at one of our <a href=\"https://kontent.ai/integrations/?category=e_commerce\" data-new-window=\"true\">E-commerce integrations</a>.</p>\n",
+        "type": "guidelines",
+        "codename": "disclaimer_guidelines",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "guidelines": "<h3>Product info</h3>\n<p>Content type representing a generic product. Fill out all relevant product information and categorize it accordingly.</p>",
+        "type": "guidelines",
+        "codename": "product_guidelines",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "snippet": {
+          "codename": "product_base"
+        },
+        "type": "snippet",
+        "codename": "product_base",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "taxonomy_group": {
+          "codename": "product_category"
+        },
+        "name": "Product category",
+        "guidelines": "Categorize the product with a suitable taxonomy term for improved navigation, filtering, and searchability.",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "taxonomy",
+        "codename": "category",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "name": "Price",
+        "guidelines": "Price in Euros.",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "number",
+        "codename": "price",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "depends_on": {
+          "element": {
+            "codename": "product_base__name"
+          },
+          "snippet": {
+            "codename": "product_base"
+          }
+        },
+        "name": "Slug",
+        "guidelines": "⚠️ Make sure each product has a unique slug.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "url_slug",
+        "codename": "slug",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "snippet": {
+          "codename": "metadata"
+        },
+        "type": "snippet",
+        "codename": "metadata",
+        "content_group": {
+          "codename": "metadata"
+        }
+      }
+    ]
+  },
+  {
+    "codename": "solution",
+    "name": "Solution",
+    "content_groups": [
+      {
+        "name": "Content",
+        "codename": "content"
+      },
+      {
+        "name": "Metadata",
+        "codename": "metadata"
+      }
+    ],
+    "elements": [
+      {
+        "guidelines": "<h3>Advanced product? Solution!</h3>\n<p><strong>Solution</strong> type represents an advanced product offering, with much more detailed and marketing oriented description, designed similarly to a landing page. Reserved for high end products (imaging technology), solutions don't list their price as it's tailored to each customer's needs. A suitable CTA should be present instead.</p>",
+        "type": "guidelines",
+        "codename": "n590b79e4_b6d8_4463_b595_5df3ecf7de95",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "snippet": {
+          "codename": "product_base"
+        },
+        "type": "snippet",
+        "codename": "product_base",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "taxonomy_group": {
+          "codename": "imaging_technology"
+        },
+        "term_count_limit": {
+          "value": 1,
+          "condition": "exactly"
+        },
+        "name": "Imaging technology",
+        "guidelines": "Select the type of imaging technology the solution employs.",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "taxonomy",
+        "codename": "imaging_technology",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "allowed_content_types": [
+          {
+            "codename": "callout"
+          },
+          {
+            "codename": "fact"
+          },
+          {
+            "codename": "action"
+          }
+        ],
+        "allowed_item_link_types": [],
+        "allowed_image_types": "any",
+        "allowed_blocks": [],
+        "allowed_formatting": [],
+        "allowed_text_blocks": [],
+        "allowed_table_blocks": [],
+        "allowed_table_formatting": [],
+        "allowed_table_text_blocks": [],
+        "name": "Showcase",
+        "guidelines": "Detailed description of the solution and its benefits. Use Fact items to extend the showcase with captioned cards and a call-to-action.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "rich_text",
+        "codename": "showcase",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "depends_on": {
+          "element": {
+            "codename": "product_base__name"
+          },
+          "snippet": {
+            "codename": "product_base"
+          }
+        },
+        "name": "Slug",
+        "guidelines": "⚠ Make sure each solution has a unique slug.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "url_slug",
+        "codename": "slug",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "snippet": {
+          "codename": "metadata"
+        },
+        "type": "snippet",
+        "codename": "metadata",
+        "content_group": {
+          "codename": "metadata"
+        }
+      }
+    ]
+  },
+  {
+    "codename": "visual_container",
+    "name": "🧱 Visual container",
+    "content_groups": [],
+    "elements": [
+      {
+        "snippet": {
+          "codename": "block_guidelines"
+        },
+        "type": "snippet",
+        "codename": "block_guidelines"
+      },
+      {
+        "name": "Title",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "title"
+      },
+      {
+        "name": "Subtitle",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "subtitle"
+      },
+      {
+        "item_count_limit": {
+          "value": 1,
+          "condition": "at_least"
+        },
+        "allowed_content_types": [
+          {
+            "codename": "fact"
+          }
+        ],
+        "name": "Items",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "modular_content",
+        "codename": "items"
+      },
+      {
+        "guidelines": "\n<h3>Create an appealing landing page</h3>\n<p><strong>Visual container</strong> allows you to display up to six items of type <strong>Fact</strong> and select from several predefined visual representations. In addition, Grid and Stack can also display a title and a subtitle above the rendered fact items.</p>\n<h4>🧱 Hero unit</h4>\n<p>A prominently positioned UI element, usually placed at the top of the page, aimed at drawing attention of your visitors and engaging them with your content or an action. If multiple Fact items are placed into Items element, the hero unit will convert to an animated carousel.</p>\n<figure data-asset-external-id=\"ec6a56d3-e52b-5f6a-a875-9954877b0aa7\"><img src=\"#\" data-asset-external-id=\"ec6a56d3-e52b-5f6a-a875-9954877b0aa7\"></figure>\n<p><br/>\n</p>\n<h4>🧱 Grid</h4>\n<p>Provides arrangement and presentation of content in a grid-like structure. Automatically splits the available space in up to three columns and two rows.</p>\n<figure data-asset-external-id=\"a2fbc6d8-ce78-5a45-bd57-c8c5793b99f3\"><img src=\"#\" data-asset-external-id=\"a2fbc6d8-ce78-5a45-bd57-c8c5793b99f3\"></figure>\n<p><br/>\n</p>\n<h4>🧱 Stack</h4>\n<p>Groups multiple items, with each being represented as a clickable tab. Can display variety of content such as CTAs, product groups or company values. Tabs only appear with two and more fact items.</p>\n<figure data-asset-external-id=\"ee9cb35a-6f95-5dfd-b47b-08408759fb56\"><img src=\"#\" data-asset-external-id=\"ee9cb35a-6f95-5dfd-b47b-08408759fb56\"></figure>\n",
+        "type": "guidelines",
+        "codename": "guidelines"
+      },
+      {
+        "mode": "single",
+        "options": [
+          {
+            "codename": "hero_unit",
+            "name": "Hero Unit"
+          },
+          {
+            "codename": "grid",
+            "name": "Grid"
+          },
+          {
+            "codename": "stack",
+            "name": "Stack"
+          }
+        ],
+        "name": "Visual representation",
+        "guidelines": "\n⚠ You should try to avoid including visual information in the content.\nThis is one of the edge cases that might be viable since this content type is used for website representation only.\n",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "multiple_choice",
+        "codename": "visual_representation"
+      }
+    ]
+  },
+  {
+    "codename": "website_root",
+    "name": "💡 Website root",
+    "content_groups": [
+      {
+        "name": "Content",
+        "codename": "content"
+      },
+      {
+        "name": "Metadata",
+        "codename": "metadata"
+      }
+    ],
+    "elements": [
+      {
+        "snippet": {
+          "codename": "live_preview_guidelines"
+        },
+        "type": "snippet",
+        "codename": "spotlight_guidelines",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "guidelines": "<h3>Root of all content</h3>\n<p>Root item for all content in the website. It is used for live preview of a website and as a root item for spaces.</p>\n",
+        "type": "guidelines",
+        "codename": "n96332de9_82c4_4041_b8aa_2ef4c8f524de",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "name": "Title",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "text",
+        "codename": "title",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "allowed_content_types": [
+          {
+            "codename": "page"
+          },
+          {
+            "codename": "website_root"
+          }
+        ],
+        "name": "Subpages",
+        "guidelines": "Page of a website for the website tree in live preview.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "subpages",
+        "codename": "subpages",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "item_count_limit": {
+          "value": 1,
+          "condition": "exactly"
+        },
+        "allowed_content_types": [
+          {
+            "codename": "navigation_item"
+          }
+        ],
+        "name": "Navigation",
+        "guidelines": "Provide a valid Navigation item to define main website menu. Recursive nature of Navigation item type allows you to create a hierarchical mega menu. Two levels of nesting are supported by default.",
+        "is_required": true,
+        "is_non_localizable": false,
+        "type": "modular_content",
+        "codename": "navigation",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "allowed_content_types": [
+          {
+            "codename": "visual_container"
+          },
+          {
+            "codename": "content_chunk"
+          }
+        ],
+        "name": "Content",
+        "guidelines": "Populate with 🧱 type items to define the landing page structure and design.",
+        "is_required": false,
+        "is_non_localizable": false,
+        "type": "modular_content",
+        "codename": "content",
+        "content_group": {
+          "codename": "content"
+        }
+      },
+      {
+        "snippet": {
+          "codename": "metadata"
+        },
+        "type": "snippet",
+        "codename": "metadata",
+        "content_group": {
+          "codename": "metadata"
+        }
+      }
+    ]
+  }
+]

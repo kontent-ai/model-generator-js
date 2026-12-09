@@ -1,0 +1,138 @@
+{
+  "id": "07acc17d-e2d1-489a-b3cb-d5f6a08eb5ea",
+  "codename": "website_root",
+  "last_modified": "2025-06-20T14:32:58.2907239Z",
+  "name": "💡 Website root",
+  "content_groups": [
+    {
+      "id": "30746b5b-d395-58d2-a9fe-ddaefa9aaa89",
+      "name": "Content",
+      "codename": "content",
+      "external_id": "content-64315983-f0fe-4227-ac6a-0026ef141e99"
+    },
+    {
+      "id": "99f50918-db78-5e66-8ccb-6545946b0d5f",
+      "name": "Metadata",
+      "codename": "metadata",
+      "external_id": "metadata-de1464d9-8942-408f-a60e-137792c3f008"
+    }
+  ],
+  "elements": [
+    {
+      "snippet": {
+        "id": "b0299f53-78b4-5c20-bbf3-7cc9129cdb12"
+      },
+      "type": "snippet",
+      "external_id": "snippet-441a407b-d613-450f-b9f6-a975a56e7b52",
+      "id": "c5c6dae4-a783-5485-b606-dc8d38398bc8",
+      "codename": "spotlight_guidelines",
+      "content_group": {
+        "id": "30746b5b-d395-58d2-a9fe-ddaefa9aaa89"
+      }
+    },
+    {
+      "guidelines": "<h3>Root of all content</h3>\n<p>Root item for all content in the website. It is used for live preview of a website and as a root item for spaces.</p>\n",
+      "type": "guidelines",
+      "external_id": "contentTypeGuidelines-a38394eb-e67f-4c8a-971f-41ed846c70b4",
+      "id": "9ae73a5a-2703-5783-8dad-2b6e48b47f25",
+      "codename": "n96332de9_82c4_4041_b8aa_2ef4c8f524de",
+      "content_group": {
+        "id": "30746b5b-d395-58d2-a9fe-ddaefa9aaa89"
+      }
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Title",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "id": "7640bccd-6058-4ae5-a213-5e9811f92178",
+      "codename": "title",
+      "content_group": {
+        "id": "30746b5b-d395-58d2-a9fe-ddaefa9aaa89"
+      }
+    },
+    {
+      "item_count_limit": null,
+      "allowed_content_types": [
+        {
+          "id": "121d16aa-de4b-454f-9174-e26f25f1d860"
+        },
+        {
+          "id": "07acc17d-e2d1-489a-b3cb-d5f6a08eb5ea"
+        }
+      ],
+      "default": null,
+      "name": "Subpages",
+      "guidelines": "Page of a website for the website tree in live preview.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "subpages",
+      "id": "f9a9da6a-13a7-4f55-bd1c-68cbfedee157",
+      "codename": "subpages",
+      "content_group": {
+        "id": "30746b5b-d395-58d2-a9fe-ddaefa9aaa89"
+      }
+    },
+    {
+      "item_count_limit": {
+        "value": 1,
+        "condition": "exactly"
+      },
+      "allowed_content_types": [
+        {
+          "id": "fc4d093f-9e1a-5c1a-a47c-21acf156dadf"
+        }
+      ],
+      "default": null,
+      "name": "Navigation",
+      "guidelines": "Provide a valid Navigation item to define main website menu. Recursive nature of Navigation item type allows you to create a hierarchical mega menu. Two levels of nesting are supported by default.",
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "modular_content",
+      "external_id": "navigation-15797e1d-c32f-4ac0-9ddc-73901a83a6f6",
+      "id": "49a9000d-8d82-5527-baca-d3fb97bebea0",
+      "codename": "navigation",
+      "content_group": {
+        "id": "30746b5b-d395-58d2-a9fe-ddaefa9aaa89"
+      }
+    },
+    {
+      "item_count_limit": null,
+      "allowed_content_types": [
+        {
+          "id": "188a66a1-5959-50a3-9073-a756171aff14"
+        },
+        {
+          "id": "aaca014e-ca52-5543-b8fc-76509b245e87"
+        }
+      ],
+      "default": null,
+      "name": "Content",
+      "guidelines": "Populate with 🧱 type items to define the landing page structure and design.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "modular_content",
+      "id": "03fda1d5-fd18-4145-b15f-c8610a40dc33",
+      "codename": "content",
+      "content_group": {
+        "id": "30746b5b-d395-58d2-a9fe-ddaefa9aaa89"
+      }
+    },
+    {
+      "snippet": {
+        "id": "754cddda-44fc-590c-8663-a647690851d9"
+      },
+      "type": "snippet",
+      "external_id": "metadataSnippet-911a2fd0-f22c-42f9-8373-b4b9789776a0",
+      "id": "4d9bc10c-8b83-5628-be93-97085824492c",
+      "codename": "metadata",
+      "content_group": {
+        "id": "99f50918-db78-5e66-8ccb-6545946b0d5f"
+      }
+    }
+  ]
+}

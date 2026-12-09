@@ -83,6 +83,11 @@ export const commandOptions = {
 		parseArrayValue,
 	),
 	managementBaseUrl: optionalStringOption({ name: "managementBaseUrl", description: "Base URL for Management API" }),
+	snapshotPath: optionalStringOption({
+		name: "snapshotPath",
+		description:
+			"Path to a content model snapshot, such as one written by 'data-ops sync snapshot'. Models are generated from its files, so 'environmentId' and 'managementApiKey' aren't needed",
+	}),
 	deliveryBaseUrl: optionalStringOption({ name: "deliveryBaseUrl", description: "Base URL for Delivery API" }),
 	generateTypes: booleanOption(
 		{ name: "generateTypes", description: "Indicates if Typescript types representing data are generated" },
@@ -99,3 +104,14 @@ export const commandOptions = {
 	help: booleanOption({ name: "help", description: "Shows help message" }, false),
 	disableComments: booleanOption({ name: "disableComments", description: "Disables comments in generated files" }, false),
 } as const satisfies { readonly [TName in CommandOptionNames]: CommandOption<TName> };
+
+/**
+ * Options that choose where the content model comes from: a snapshot (`snapshotPath`), or the Management API
+ * (`environmentId` and `managementApiKey`). Parse their values with `parseContentModelSource`.
+ */
+export const contentModelSourceOptions = [
+	commandOptions.snapshotPath,
+	optionalStringOption({ name: "environmentId", description: "Id of the environment. Required without 'snapshotPath'" }),
+	optionalStringOption({ name: "managementApiKey", description: "Management API key. Required without 'snapshotPath'" }),
+	commandOptions.managementBaseUrl,
+] as const;

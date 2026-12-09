@@ -1,0 +1,16 @@
+{
+  "id": "40f2499f-6de6-5713-b1f9-2eb50d49d88c",
+  "codename": "component_guidelines",
+  "last_modified": "2026-12-08T17:31:35.4389411Z",
+  "external_id": "componentGuidelines-b819d57b-85fa-451a-964d-1c9ea1433b25",
+  "name": "🧩 Component guidelines",
+  "elements": [
+    {
+      "guidelines": "\n<h5>🧩 Puzzle represents content types meant to be used as inline components in a Rich Text element.</h5>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-4c8aacc8-1efa-4b91-8c46-e99ce0391917",
+      "id": "3e64755b-4e08-5fb3-9a97-c79e1a2675c5",
+      "codename": "component_guidelines__guidelines"
+    }
+  ]
+}

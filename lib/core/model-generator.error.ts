@@ -6,7 +6,8 @@ export type ModelGeneratorErrorReason =
 	| "entityNotFound"
 	| "missingEnvironmentEntities"
 	| "unsupportedElementType"
-	| "invalidInput";
+	| "invalidInput"
+	| "invalidSnapshot";
 
 export type ModelGeneratorErrorDetails = Readonly<Record<string, string | number | boolean | readonly string[] | undefined>>;
 

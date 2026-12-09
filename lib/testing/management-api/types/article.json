@@ -1,0 +1,209 @@
+{
+  "id": "5568750a-d7fd-51fa-a8bb-a08940ac5395",
+  "codename": "article",
+  "last_modified": "2023-09-12T15:23:11.7580542Z",
+  "external_id": "article-f3f94d06-ce91-42b5-ad0b-3827e02653af",
+  "name": "Article",
+  "content_groups": [
+    {
+      "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a",
+      "name": "Content",
+      "codename": "content",
+      "external_id": "content-0f6d4dfe-ebaf-4802-8292-e5c1a9e86b14"
+    },
+    {
+      "id": "1d1fb73e-ca60-5080-b423-1110ebb7430a",
+      "name": "Metadata",
+      "codename": "metadata",
+      "external_id": "metadata-b603586d-2b87-4cc7-a772-9a7c0ed95821"
+    }
+  ],
+  "elements": [
+    {
+      "guidelines": "\n<h3>Crafting Articles</h3>\n<p>\nThe <strong>Article</strong> type is essential for conveying in-depth information, insights, or stories that relate to your audience's interests or needs. It is a comprehensive piece that allows for a detailed exploration of a topic, providing valuable content that goes beyond the surface level. Articles can be used for various purposes such as educating the audience, addressing common questions or challenges, sharing company updates, or discussing industry trends and innovations.\n</p>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-c85cbb83-ccfa-4b77-99b0-84519492ba3e",
+      "id": "e896dc2b-629f-5f84-bb2b-636fcc4e6325",
+      "codename": "guidelines",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Title",
+      "guidelines": "You can use online tools get score on your titles and incrementally improve it.",
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "title-862e8b39-b10b-4448-9da3-cbb3f07378d1",
+      "id": "ae9be828-90fe-5fb4-ae3a-8dfe047e2567",
+      "codename": "title",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "asset_count_limit": {
+        "value": 1,
+        "condition": "exactly"
+      },
+      "maximum_file_size": null,
+      "allowed_file_types": "any",
+      "image_width_limit": {
+        "value": 1920,
+        "condition": "at_least"
+      },
+      "image_height_limit": null,
+      "default": null,
+      "name": "Hero Image",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "asset",
+      "external_id": "heroImage-890b7b02-d4ae-4ad9-ad8f-ad6d2d44b27c",
+      "id": "ed868ae7-0b90-5752-a53b-aa4cfa2ca56e",
+      "codename": "hero_image",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "maximum_text_length": null,
+      "validation_regex": null,
+      "default": null,
+      "name": "Abstract",
+      "guidelines": "Don't make it too long. At this point users decides, whether they want to continue reading!",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "text",
+      "external_id": "abstract-89139239-2ea2-4789-a3b7-aace73a9914d",
+      "id": "5ae9979f-cc84-5c0b-81d8-65eabf11f2ec",
+      "codename": "abstract",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "taxonomy_group": {
+        "id": "37f4ed63-efb5-54cb-8cc9-4fdf63223f1e"
+      },
+      "term_count_limit": null,
+      "default": null,
+      "name": "Article type",
+      "guidelines": "Pick a suitable category for your article.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "taxonomy",
+      "external_id": "articleType-cb380e8d-da66-40df-98d2-30e50e3df4e9",
+      "id": "c505fded-9c1f-5583-8cf2-dfa4763d2f2a",
+      "codename": "type",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "default": null,
+      "name": "Publishing date",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "date_time",
+      "external_id": "publishingDate-1a33b696-88a9-4d15-8698-a617f6c908c5",
+      "id": "dba8efd9-052c-557a-9dfd-3f43f966eab8",
+      "codename": "publishing_date",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "maximum_text_length": null,
+      "maximum_image_size": null,
+      "allowed_content_types": [
+        {
+          "id": "46d20e5c-a72c-5a48-bfae-b054632877ca"
+        },
+        {
+          "id": "72c5b04f-e316-5912-baf2-8ccd2f0ad7a2"
+        }
+      ],
+      "allowed_item_link_types": [],
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "allowed_image_types": "any",
+      "allowed_blocks": [],
+      "allowed_formatting": [],
+      "allowed_text_blocks": [],
+      "allowed_table_blocks": [],
+      "allowed_table_formatting": [],
+      "allowed_table_text_blocks": [],
+      "name": "Content",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "rich_text",
+      "external_id": "content-85bdaa99-d54f-4d43-be28-58c48f7b5dd8",
+      "id": "7d4b95b0-76fc-552e-8931-c90dd2746399",
+      "codename": "content",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "item_count_limit": {
+        "value": 1,
+        "condition": "exactly"
+      },
+      "allowed_content_types": [
+        {
+          "id": "3b8aea57-afdc-55b4-b7aa-30991e2515f8"
+        }
+      ],
+      "default": null,
+      "name": "Author",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "modular_content",
+      "external_id": "author-aac99d24-3659-400b-96c7-8bf132177ab2",
+      "id": "5be60600-49ac-52f8-a759-ab0ead3a3301",
+      "codename": "author",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "depends_on": {
+        "element": {
+          "id": "ae9be828-90fe-5fb4-ae3a-8dfe047e2567"
+        }
+      },
+      "validation_regex": null,
+      "name": "Slug",
+      "guidelines": null,
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "url_slug",
+      "external_id": "slug-b2b11773-ce44-4a09-8306-2888fa55a6b6",
+      "id": "7b9f3bb2-2efb-5285-8988-bfb66e45cf77",
+      "codename": "slug",
+      "content_group": {
+        "id": "29eb918c-1ec5-5a4e-a4b6-12e4ed69f49a"
+      }
+    },
+    {
+      "snippet": {
+        "id": "754cddda-44fc-590c-8663-a647690851d9"
+      },
+      "type": "snippet",
+      "external_id": "metadata-2dbdbdbc-4a44-4c37-a37a-381ea1ae2836",
+      "id": "8756d65f-5e93-5203-95ef-fd406f831ddb",
+      "codename": "metadata",
+      "content_group": {
+        "id": "1d1fb73e-ca60-5080-b423-1110ebb7430a"
+      }
+    }
+  ]
+}

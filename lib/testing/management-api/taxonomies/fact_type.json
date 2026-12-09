@@ -1,0 +1,37 @@
+{
+  "last_modified": "2026-12-08T17:32:26.4058862Z",
+  "id": "60c8d377-24b2-54f0-886b-18aaa0f1095b",
+  "name": "Fact type",
+  "codename": "fact_type",
+  "external_id": "factType-0910c76d-6d61-49a4-bb12-6aa850c2938e",
+  "terms": [
+    {
+      "id": "29a4cb84-658a-5cd2-84e8-686a1cced573",
+      "name": "Card",
+      "codename": "card",
+      "external_id": "card-26db0171-09f9-4993-b69f-814198da514b",
+      "terms": []
+    },
+    {
+      "id": "d15ad24b-2aa7-5e31-a40c-ac1d58557fde",
+      "name": "Hero unit",
+      "codename": "hero_unit",
+      "external_id": "heroUnit-d1a6ac61-3679-4b5b-b295-b2434d3c539b",
+      "terms": []
+    },
+    {
+      "id": "460cbbf6-fbf4-574c-b5dc-f62af666d3ea",
+      "name": "Milestone",
+      "codename": "milestone",
+      "external_id": "milestone-2a85f3ef-0cde-480e-b1c5-aab66a8d40cf",
+      "terms": []
+    },
+    {
+      "id": "5dad70ce-1e17-56e6-ab65-fd0556cccc19",
+      "name": "Testimonial",
+      "codename": "testimonial",
+      "external_id": "testimonial-380f0696-226f-4389-9135-25d522dfd5c8",
+      "terms": []
+    }
+  ]
+}

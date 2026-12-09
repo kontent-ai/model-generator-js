@@ -1,8 +1,15 @@
-import type { ContentTypeElements, ContentTypeModels, ContentTypeSnippetModels, TaxonomyModels } from "@kontent-ai/management-sdk";
+import type {
+	ContentTypeElements,
+	ContentTypeModels,
+	ContentTypeSnippetModels,
+	SharedContracts,
+	TaxonomyModels,
+} from "@kontent-ai/management-sdk";
 import { match, P } from "ts-pattern";
 import type { FlattenedElement, MultipleChoiceOption } from "./core.models.js";
 import { isNotUndefined } from "./core.utils.js";
 import { ModelGeneratorError } from "./model-generator.error.js";
+import { describeReference, findByReference } from "./reference.utils.js";
 
 interface ElementWrapper {
 	readonly element: Readonly<ContentTypeElements.ContentTypeElementModel>;
@@ -20,15 +27,16 @@ export function getFlattenedElements(data: {
 			return match(element)
 				.returnType<readonly ElementWrapper[] | ElementWrapper>()
 				.with({ type: "snippet" }, (snippetElement) => {
-					const snippet = data.snippets.find((snippet) => snippet.id === snippetElement.snippet.id);
+					const snippet = findByReference(data.snippets, snippetElement.snippet);
 
 					if (!snippet) {
 						throw new ModelGeneratorError({
-							message: `Could not find snippet with id '${snippetElement.snippet.id}'`,
+							message: `Could not find snippet with ${describeReference(snippetElement.snippet)}`,
 							reason: "entityNotFound",
 							details: {
 								entityType: "snippet",
 								snippetId: snippetElement.snippet.id,
+								snippetCodename: snippetElement.snippet.codename,
 								snippetElementCodename: snippetElement.codename,
 							},
 						});
@@ -62,7 +70,8 @@ function getFlattenedElement(
 	taxonomies: readonly Readonly<TaxonomyModels.Taxonomy>[],
 	types: readonly Readonly<ContentTypeModels.ContentType>[],
 ): Readonly<FlattenedElement> | undefined {
-	if (!(wrapper.element.codename && wrapper.element.id)) {
+	// Elements read from a snapshot have no id
+	if (!wrapper.element.codename) {
 		return undefined;
 	}
 
@@ -106,16 +115,7 @@ function getElementTitle(
 ): string {
 	return match(element)
 		.returnType<string>()
-		.with({ type: "taxonomy" }, (taxonomyElement) => {
-			const taxonomyGroupId = taxonomyElement.taxonomy_group.id;
-
-			if (!taxonomyGroupId) {
-				return element.type;
-			}
-
-			const taxonomy = taxonomies.find((m) => m.id === taxonomyGroupId);
-			return taxonomy?.name ?? element.type;
-		})
+		.with({ type: "taxonomy" }, (taxonomyElement) => findByReference(taxonomies, taxonomyElement.taxonomy_group)?.name ?? element.type)
 		.with({ name: P.string }, (element) => element.name)
 		.otherwise(() => "invalidTitle");
 }
@@ -124,14 +124,14 @@ function extractLinkedItemsAllowedTypes(
 	element: Readonly<ContentTypeElements.ContentTypeElementModel>,
 	types: readonly Readonly<ContentTypeModels.ContentType>[],
 ): readonly Readonly<ContentTypeModels.ContentType>[] {
-	const allowedTypeIds = match(element)
-		.returnType<readonly string[]>()
+	const allowedTypeReferences = match(element)
+		.returnType<readonly Readonly<SharedContracts.IReferenceObjectContract>[]>()
 		.with({ type: P.union("modular_content", "subpages", "rich_text") }, (elementWithAllowedContentTypes) => {
-			return elementWithAllowedContentTypes.allowed_content_types?.map((m) => m.id).filter(isNotUndefined) ?? [];
+			return elementWithAllowedContentTypes.allowed_content_types ?? [];
 		})
 		.otherwise(() => []);
 
-	return allowedTypeIds.map((id) => types.find((m) => m.id === id)).filter(isNotUndefined);
+	return allowedTypeReferences.map((reference) => findByReference(types, reference)).filter(isNotUndefined);
 }
 
 function extractMultipleChoiceOptions(
@@ -157,7 +157,7 @@ function extractTaxonomy(
 	return match(element)
 		.returnType<Readonly<TaxonomyModels.Taxonomy> | undefined>()
 		.with({ type: "taxonomy" }, (taxonomyElement) => {
-			return taxonomies.find((m) => m.id === taxonomyElement.taxonomy_group.id);
+			return findByReference(taxonomies, taxonomyElement.taxonomy_group);
 		})
 		.otherwise(() => undefined);
 }

@@ -29,7 +29,8 @@
 		".": {
 			"types": "./dist/index.d.ts",
 			"default": "./dist/index.js"
-		}
+		},
+		"./cli": "./dist/cli/app.js"
 	},
 	"types": "./dist/index.d.ts",
 	"files": [
@@ -44,8 +45,9 @@
 	"scripts": {
 		"build": "tsdown",
 		"typecheck": "tsc -p tsconfig.json",
+		"test:unit": "vitest run --dir tests/unit",
 		"test:integration": "vitest run",
-		"update:snapshots": "vitest run --update",
+		"update:snapshots": "vitest run --dir tests/unit --update && vitest run --update",
 		"lint": "oxlint --type-aware --type-check",
 		"biome:check": "biome check .",
 		"clean": "rm -rf dist",
@@ -58,6 +60,7 @@
 		"@biomejs/wasm-nodejs": "catalog:",
 		"@kontent-ai/core-sdk": "catalog:",
 		"@kontent-ai/management-sdk": "catalog:",
+		"@zod/mini": "catalog:",
 		"coreSdkLegacy": "catalog:",
 		"ts-pattern": "catalog:",
 		"yargs": "catalog:"

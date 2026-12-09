@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Default project language",
+    "codename": "default",
+    "is_active": true,
+    "is_default": true
+  }
+]

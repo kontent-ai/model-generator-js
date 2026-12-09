@@ -13,7 +13,8 @@ export type CommandOptionNames =
 	| "entities"
 	| "generateTypes"
 	| "generateObjects"
-	| "disableComments";
+	| "disableComments"
+	| "snapshotPath";
 
 export type CommandAlias = "h";
 

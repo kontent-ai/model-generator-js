@@ -1,0 +1,121 @@
+{
+  "id": "b23ee675-d1f5-53c3-9a8b-a2ed57b10aa6",
+  "codename": "product",
+  "last_modified": "2023-09-12T15:23:12.5638804Z",
+  "external_id": "product-15ef7926-3248-4df3-9184-f0765c7c60b9",
+  "name": "Product",
+  "content_groups": [
+    {
+      "id": "33b0db9c-b73e-5487-9499-bacda0cd488d",
+      "name": "Content",
+      "codename": "content",
+      "external_id": "content-b9e648ba-9830-49fa-ac2a-6809e1e4a12f"
+    },
+    {
+      "id": "d82d1583-23fe-5a10-ac79-0cddc666f288",
+      "name": "Metadata",
+      "codename": "metadata",
+      "external_id": "metadata-9e47b463-b075-44ab-a087-f227d962b8b2"
+    }
+  ],
+  "elements": [
+    {
+      "guidelines": "\n<h2>⚠️ Disclaimer</h2>\n<p>Product information is only for illustration. Kontent.ai is not suitable as a PIM solution, however, you can take a look at one of our <a href=\"https://kontent.ai/integrations/?category=e_commerce\" data-new-window=\"true\">E-commerce integrations</a>.</p>\n",
+      "type": "guidelines",
+      "external_id": "disclaimerGuidelines-657b4754-ef02-41f1-9c8d-a06375c1bdef",
+      "id": "4e763c68-ca24-5501-bbf4-2e02c1de7f31",
+      "codename": "disclaimer_guidelines",
+      "content_group": {
+        "id": "33b0db9c-b73e-5487-9499-bacda0cd488d"
+      }
+    },
+    {
+      "guidelines": "<h3>Product info</h3>\n<p>Content type representing a generic product. Fill out all relevant product information and categorize it accordingly.</p>",
+      "type": "guidelines",
+      "external_id": "productGuidelines-d3fe99b2-5e25-4403-9ca6-85e97392419f",
+      "id": "7d7cf9c9-129d-5397-a7a2-0e069f971fb0",
+      "codename": "product_guidelines",
+      "content_group": {
+        "id": "33b0db9c-b73e-5487-9499-bacda0cd488d"
+      }
+    },
+    {
+      "snippet": {
+        "id": "93c26558-f7e5-57ea-802f-5f1f079ea7a9"
+      },
+      "type": "snippet",
+      "external_id": "productBaseSnippet-cfed9e74-1b60-4364-9c1a-e4989e3a0913",
+      "id": "6de8424d-0d43-5d7b-abdd-f4b62a46c756",
+      "codename": "product_base",
+      "content_group": {
+        "id": "33b0db9c-b73e-5487-9499-bacda0cd488d"
+      }
+    },
+    {
+      "taxonomy_group": {
+        "id": "502de9a1-3673-51e5-bf88-92e76c35cbee"
+      },
+      "term_count_limit": null,
+      "default": null,
+      "name": "Product category",
+      "guidelines": "Categorize the product with a suitable taxonomy term for improved navigation, filtering, and searchability.",
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "taxonomy",
+      "external_id": "category-c9335151-4aa9-4ef8-b87a-a161699b2a41",
+      "id": "8a5acc99-d4ba-5fa1-9bd0-7a8e86e6e1c9",
+      "codename": "category",
+      "content_group": {
+        "id": "33b0db9c-b73e-5487-9499-bacda0cd488d"
+      }
+    },
+    {
+      "default": null,
+      "name": "Price",
+      "guidelines": "Price in Euros.",
+      "is_required": true,
+      "is_non_localizable": false,
+      "type": "number",
+      "external_id": "price-2214d69c-ca5a-4e0b-ad62-7a11ff17824c",
+      "id": "e80d04c6-7f54-5b7a-b0ec-6c511138ed06",
+      "codename": "price",
+      "content_group": {
+        "id": "33b0db9c-b73e-5487-9499-bacda0cd488d"
+      }
+    },
+    {
+      "depends_on": {
+        "snippet": {
+          "id": "93c26558-f7e5-57ea-802f-5f1f079ea7a9"
+        },
+        "element": {
+          "id": "9647f1cc-3870-5b67-874b-d56fc2abd7ad"
+        }
+      },
+      "validation_regex": null,
+      "name": "Slug",
+      "guidelines": "⚠️ Make sure each product has a unique slug.",
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "url_slug",
+      "external_id": "slug-b05dee4f-4602-46d8-8869-accc1822487d",
+      "id": "ac4fd00c-264e-5189-a4d7-5e7cb7ba1dad",
+      "codename": "slug",
+      "content_group": {
+        "id": "33b0db9c-b73e-5487-9499-bacda0cd488d"
+      }
+    },
+    {
+      "snippet": {
+        "id": "754cddda-44fc-590c-8663-a647690851d9"
+      },
+      "type": "snippet",
+      "external_id": "metadataSnippet-0e51044a-1397-4d2c-9259-f9a281c8cfcf",
+      "id": "572cb6bc-f995-513b-8c9a-ae814271546a",
+      "codename": "metadata",
+      "content_group": {
+        "id": "d82d1583-23fe-5a10-ac79-0cddc666f288"
+      }
+    }
+  ]
+}

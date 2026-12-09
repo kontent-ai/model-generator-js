@@ -1,0 +1,56 @@
+{
+  "id": "aaca014e-ca52-5543-b8fc-76509b245e87",
+  "codename": "content_chunk",
+  "last_modified": "2023-09-12T15:23:15.2140474Z",
+  "external_id": "contentChunk-7ac4db42-e688-4d25-9bc1-58ea3b709e1d",
+  "name": "🧱 Content chunk",
+  "content_groups": [],
+  "elements": [
+    {
+      "snippet": {
+        "id": "0b86d622-6911-52d9-a8c0-a3638dd0243c"
+      },
+      "type": "snippet",
+      "external_id": "guidelinesSnippet-a7214b1a-ecbe-4837-8359-3c4e20fc1627",
+      "id": "b699a78e-da2b-5e61-aefa-818646f5b751",
+      "codename": "block_guidelines"
+    },
+    {
+      "guidelines": "\n<h3>Every landing page deserves rich text</h3>\n<p>A <strong>Content chunk</strong> represents a distinct piece of rich text content which can optionally be supplemented with components or linked items of supported types.</p>\n<p>Chunks are not designed with reusability in mind, but may be reused in a single channel under some circumstances.</p>\n",
+      "type": "guidelines",
+      "external_id": "guidelines-11b2d30e-6527-47d6-913f-1db37e7f6b9c",
+      "id": "1a0d9e24-c8a6-50b6-8bc8-fd6fc7089020",
+      "codename": "guidelines"
+    },
+    {
+      "maximum_text_length": null,
+      "maximum_image_size": null,
+      "allowed_content_types": [
+        {
+          "id": "72c5b04f-e316-5912-baf2-8ccd2f0ad7a2"
+        },
+        {
+          "id": "46d20e5c-a72c-5a48-bfae-b054632877ca"
+        }
+      ],
+      "allowed_item_link_types": [],
+      "image_width_limit": null,
+      "image_height_limit": null,
+      "allowed_image_types": "any",
+      "allowed_blocks": [],
+      "allowed_formatting": [],
+      "allowed_text_blocks": [],
+      "allowed_table_blocks": [],
+      "allowed_table_formatting": [],
+      "allowed_table_text_blocks": [],
+      "name": "Content",
+      "guidelines": null,
+      "is_required": false,
+      "is_non_localizable": false,
+      "type": "rich_text",
+      "external_id": "content-3021833e-be07-4abf-9b25-52e2dd915fe8",
+      "id": "b60790f9-7ed1-5b6d-92ed-15594b9e4253",
+      "codename": "content"
+    }
+  ]
+}
