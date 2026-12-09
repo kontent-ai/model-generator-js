@@ -66,7 +66,8 @@ const metadataSchema = z.object({
 	formatVersion: z.optional(z.string()),
 	entities: z.optional(z.array(z.string())),
 	// Shown in the header of generated files. It changes only with the environment.
-	generatedFromEnvironmentId: z.optional(z.string()),
+	// Only a GUID: the id goes into a comment in every generated file
+	generatedFromEnvironmentId: z.optional(z.guid()),
 });
 
 const codenameReferenceSchema = z.looseObject({ codename: z.string() });

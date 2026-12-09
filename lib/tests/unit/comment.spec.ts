@@ -86,6 +86,18 @@ describe("Comments - getEnvironmentInfoComment", () => {
 		);
 	});
 
+	it("Environment comment should not let the id close the comment", () => {
+		const comment = getEnvironmentInfoComment({
+			environmentInfo: { environment: "", id: "123 */ export const injected = true; /*", name: "" },
+			timestampDate: undefined,
+			disableComments: false,
+			packageInfo,
+		});
+
+		expect(comment).toContain(" * Id: 123  export const injected = true; \n");
+		expect(comment.match(/\*\//g)).toHaveLength(1);
+	});
+
 	it("Environment comment should leave out the project and environment when they're unknown, as from a snapshot", async () => {
 		expect(
 			await formatCodeAsync(

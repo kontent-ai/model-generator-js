@@ -30,7 +30,7 @@ const packageInfo = { name: "test", version: "0.0.0" } as const;
 const validMetadata = {
 	generatedAt: "2026-12-09T11:52:08.993Z",
 	generatedWithVersion: "2.8.2",
-	generatedFromEnvironmentId: "environment-id",
+	generatedFromEnvironmentId: "560c9b85-565f-00d0-fcf6-ffd8b274b6a5",
 } as const;
 
 const type = (codename: string, elements: readonly unknown[] = []) => ({ name: codename, codename, content_groups: [], elements });
@@ -86,7 +86,9 @@ describe("Snapshot - reading", () => {
 	it("Should read every kind into Management SDK models without ids", async () => {
 		const contentModel = await readSnapshotAsync(createValidSnapshot());
 
-		expect(contentModel.environment).toStrictEqual(expect.objectContaining({ id: "environment-id", name: "", environment: "" }));
+		expect(contentModel.environment).toStrictEqual(
+			expect.objectContaining({ id: validMetadata.generatedFromEnvironmentId, name: "", environment: "" }),
+		);
 		expect(contentModel.types.map((m) => [m.codename, m.id, m.externalId])).toStrictEqual([["article", "", undefined]]);
 		expect(contentModel.types[0]?.lastModified).toStrictEqual(new Date(0));
 		expect(contentModel.snippets.map((m) => [m.codename, m.id])).toStrictEqual([["metadata", ""]]);
@@ -281,6 +283,18 @@ describe("Snapshot - errors", () => {
 
 		expect(error.message).toContain("metadata.json' isn't valid");
 	});
+
+	it.each(["environment-id", "*/ export const injected = true; /*"])(
+		"Should fail on a 'generatedFromEnvironmentId' that isn't a GUID: '%s'",
+		async (generatedFromEnvironmentId) => {
+			const error = await getReadErrorAsync(
+				createSnapshot({ metadata: { ...validMetadata, generatedFromEnvironmentId }, entities: validEntities }),
+			);
+
+			expect(error.message).toContain("metadata.json' isn't valid");
+			expect(error.message).toContain("generatedFromEnvironmentId");
+		},
+	);
 
 	it.each([
 		["2.0", "Update the generator"],

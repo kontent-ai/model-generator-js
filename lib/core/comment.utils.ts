@@ -51,7 +51,7 @@ export function getEnvironmentInfoComment(data: {
 	const environmentLines = [
 		...(data.environmentInfo.name ? [` * Project: ${toSafeCommentText(data.environmentInfo.name)}`] : []),
 		...(data.environmentInfo.environment ? [` * Environment: ${toSafeCommentText(data.environmentInfo.environment)}`] : []),
-		...(data.environmentInfo.id ? [` * Id: ${data.environmentInfo.id}`] : []),
+		...(data.environmentInfo.id ? [` * Id: ${toSafeCommentText(data.environmentInfo.id)}`] : []),
 		...(data.timestampDate ? [`* Generated: ${data.timestampDate.toLocaleString()}`] : []),
 	];
 	const environmentSection = environmentLines.length
